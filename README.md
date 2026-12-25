@@ -10,6 +10,11 @@
 <p align="center"><a href="https://mazillka.github.io/kids-games/"><b>▶ Грати · Play</b></a></p>
 
 <p align="center">
+<a href="https://mazillka.github.io/kids-games/"><img src="shots/qr.svg" width="180" alt="QR-код: відкриває ігри на телефоні"></a><br>
+Наведи камеру телефона · <i>Scan with a phone</i>
+</p>
+
+<p align="center">
 <img src="shots/1.webp" width="24%" alt="Головна сторінка: ігри плитками">
 <img src="shots/9.webp" width="24%" alt="Веселкові рятівники: лисеня розвеселяє хмаринки">
 <img src="shots/5.webp" width="24%" alt="Казки Зорика: зірки під землею">
