@@ -66,7 +66,7 @@ async function levels() {
   wears()[2].click(); check('an outfit can be worn', t.G.s.wear == 'wreath', t.G.s.wear);
   t = await open({}, true); check('the outfit is remembered', t.G.s.wear == 'wreath', t.G.s.wear);
 
-  check('the title screen has three buttons and a gear', [...t.$('title').querySelectorAll('button')].map(b => b.id).join() == 'cont,play,lv,gear');
+  check('the title screen has three buttons, a present and a gear', [...t.$('title').querySelectorAll('button')].map(b => b.id).join() == 'cont,play,lv,daily,gear');
   t.$('gear').click(); check('the gear opens settings', t.$('set').open);
   t.$('easy').click(); t.$('snd2').click(); t.$('lang').click(); t.$('sx').click();
   t = await open({}, true); const set = ['easy', 'snd2', 'lang'].map(i => t.$(i).textContent).join();
@@ -100,8 +100,9 @@ async function extras() {
   for (let i = 1; i <= last; i++) { pick('heroes', i); t.begin(last + 1); t.G.combo = 5; t.play(true, 400, () => t.G.s.shout); check(`hero ${t.G.s.me} uses a power`, t.G.s.me != 'cat' && t.G.s.shout == t.G.s.me, t.G.s); }
   t.G.start(last - 1); check('a stone friend is not played on their own level', t.G.s.me == 'cat', t.G.s.me);
   for (const i of [1, 2, 3]) { pick('shots', i); t.begin(0); t.play(true, 60); t.G.draw(); }
+  for (let i = 0; i < 12; i++) { t.G.start(0); t.$('alt').click(); t.G.givePresent(); t.$('ok').click(); }
   t.$('lv').click(); t.$('tabs').children[3].click(); const stickers = [...t.$('album').children];
-  check('every sticker is collected', stickers.length == 31 && stickers.every(b => !b.disabled), stickers.map(b => +b.disabled).join(''));
+  check('every sticker is collected', stickers.length == 43 && stickers.every(b => !b.disabled), stickers.map(b => +b.disabled).join(''));
   check('every sticker has a fact', stickers.every(b => { b.click(); return t.$('fact').textContent.length > 20 && !/undefined/.test(t.$('fact').textContent); }));
   const apart = [...t.$('tabs').children].every(b => { b.click(); const p = [...t.w.document.querySelectorAll('.tab')].find(p => !p.hidden); p.scrollTop = 9999; return p.getBoundingClientRect().bottom <= t.$('mx').getBoundingClientRect().top && p.scrollWidth <= p.clientWidth; });
   check('the Close button never covers a menu', apart);
@@ -159,6 +160,51 @@ async function walk() {
 
   const E = [2024, 2025, 2026, 2027].map(y => { const d = t.G.easter(y); return `${d.getDate()}.${d.getMonth() + 1}`; }).join(); check('Easter dates', E == '5.5,20.4,12.4,2.5', E);
   const H = ['2026-12-25', '2026-01-07', '2026-01-08', '2026-04-05', '2026-04-04', '2026-04-19', '2026-08-24', '2026-08-25', '2026-09-01', '2026-11-30', '2026-07-01'].map(d => t.G.season(new Date(d + 'T12:00')) || '-').join(); check('each holiday has its days', H == 'winter,winter,-,easter,-,easter,flag,-,autumn,autumn,-', H);
+}
+
+async function second() {
+  let t = await open({ 'veselka-v': '2' });
+  // learning: every game asks something with exactly one right answer
+  for (const kind of ['cnt', 'first', 'sum', 'abc', 'num', 'hue']) {
+    t.G.lesson(kind); t.$('ok').click(); let bad = 0, n = 0;
+    for (; n < 9; n++) { for (let i = 0; i < 80 && t.G.lessonState().syms.length < 3; i++) t.G.step(.05); t.G.draw(); const { syms, want } = t.G.lessonState(); if (syms.length != 3 || syms.filter(x => x == want).length != 1) bad++; const f = t.G.s.found; for (let i = 0; i < 40 && t.G.s.found == f; i++) { t.space(); t.G.step(.05); } for (let i = 0; i < 60 && t.G.lessonState().syms.length; i++) t.G.step(.05); }
+    check(kind + ': one right gnome each time', !bad && t.G.s.found == 9, [bad, t.G.s.found, t.G.lessonState()]);
+  }
+  // what the child misses comes back more often
+  const picks = async known => { t = await open({ 'veselka-v': '2', 'veselka-learn': known }); t.G.lesson('num'); t.$('ok').click(); let c = 0; for (let i = 0; i < 900; i++) { t.G.pickTask(); if (t.G.lessonState().want == '7') c++; } return c; };
+  const hard = await picks('{"num7":3}'), plain = await picks('{}'), easy = await picks('{"num7":-2}');
+  check('missed numbers come more often, known ones less', hard > plain * 2 && easy < plain * .6 && easy > 0, [hard, plain, easy]);
+  t = await open({ 'veselka-v': '2', 'veselka-learn': '{oops' }); t.G.lesson('num'); t.$('ok').click(); for (let i = 0; i < 40; i++) t.G.step(.05);
+  const { want } = t.G.lessonState(); t.G.answer(false); check('a miss is remembered', JSON.parse(localStorage.getItem('veselka-learn'))['num' + want] == 1, localStorage.getItem('veselka-learn'));
+  for (let i = 0; i < 20; i++) t.G.step(.05); t.G.answer(true); check('a second try does not wipe the miss', JSON.parse(localStorage.getItem('veselka-learn'))['num' + want] == 1 && t.G.s.found == 1, localStorage.getItem('veselka-learn'));
+
+  // picture hints
+  const shows = [], bad = [];
+  for (let i = 0; i < 12; i++) { t.G.start(i); const c = t.$('demo'); shows.push(c.hidden ? 0 : 1); if (!c.hidden) for (let j = 0; j < 50; j++) { t.G.step(.05 * 3); try { t.G.demoFrame(); } catch (e) { bad.push([i, e.message]); break; } } }
+  check('levels with something new show how it works', shows.join('') == '111111101011' && !bad.length, [shows, bad]);
+  t.G.start(12); check('other windows have no picture', t.$('demo').hidden);
+
+  // one present a day
+  const day = new Date().toDateString(); t = await open({ 'veselka-v': '2' }); check('a present is waiting', !t.$('daily').hidden);
+  t.$('daily').click(); t.G.demoFrame(); check('it holds a sticker', /Сонце/.test(t.$('bp').textContent) && !t.$('demo').hidden, t.$('bp').textContent); t.$('ok').click(); check('only one a day', t.$('daily').hidden);
+  t.$('lv').click(); t.$('tabs').children[3].click(); check('the sticker is in the album', t.$('album').children.length == 43 && [...t.$('album').children].filter(b => !b.disabled).length == 1);
+  const boxes = []; for (let n = 1; n < 14; n++) { t = await open({ 'veselka-v': '2', 'veselka-daily': JSON.stringify({ d: 'Mon Jan 01 2024', n }) }); t.$('daily').click(); t.G.demoFrame(); boxes.push(t.$('bp').textContent); }
+  check('twelve different stickers, then fireworks', new Set(boxes.slice(0, 11)).size == 11 && boxes.slice(11).every(b => /салют/.test(b)), boxes.slice(10));
+  t = await open({ 'veselka-v': '2', 'veselka-daily': 'null' }); check('damaged present data is ignored', !t.$('daily').hidden);
+
+  // a parent's voice
+  // the disk works in real time while the test clock is virtual, so wait with real requests
+  const played = [], later = async (f = () => true) => { for (let i = 0; i < 200 && !f(); i++) await fetch('run.sh?' + i, { cache: 'no-store' }); await wait(50); };
+  const fake = (ok = true) => { t.w.Audio = class { constructor(u) { this.u = u; } play() { played.push(this.u); return Promise.resolve(); } pause() { } }; t.w.navigator.mediaDevices.getUserMedia = async () => { if (!ok) throw new Error('no'); return { getTracks: () => [{ stop() { played.stopped = (played.stopped || 0) + 1; } }] }; }; t.w.MediaRecorder = class { mimeType = 'audio/webm'; start() { } stop() { this.ondataavailable({ data: new t.w.Blob(['voice']) }); this.onstop(); } }; };
+  const rowButton = (r, b) => t.$('rl').children[r].querySelectorAll('button')[b];
+  t = await open({ 'veselka-v': '2' }); fake(); t.$('gear').click(); t.$('recb').click(); check('eight phrases to record', t.$('rl').children.length == 8 && t.$('rec').open);
+  rowButton(0, 0).click(); await later(); check('others wait while recording', rowButton(1, 0).disabled && rowButton(0, 0).textContent == 'Стоп', rowButton(0, 0).textContent);
+  rowButton(0, 0).click(); await later(() => t.G.clips().go && !rowButton(0, 1).disabled); check('the recording is kept and the microphone is off', !!t.G.clips().go && played.stopped == 1 && !rowButton(0, 1).disabled, [Object.keys(t.G.clips()), played.stopped]);
+  t.$('rx').click(); t.$('sx').click(); t.G.start(0); check('the game speaks with it, even without the phone voice', played.length == 1, played);
+  t.$('snd').click(); t.G.start(0); check('but not when the sound is off', played.length == 1, played); t.$('snd').click();
+  t = await open({ 'veselka-v': '2' }); fake(false); await later(() => t.G.clips().go); check('it is still there next time', !!t.G.clips().go);
+  t.$('gear').click(); t.$('recb').click(); rowButton(1, 0).click(); await later(); check('no microphone: a clear message', /мікрофон/.test(t.$('rs').textContent) && !rowButton(1, 0).disabled, t.$('rs').textContent);
+  rowButton(0, 2).click(); check('deleting asks first', !!t.G.clips().go && rowButton(0, 2).textContent == 'Точно?'); rowButton(0, 2).click(); await later(() => !t.G.clips().go); check('then deletes', !t.G.clips().go);
 }
 
 async function family() {
@@ -227,7 +273,7 @@ async function family() {
 
 (async () => {
   if (!['localhost', '127.0.0.1'].includes(location.hostname)) return log.textContent = 'These tests clear saved progress, so they only run on a local server.';
-  try { await levels(); await extras(); await family(); await walk(); } catch (e) { failed++; log.textContent += 'FAIL ' + e.stack + '\n'; }
+  try { await levels(); await extras(); await family(); await walk(); await second(); } catch (e) { failed++; log.textContent += 'FAIL ' + e.stack + '\n'; }
   localStorage.clear(); frame?.remove();
   log.textContent += failed ? `RESULT: ${failed} FAILED` : 'RESULT: ALL PASSED';
 })();
