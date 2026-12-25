@@ -166,6 +166,7 @@ dialog::backdrop{background:#2b1b5e99}
 @media(max-width:380px){#lessons button{font-size:14px}#tabs{gap:4px}}
 @media(max-height:460px){#set[open]{display:block;width:min(620px,calc(100% - 24px))!important}.sec:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}#set .sec button{margin:0}#lessons{grid-template-columns:repeat(6,1fr)}#lessons canvas{width:60px}#rec h2,#report h2{font-size:20px}#rp{display:none}#rec[open],#report[open]{padding:8px 14px}#rec .go,#report .go{padding:6px;font-size:18px}}
 @media(max-width:340px){#rtabs{flex-wrap:wrap}#tabs button{flex:1 1 auto;font-size:11px;letter-spacing:-.3px}}
+#fs{margin:4px 0;font-size:15px}#fs:empty{display:none}
 </style>
 <div id="boss" role="img" hidden><canvas id="hag"></canvas><div id="bar"><div id="power"></div></div></div>
 <div id="title"><h1>Киця Веселка</h1>
@@ -182,8 +183,8 @@ dialog::backdrop{background:#2b1b5e99}
 <div id="room" hidden><div id="purse"></div><button id="deco"></button><button id="out"></button></div>
 <dialog id="shop" aria-labelledby="pt"><h2 id="pt"></h2><div id="goods" class="grid"></div><button id="px"></button></dialog>
 <dialog id="set" aria-labelledby="st"><h2 id="st"></h2><div id="stabs"><button></button><button></button><button></button></div>
-  <div class="sec"><button id="easy"></button><button id="snd2"></button><button id="lang"></button></div>
-  <div class="sec" hidden><button id="aloud"></button><button id="recb"></button></div>
+  <div class="sec"><button id="easy"></button><button id="snd2"></button><button id="lang"></button><button id="all"></button></div>
+  <div class="sec" hidden><button id="aloud"></button><button id="recb"></button><button id="fsave"></button><button id="fload"></button><input id="ffile" type="file" accept=".json,application/json" hidden><p id="fs" role="status"></p></div>
   <div class="sec" hidden><button id="limit"></button><button id="repb"></button><button id="moveb"></button><fieldset><legend id="bl"></legend><select id="bd"></select><select id="bm"></select></fieldset></div>
   <button class="go" id="sx"></button></dialog>
 <dialog id="report" aria-labelledby="qt"><h2 id="qt"></h2><p id="qp"></p><div id="ql"></div><button class="go" id="qx"></button></dialog>
@@ -504,6 +505,9 @@ let birthday='',party=false; // birthday: 'ММ-ДД', без року
 let easy=false,maxHp=HEALTH,top=0; // top: найдальший відкритий рівень, більший за LAST після перемоги над відьмою
 const keep=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const store=v=>{saved=v;keep('veselka2',v)};
+// новий гравець бачить лише «Грати»; решта з'являється після перших рівнів. Хто вже грав раніше, бачить усе
+let all=false;try{const a=localStorage.getItem('veselka-all');all=a===null?['veselka-v','veselka','veselka2','veselka-top'].some(k=>localStorage.getItem(k)):a=='1';keep('veselka-all',+all)}catch{all=true}
+const NEED=[1,3,1,1,2],PRESENT=2,ready=n=>all||top>=n; // NEED: скільки рівнів пройти, щоб з'явилася вкладка меню
 // до слоника й жабки відьма була рівнем 10: переносимо її зірки, а хто вже переміг, той продовжує з нових друзів
 try{if(!localStorage.getItem('veselka-v')){
   if(+localStorage.getItem('veselka-top')>9){let a=[];try{a=JSON.parse(localStorage.getItem('veselka-stars'))||[]}catch{}
@@ -552,14 +556,16 @@ const fresh=()=>{if(asleep())return sleepy();store(0);story()};
 $('play').onclick=()=>saved?box(tr('Почати спочатку?','Start over?'),tr('Історія почнеться з першого рівня. Відкриті рівні залишаться.','The story starts from level 1. Unlocked levels stay open.'),tr('Ні, назад','No, go back'),()=>{},tr('Так, нова гра','Yes, new game'),fresh):fresh();$('skip').onclick=()=>start(0);$('cont').onclick=()=>start(saved);
 const wave=()=>{$('wave').style.display=mute?'none':'';$('snd2').textContent=tr(`Звук: ${mute?'ні':'так'}`,`Sound: ${mute?'off':'on'}`)};wave();
 $('snd').onclick=()=>{mute=!mute;hush();keep('veselka-mute',+mute);wave()};
+const allText=()=>{$('all').hidden=ready(Math.max(...NEED));$('all').textContent=tr('Відкрити все меню','Show the whole menu')};
+$('all').onclick=()=>{all=true;keep('veselka-all',1);texts();$('lang').focus()};
 const easyText=()=>$('easy').textContent=tr(`Легкий режим: ${easy?'так':'ні'}`,`Easy mode: ${easy?'on':'off'}`);
 function texts(){document.documentElement.lang=tr('uk','en');document.title=document.querySelector('h1').textContent=tr('Киця Веселка','Rainbow Kitty');
-  $('cont').textContent=`${tr('Продовжити: рівень','Continue: level')}\u00a0${saved+1}`;$('play').textContent=top||saved?tr('Нова гра','New game'):tr('Грати','Play');$('lv').textContent=tr('Меню','Menu');$('lv').toggleAttribute('data-new',unseen());$('map').setAttribute('aria-label',tr('Меню','Menu'));$('mx').textContent=tr('Закрити','Close');$('skip').textContent=tr('Пропустити','Skip');
-  $('lang').textContent=tr('English','Українська');$('st').textContent=tr('Налаштування','Settings');$('sx').textContent=tr('Готово','Done');wave();limitText();recText();report();sec(0);dailyText();$('vt').textContent=$('moveb').textContent=tr('Перенести прогрес','Move progress');$('v1').textContent=tr('Код цього телефона:','This phone’s code:');$('copy').textContent=tr('Скопіювати','Copy');$('v2').textContent=tr('Або введи тут код з іншого телефона. Зірочки й наліпки додадуться до твоїх.','Or enter a code from another phone here. Its stars and stickers are added to yours.');$('codein').setAttribute('aria-label',tr('Код з іншого телефона','Code from another phone'));$('apply').textContent=tr('Додати','Add');
+  $('cont').textContent=`${tr('Продовжити: рівень','Continue: level')}\u00a0${saved+1}`;$('play').textContent=top||saved?tr('Нова гра','New game'):tr('Грати','Play');$('lv').textContent=tr('Меню','Menu');$('lv').hidden=!ready(1);$('lv').toggleAttribute('data-new',unseen());$('map').setAttribute('aria-label',tr('Меню','Menu'));$('mx').textContent=tr('Закрити','Close');$('skip').textContent=tr('Пропустити','Skip');
+  $('lang').textContent=tr('English','Українська');$('st').textContent=tr('Налаштування','Settings');$('sx').textContent=tr('Готово','Done');wave();allText();limitText();recText();report();sec(0);dailyText();$('vt').textContent=$('moveb').textContent=tr('Перенести прогрес','Move progress');$('v1').textContent=tr('Код цього телефона:','This phone’s code:');$('copy').textContent=tr('Скопіювати','Copy');$('v2').textContent=tr('Або введи тут код з іншого телефона. Зірочки й наліпки додадуться до твоїх.','Or enter a code from another phone here. Its stars and stickers are added to yours.');$('codein').setAttribute('aria-label',tr('Код з іншого телефона','Code from another phone'));$('apply').textContent=tr('Додати','Add');
   $('ct').textContent=$('certb').textContent=tr('Грамота','Certificate');$('name').placeholder=tr('Впиши своє ім’я','Type your name');$('name').setAttribute('aria-label',tr('Ім’я','Name'));$('save').textContent=tr('Зберегти картинку','Save picture');$('vx').textContent=$('cx').textContent=tr('Закрити','Close');
   aloudText();birthdayText();$('deco').textContent=tr('Прикрасити','Decorate');$('out').textContent=$('px').textContent=tr('Закрити','Close');$('pt').textContent=tr('Прикрась дім','Decorate the house');for(const[i,uk,en]of[['gear','Налаштування','Settings'],['snd','Звук','Sound'],['pause','Пауза','Pause'],['c','Поле гри','Game field']])$(i).setAttribute('aria-label',tr(uk,en));easyText()}
 $('snd2').onclick=()=>$('snd').click();// налаштування для дорослих: кнопку тримають 3 секунди; клавіатура й читач екрана відкривають одразу
-let hold=0;const settings=()=>{letGo();$('tip').hidden=true;aloudText();limitText();recText();sec(0);$('set').showModal()},letGo=()=>{clearTimeout(hold);hold=0;$('gear').className=''};
+let hold=0;const settings=()=>{letGo();$('tip').hidden=true;aloudText();limitText();recText();fileText();$('fs').textContent='';sec(0);$('set').showModal()},letGo=()=>{clearTimeout(hold);hold=0;$('gear').className=''};
 $('gear').onpointerdown=()=>{letGo();$('gear').className='hold';hold=setTimeout(settings,3000)};
 for(const n of['pointerleave','pointercancel','blur'])$('gear').addEventListener(n,letGo);
 $('gear').onclick=e=>{if(!e.detail)return settings();letGo();if($('set').open)return;$('tip').textContent=tr('Для дорослих: потримай 3 секунди','For grown-ups: hold for 3 seconds');$('tip').hidden=false;setTimeout(()=>$('tip').hidden=true,3000)};$('sx').onclick=()=>$('set').close();
@@ -628,7 +634,7 @@ const GIFTS=[ // подарунки дня: назва, name, факт, fact, м
  ['Рибка','Fish','У більшості риб немає повік, тож вони сплять із розплющеними очима.','Most fish have no eyelids, so they sleep with open eyes.',()=>at(72,72,1.4,()=>{path('M22 0 L46 -22 L46 22Z','#ff9a3c');elo(-6,0,36,25,'#ffb52e');path('M6 -22 Q-4 0 6 22');elo(-24,-5,7,7,'#fff');el(-25,-5,3.4,3.4,INK);path('M-36 10 Q-28 14 -22 8')})],
  ['Зірка','Star','Удень зорі теж на небі, просто Сонце світить яскравіше.','Stars are in the sky by day too. The Sun just outshines them.',()=>{star(72,74,58);el(58,70,4.5,6,INK);el(86,70,4.5,6,INK);at(72,84,1,()=>path('M-10 0 Q0 9 10 0'))}]];
 let daily={d:'',n:0};try{const p=JSON.parse(localStorage.getItem('veselka-daily'));if(p?.n>=0)daily=p}catch{}
-const dailyText=()=>{$('daily').hidden=daily.d==today();$('daily').setAttribute('aria-label',tr('Подарунок дня','Present of the day'))};
+const dailyText=()=>{$('daily').hidden=daily.d==today()||!ready(PRESENT);$('daily').setAttribute('aria-label',tr('Подарунок дня','Present of the day'))};
 $('daily').onclick=()=>{const G=GIFTS[daily.n];daily={d:today(),n:daily.n+1};keep('veselka-daily',JSON.stringify(daily));tune([523,659,784,1047],.09);burst(CX,H*.45,50,380);
   box(tr('Подарунок дня!','Present of the day!'),G?tr(`${G[0]}. ${G[2]}\nНова наліпка в альбомі!`,`${G[1]}. ${G[3]}\nA new sticker for your album!`):tr('Сьогодні в коробці салют!','Today there are fireworks inside!'),tr('Дякую!','Thank you!'),texts,'',null,'low');
   show(t=>{if(G)at(120,50,.66+Math.sin(t*3)*.03,()=>{g.translate(-72,-72);G[4]()});else for(let i=0;i<12;i++)star(120+Math.cos(i*.52)*(20+t*40%40),50+Math.sin(i*.52)*(12+t*30%30),8,RB[i%6])});speak('gift')};
@@ -713,10 +719,20 @@ const PHRASES=[['go','Прожени злих гномиків!','Chase the angr
 // групи записів: фрази, літери, числа, кольори, друзі (назви для «Першої літери»)
 const VOICES=[()=>PHRASES,()=>[...LETTERS()].sort((a,b)=>a.localeCompare(b,eng?'en':'uk')).map(c=>['abc'+c,c,c]),()=>TENS.map(n=>['num'+n,n,n]),()=>Object.entries(HUES).map(([c,[uk,en]])=>['hue'+c,uk,en]),()=>HERO.slice(1).map(k=>['word'+k,word(k),word(k)])];let group=0;
 const clipStore=(m,f)=>new Promise((ok,no)=>{const r=indexedDB.open('veselka',1);r.onupgradeneeded=()=>r.result.createObjectStore('clips');r.onerror=no;r.onsuccess=()=>{const t=r.result.transaction('clips',m),q=f(t.objectStore('clips'));t.oncomplete=()=>{r.result.close();ok(q.result)};t.onerror=t.onabort=no}});
+// записи у файл і назад: { veselka: 1, clips: { ключ: data-адреса } }
+const fileText=()=>{$('fsave').textContent=tr('Зберегти записи у файл','Save recordings to a file');$('fload').textContent=tr('Додати записи з файлу','Add recordings from a file');$('fsave').disabled=!Object.keys(clips).length};
+const dataUrl=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)});
+async function saveClips(){try{const k=await clipStore('readonly',s=>s.getAllKeys()),b=await clipStore('readonly',s=>s.getAll()),out={};for(let i=0;i<k.length;i++)out[k[i]]=await dataUrl(b[i]);
+  await saveFile(new File([JSON.stringify({veselka:1,clips:out})],'veselka-voice.json',{type:'application/json'}));$('fs').textContent=tr(`У файлі записів: ${k.length}.`,`Recordings in the file: ${k.length}.`)}catch{$('fs').textContent=tr('Не вдалося зберегти файл.','Could not save the file.')}}
+// записи, що вже є на телефоні, не чіпаємо; чужий чи зіпсований файл нічого не змінює
+async function loadClips(f){try{const d=JSON.parse(await f.text()),good=Object.entries(d.clips).filter(([k,u])=>/^[a-z]+[^\s]{0,20}$/.test(k)&&/^data:audio\/[^,]*;base64,./.test(u)).slice(0,200);if(d.veselka!=1||!good.length)throw 0;
+  const add=[];for(const[k,u]of good)if(!clips[k])add.push([k,await(await fetch(u)).blob()]);if(add.length)await clipStore('readwrite',s=>{let q;for(const[k,b]of add)q=s.put(b,k);return q});for(const[k,b]of add)setClip(k,b);
+  $('fs').textContent=tr(`Додано записів: ${add.length}.`,`Recordings added: ${add.length}.`)+(add.length<good.length?tr(' Ті, що вже були, лишилися.',' The ones already here were kept.'):'')}catch{$('fs').textContent=tr('Цей файл не підходить.','This file does not work.')}fileText();recText()}
+$('fsave').onclick=saveClips;$('fload').onclick=()=>$('ffile').click();$('ffile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)return loadClips(f)};
 const setClip=(k,b)=>{if(clips[k])URL.revokeObjectURL(clips[k]);if(b)clips[k]=URL.createObjectURL(b);else delete clips[k]};
 (async()=>{try{const k=await clipStore('readonly',s=>s.getAllKeys()),b=await clipStore('readonly',s=>s.getAll());k.forEach((k,i)=>setClip(k,b[i]))}catch{}})();
 let mic=null,micFor='',sure='';
-function recText(){$('rt').textContent=$('recb').textContent=tr('Записати свій голос','Record your voice');$('rp').textContent=tr('Гра говоритиме твоїм голосом. Записи лишаються тільки на цьому телефоні.','The game will speak with your voice. Recordings stay on this phone only.');$('rx').textContent=tr('Готово','Done');
+function recText(){$('rt').textContent=$('recb').textContent=tr('Записати свій голос','Record your voice');$('rp').textContent=tr('Гра говоритиме твоїм голосом. Записи лишаються тільки на цьому телефоні, тож збережи їх у файл.','The game will speak with your voice. Recordings stay on this phone only, so save them to a file.');$('rx').textContent=tr('Готово','Done');
   [...$('rtabs').children].forEach((b,i)=>{b.textContent=[tr('Фрази','Phrases'),tr('Літери','Letters'),tr('Числа','Numbers'),tr('Кольори','Colours'),tr('Друзі','Friends')][i];b.setAttribute('aria-pressed',i==group);b.disabled=!!mic;b.onclick=()=>{group=i;sure='';recText();$('rl').scrollTop=0}});
   $('rl').className=group&&group<3?'short':'';$('rl').replaceChildren(...VOICES[group]().map(([k,uk,en])=>{const row=document.createElement('div'),t=document.createElement('p'),b=(s,f,off)=>{const b=document.createElement('button');b.textContent=s;b.disabled=!!off;b.setAttribute('aria-label',`${s}: ${tr(uk,en)}`);b.onclick=f;return b};t.textContent=tr(uk,en);
     const now=mic&&micFor==k;row.append(t,b(now?tr('Стоп','Stop'):tr('Запис','Record'),()=>recordClip(k),mic&&!now),b(tr('Слухати','Play'),()=>{const m=mute;mute=false;speak(k);mute=m},mic||!clips[k]),b(sure==k?tr('Точно?','Sure?'):tr('Стерти','Delete'),async()=>{if(sure!=k){sure=k;return recText()}sure='';try{await clipStore('readwrite',s=>s.delete(k));setClip(k)}catch{$('rs').textContent=tr('Не вдалося стерти.','Could not delete it.')}recText()},mic||!clips[k]));if(now)row.className='on';return row}))}
@@ -725,7 +741,7 @@ async function recordClip(k){if(mic)return void mic.stop?.();hush();sure='';mic=
     const r=new MediaRecorder(s),parts=[],end=setTimeout(()=>mic==r&&r.stop(),8000);mic=r;r.ondataavailable=e=>parts.push(e.data);
     r.onstop=async()=>{clearTimeout(end);off();mic=null;const b=new Blob(parts,{type:r.mimeType});try{if(b.size){await clipStore('readwrite',s=>s.put(b,k));setClip(k,b)}}catch{$('rs').textContent=tr('Не вдалося зберегти запис.','Could not save the recording.')}recText()};r.start()}
   catch{mic=null;$('rs').textContent=tr('Немає доступу до мікрофона.','No access to the microphone.')}recText()}
-$('recb').hidden=!(window.MediaRecorder&&navigator.mediaDevices?.getUserMedia);$('recb').onclick=()=>{$('rs').textContent='';recText();$('rec').showModal()};$('rx').onclick=()=>$('rec').close();$('rec').onclose=()=>{mic?.stop?.();hush();sure=''};
+$('recb').hidden=!(window.MediaRecorder&&navigator.mediaDevices?.getUserMedia);$('recb').onclick=()=>{$('rs').textContent='';recText();$('rec').showModal()};$('rx').onclick=()=>$('rec').close();$('rec').onclose=()=>{mic?.stop?.();hush();sure='';fileText()};
 
 /* ---------- код для перенесення прогресу: 88 бітів даних і 12 контрольних, 20 знаків ----------
    порядок і ширина полів сталі: якщо їх змінити, старі коди перестануть діяти */
@@ -759,12 +775,12 @@ function certificate(){const c=$('paper'),old=g;g=c.getContext('2d');const w=120
   c.setAttribute('aria-label',`${tr('Грамота','Certificate')}: ${who}`)}
 $('certb').onclick=()=>{$('name').value=who;certificate();$('cert').showModal();$('cx').focus()};$('cx').onclick=()=>$('cert').close();
 $('name').oninput=()=>{who=$('name').value.trim();keep('veselka-name',who);certificate()};
-$('save').onclick=()=>$('paper').toBlob(async b=>{const f=new File([b],'veselka.png',{type:'image/png'});
-  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))try{return await navigator.share({files:[f]})}catch(e){if(e.name=='AbortError')return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)});
+async function saveFile(f){if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))try{return await navigator.share({files:[f]})}catch(e){if(e.name=='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+$('save').onclick=()=>$('paper').toBlob(b=>saveFile(new File([b],'veselka.png',{type:'image/png'})));
 
 const TABS=[levels,games,wardrobe,album,lessons],ICONS=[()=>at(72,196,1.5,()=>animal('bear',{happy:1})),()=>at(72,58,1.7,()=>{path('M0 28 Q-7 38 0 48');elo(0,0,25,30,RB[0]);el(-9,-11,5,8,'#fff9',.5)}),()=>at(72,340,2.2,()=>dress('crown')),()=>bead('heart',72,74,44,'#ff4f93'),()=>board(tr('А','A'),72,72,2)];
-function tab(n){const names=[tr('Рівні','Levels'),tr('Ігри','Games'),tr('Шафа','Closet'),tr('Друзі','Friends'),tr('Вчусь','Learn')];[...$('tabs').children].forEach((b,i)=>{b.replaceChildren(pic(ICONS[i]),names[i]);b.toggleAttribute('data-new',i==2&&n!=2&&unseen());b.setAttribute('aria-pressed',i==n);b.onclick=()=>tab(i)});document.querySelectorAll('.tab').forEach((p,i)=>p.hidden=i!=n);$('certb').disabled=!won(LAST);$('certb').replaceChildren(tr('Грамота','Certificate'));if(!won(LAST)){const e=document.createElement('small');e.textContent=tr('після відьми','after the witch');$('certb').append(e)}TABS[n]()}
+function tab(n){const names=[tr('Рівні','Levels'),tr('Ігри','Games'),tr('Шафа','Closet'),tr('Друзі','Friends'),tr('Вчусь','Learn')];[...$('tabs').children].forEach((b,i)=>{b.replaceChildren(pic(ICONS[i]),names[i]);b.toggleAttribute('data-new',i==2&&n!=2&&unseen());b.setAttribute('aria-pressed',i==n);b.hidden=!ready(NEED[i]);b.onclick=()=>tab(i)});document.querySelectorAll('.tab').forEach((p,i)=>p.hidden=i!=n);$('certb').disabled=!won(LAST);$('certb').replaceChildren(tr('Грамота','Certificate'));if(!won(LAST)){const e=document.createElement('small');e.textContent=tr('після відьми','after the witch');$('certb').append(e)}TABS[n]()}
 $('lv').onclick=()=>menu(0);
 // торкнулися повз вікно: закриваємо його
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{const r=d.getBoundingClientRect();if(e.target==d&&e.detail&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close()});
@@ -974,11 +990,12 @@ let stars=[],got=0,gained=[]; // зірочки: 3 за повне здоров'
 const starText=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 try{const a=JSON.parse(localStorage.getItem('veselka-stars'));if(Array.isArray(a))stars=a.map(n=>Math.max(0,Math.min(3,n|0)))}catch{}
 const total=()=>stars.reduce((a,n)=>a+(n||0),0);
-const news=()=>gained.length?'\n'+tr(`Нове в шафі: ${gained.map(w=>w[2]).join(', ')}!`,`New in the closet: ${gained.map(w=>w[3]).join(', ')}!`):'';
+const LATER=[,['на початку гри тепер є меню','there is a menu on the first screen'],['подарунок щодня й ігри «Вчусь» у меню','a present every day, and Learn games in the menu'],['ігри для двох у меню','games for two in the menu']];let later=null; // що відкрилося після цього рівня
+const news=()=>(later?'\n'+tr(`Нове: ${later[0]}!`,`New: ${later[1]}!`):'')+(gained.length?'\n'+tr(`Нове в шафі: ${gained.map(w=>w[2]).join(', ')}!`,`New in the closet: ${gained.map(w=>w[3]).join(', ')}!`):'');
 const won=i=>i<top||stars[i]>0,freed=k=>won(LV.findIndex(L=>L.k==k));
 try{const w=localStorage.getItem('veselka-wear');if(WEAR.some(([k,n])=>k==w&&total()>=n))wear=w;const h=localStorage.getItem('veselka-shot');if(SHOTS.some(([k,n])=>k==h&&total()>=n))shot=h;const c=localStorage.getItem('veselka-hero');if(POWER[c]&&freed(c))hero=c;met=localStorage.getItem('veselka-met')||''}catch{}
 const onward=()=>{from=-1;start(lv+1)},retry=()=>{$('box').hidden=true;start(lv,duo,true)};
-function win(){lost=0;const had=total();got=hp>=maxHp?3:hp>=maxHp/2?2:1;stars[lv]=Math.max(stars[lv]||0,got);gained=[...WEAR,...SHOTS].filter(([,n])=>n>had&&n<=total());keep('veselka-stars',JSON.stringify(stars));bonus=null;slow=0;mode='free';tm=0;ptrs.clear();balls=[];gn.forEach(q=>{if(!q.good&&!q.off)turnGood(q,pos(q))});if(lv<=top)top=Math.max(top,lv+1);keep('veselka-top',top);store(lv<LAST?Math.max(saved,lv+1):saved==LAST?0:saved)}
+function win(){lost=0;const had=total();got=hp>=maxHp?3:hp>=maxHp/2?2:1;stars[lv]=Math.max(stars[lv]||0,got);gained=[...WEAR,...SHOTS].filter(([,n])=>n>had&&n<=total());keep('veselka-stars',JSON.stringify(stars));bonus=null;slow=0;mode='free';tm=0;ptrs.clear();balls=[];gn.forEach(q=>{if(!q.good&&!q.off)turnGood(q,pos(q))});later=null;if(lv<=top&&lv+1>top){top=lv+1;later=all?null:LATER[top]}keep('veselka-top',top);store(lv<LAST?Math.max(saved,lv+1):saved==LAST?0:saved)}
 cv.addEventListener('pointerdown',e=>{const x=e.clientX,y=e.clientY;if(mode=='end')return firework(x,y);if(mode=='title'){if(party){firework(x,y);say(HAPPY())}else poke(x,y);return}if(mode=='house')return pet(x,y);ptrs.set(e.pointerId,{x,y});shoot(x,y)});
 addEventListener('pointermove',e=>{if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY})});
 for(const n of['pointerup','pointercancel'])addEventListener(n,e=>ptrs.delete(e.pointerId));addEventListener('blur',()=>ptrs.clear());

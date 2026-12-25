@@ -180,6 +180,15 @@ async function second() {
   const { want } = t.G.lessonState(); t.G.answer(false); check('a miss is remembered', JSON.parse(localStorage.getItem('veselka-learn'))['num' + want] == 1, localStorage.getItem('veselka-learn'));
   for (let i = 0; i < 20; i++) t.G.step(.05); t.G.answer(true); check('a second try does not wipe the miss', JSON.parse(localStorage.getItem('veselka-learn'))['num' + want] == 1 && t.G.s.found == 1, localStorage.getItem('veselka-learn'));
 
+  // a new player meets things one by one
+  t = await open(); const seen = () => [t.$('lv').hidden ? '' : [...t.$('tabs').children].map((b, i) => b.hidden ? '' : i).join(''), t.$('daily').hidden ? '' : 'present'].join(' ').trim(), grow = [seen()], told = [];
+  for (let lv = 0; lv < 3; lv++) { t.begin(lv); t.play(); for (let i = 0; i < 90; i++) t.G.step(.05); told.push(/Нове: /.test(t.$('bp').textContent)); t.$('alt').click(); if (!t.$('lv').hidden) { t.$('lv').click(); t.$('mx').click(); } grow.push(seen()); }
+  check('the menu grows with the first levels', grow.join('|') == '|023|0234 present|01234 present' && told.every(Boolean), [grow, told]);
+  t.begin(0); t.play(); for (let i = 0; i < 90; i++) t.G.step(.05); check('replaying announces nothing', !/Нове: /.test(t.$('bp').textContent), t.$('bp').textContent);
+  t = await open(); t.$('gear').click(); t.$('all').click(); check('a grown-up can open everything', !t.$('lv').hidden && !t.$('daily').hidden && t.$('all').hidden); t = await open({}, true); check('and it stays open', !t.$('lv').hidden);
+  t = await open(); t = await open({}, true); check('a second visit does not open the menu by itself', t.$('lv').hidden);
+  t = await open({ 'veselka-v': '2' }); check('old players keep the whole menu', !t.$('lv').hidden && !t.$('daily').hidden);
+
   // learning levels
   const finish = right => { for (let n = 0; n < 10; n++) { for (let i = 0; i < 80 && t.G.lessonState().syms.length < 3; i++) t.G.step(.05); if (n >= right) { t.G.answer(false); for (let i = 0; i < 10; i++) t.G.step(.05); } t.G.answer(true); for (let i = 0; i < 60 && t.G.lessonState().syms.length; i++) t.G.step(.05); } };
   t = await open({ 'veselka-v': '2' }); const few = new Set(); t.G.lesson('abc'); t.$('ok').click(); for (let i = 0; i < 200; i++) { t.G.pickTask(); few.add(t.G.lessonState().want); } check('a beginner meets five letters', few.size == 5, [...few]);
@@ -220,6 +229,17 @@ async function second() {
   t = await open({ 'veselka-v': '2' }); fake(false); await later(() => t.G.clips().go); check('it is still there next time', !!t.G.clips().go);
   t.$('gear').click(); t.$('recb').click(); rowButton(1, 0).click(); await later(); check('no microphone: a clear message', /мікрофон/.test(t.$('rs').textContent) && !rowButton(1, 0).disabled, t.$('rs').textContent);
   rowButton(0, 2).click(); check('deleting asks first', !!t.G.clips().go && rowButton(0, 2).textContent == 'Точно?'); rowButton(0, 2).click(); await later(() => !t.G.clips().go); check('then deletes', !t.G.clips().go);
+
+  // recordings to a file and back
+  t = await open({ 'veselka-v': '2' }); t.$('gear').click(); check('nothing to save yet', t.$('fsave').disabled);
+  const load = async text => { const d = new t.w.DataTransfer(); d.items.add(new t.w.File([text], 'v.json')); t.$('ffile').files = d.files; t.$('fs').textContent = ''; t.$('ffile').onchange({ target: { files: d.files } }); await later(() => t.$('fs').textContent); return t.$('fs').textContent; };
+  const sound = s => 'data:audio/webm;codecs=opus;base64,' + btoa(s), voices = c => JSON.stringify({ veselka: 1, clips: c });
+  const refused = []; for (const bad of ['{oops', '{}', 'null', voices({}), voices({ go: 'https://example.com/a.webm' }), voices({ go: 'data:text/html;base64,aGk=' }), JSON.stringify({ clips: { go: sound('x') } })]) refused.push(/не підходить/.test(await load(bad))); check('foreign files are refused', refused.every(Boolean) && !Object.keys(t.G.clips()).length, refused);
+  check('recordings come from a file', /: 2\./.test(await load(voices({ go: sound('first'), 'numХ': sound('two'), 'hue#e8283c': 'nonsense' }))) && !!t.G.clips().go && !t.$('fsave').disabled, t.$('fs').textContent);
+  check('what is already here is kept', /: 1\. .*лишилися/.test(await load(voices({ go: sound('second'), win: sound('three') }))) && await (await fetch(t.G.clips().go)).text() == 'first', t.$('fs').textContent);
+  let file; t.w.HTMLAnchorElement.prototype.click = function () { file = fetch(this.href).then(r => r.text()); }; t.$('fs').textContent = ''; t.$('fsave').click(); await later(() => t.$('fs').textContent); const out = JSON.parse(await file);
+  check('and go back to a file', out.veselka == 1 && Object.keys(out.clips).sort().join() == 'go,numХ,win' && atob(out.clips.go.split(',')[1]) == 'first', out);
+  t = await open({ 'veselka-v': '2' }); await later(() => t.G.clips().go); check('they stay after a restart', !!t.G.clips().win); let wiped = false; t.w.indexedDB.deleteDatabase('veselka').onsuccess = () => wiped = true; await later(() => wiped);
 
   // letters, numbers and names in a parent's voice; the next question waits for "yes"
   t = await open({ 'veselka-v': '2' }); fake(); played.length = 0; let last; t.w.Audio = class { constructor(u) { this.u = u; last = this; } play() { played.push(this.u); this.paused = false; return Promise.resolve(); } pause() { this.paused = true; } };
