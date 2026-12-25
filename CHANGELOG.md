@@ -16,7 +16,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 
 ## New games
 
-All open from one page, `games/`, which also shows progress. Heroes, stories and drawings are original.
+The main page lets the player pick a game and shows progress. The Kitty game is hidden for now: it stays at `kitty.html`, with everyone's progress, but nothing links to it. Heroes, stories and drawings are original.
 
 - **Zoryk the Digger:** a star-nosed mole digs tunnels, finds lost things for friends and leads water to flowers. 8 levels, a hidden treasure in each.
 - **Nutty's Garage:** a hedgehog mechanic builds 6 cars out of vegetables and fruit. Drag the parts, pick a paint, then drive and hop for apples.
@@ -101,7 +101,7 @@ All open from one page, `games/`, which also shows progress. Heroes, stories and
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
 - The code is split into readable files under `js/`; GitHub joins them into one page for players.
-- There are 249 automatic tests and a README. The site updates only when every test passes.
+- There are 254 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 

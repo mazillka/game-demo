@@ -4,8 +4,8 @@ cd "$(dirname "$0")/.." || exit 1
 CHROME=${CHROME:-$(command -v google-chrome || echo "/c/Program Files/Google/Chrome/Application/chrome.exe")}
 PY=$(command -v python3 >/dev/null && python3 -c '' 2>/dev/null && echo python3 || echo python)
 site=$(mktemp -d)
-cp -r ./*.* js shared games zoryk garage tests "$site" && "$PY" inline.py > "$site/index.html" || exit 1
-for f in games zoryk garage; do "$PY" inline.py $f/index.html > "$site/$f/index.html" || exit 1; done
+cp -r ./*.* js shared games zoryk garage tests "$site" && "$PY" inline.py > "$site/index.html" && "$PY" inline.py kitty.html > "$site/kitty.html" || exit 1
+for f in zoryk garage; do "$PY" inline.py $f/index.html > "$site/$f/index.html" || exit 1; done
 "$PY" -m http.server 8124 --bind 127.0.0.1 --directory "$site" >/dev/null 2>&1 & server=$!
 profile=$(mktemp -d)
 trap 'kill $server; rm -rf "$profile" "$site"' EXIT

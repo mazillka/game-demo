@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<title>Киця Веселка</title>
+<meta name="claude:search" content="A browser game for children in Ukrainian. A magic unicorn cat shoots rainbows from her horn at angry gnomes, frees eleven animals turned to stone across eleven places, one level after another, then turns a witch kind; opens with a short animated story and ends in an ice cream party with confetti and fireworks. Crayon-textured cartoon look with a boss power bar, tap or keyboard control, a casual arcade shooter.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preload" href="font-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#8fd3ff">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="robots" content="noindex">
+<link rel="icon" href="kitty-192.png">
+<link rel="apple-touch-icon" href="kitty-192.png">
+<meta name="description" content="Чарівна киця-єдиноріг рятує звірят веселкою. Безкоштовна гра для дітей.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Киця Веселка">
+<meta property="og:description" content="Чарівна киця-єдиноріг рятує звірят веселкою. Безкоштовна гра для дітей.">
+<meta property="og:url" content="https://mazillka.github.io/game-demo/">
+<meta property="og:image" content="https://mazillka.github.io/game-demo/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="c" aria-label="Поле гри"></canvas>
+
+<div id="hud" hidden>
+  <div id="hp" role="img" aria-label="Здоров'я"></div>
+  <div id="left"></div>
+  <button id="snd" aria-label="Звук"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z"/><path id="wave" d="M16 9q2 3 0 6M19 6q4 6 0 12"/></svg></button>
+  <button id="pause" aria-label="Пауза"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+</div>
+
+<div id="boss" role="img" hidden><canvas id="hag"></canvas><div id="bar"><div id="power"></div></div></div>
+<div id="title"><h1>Киця Веселка</h1>
+  <div id="btns"><button class="go" id="cont" hidden>Продовжити</button><button class="go" id="play">Нова гра</button><button id="lv">Рівні</button></div>
+  <a id="hub" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#ff6f91"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#ffc62b"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#58b56c"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#6fb6ff"/></svg></a>
+  <button id="daily" hidden><canvas width="96" height="96"></canvas></button><p id="tip" role="status" hidden></p><button id="gear"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2L7 7M17 17l2.8 2.8M19.8 4.2L17 7M7 17l-2.8 2.8"/></svg></button>
+</div>
+<dialog id="map" tabindex="-1"><div id="tabs"><button></button><button></button><button></button><button></button><button></button></div>
+  <div class="tab"><div id="lvls" class="grid"></div></div>
+  <div class="tab" hidden><div id="games" class="grid"></div></div>
+  <div class="tab" hidden><h2 id="ht"></h2><div id="heroes" class="grid"></div><h2 id="wt"></h2><div id="wears" class="grid"></div><h2 id="sht"></h2><div id="shots" class="grid"></div></div>
+  <div class="tab" hidden><div id="pair"><button class="go" id="house"></button><button id="certb"></button></div><h2 id="at"></h2><p id="fact" role="status"></p><div id="album" class="grid"></div></div>
+  <div class="tab" hidden><div id="lessons" class="grid"></div></div>
+  <button id="mx">Закрити</button></dialog>
+<div id="room" hidden><div id="purse"></div><button id="deco"></button><button id="out"></button></div>
+<dialog id="shop" aria-labelledby="pt"><h2 id="pt"></h2><div id="goods" class="grid"></div><button id="px"></button></dialog>
+<dialog id="set" aria-labelledby="st"><h2 id="st"></h2><div id="stabs"><button></button><button></button><button></button></div>
+  <div class="sec"><button id="easy"></button><button id="snd2"></button><button id="lang"></button><button id="all"></button></div>
+  <div class="sec" hidden><button id="aloud"></button><button id="recb"></button><button id="fsave"></button><button id="fload"></button><input id="ffile" type="file" accept=".json,application/json" hidden><p id="fs" role="status"></p></div>
+  <div class="sec" hidden><button id="limit"></button><button id="repb"></button><button id="moveb"></button><fieldset><legend id="bl"></legend><select id="bd"></select><select id="bm"></select></fieldset></div>
+  <button class="go" id="sx"></button></dialog>
+<dialog id="report" aria-labelledby="qt"><h2 id="qt"></h2><p id="qp"></p><div id="ql"></div><button class="go" id="qx"></button></dialog>
+<dialog id="rec" aria-labelledby="rt"><h2 id="rt"></h2><p id="rp"></p><div id="rtabs"><button></button><button></button><button></button><button></button><button></button></div><div id="rl"></div><p id="rs" role="status"></p><button class="go" id="rx"></button></dialog>
+<dialog id="move" aria-labelledby="vt"><h2 id="vt"></h2><p id="v1"></p><output id="code"></output><button id="copy"></button><p id="v2"></p><input id="codein" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24"><button id="apply"></button><p id="v3" role="status"></p><button id="vx"></button></dialog>
+<dialog id="cert" aria-labelledby="ct"><h2 id="ct"></h2><canvas id="paper" width="1200" height="850" role="img"></canvas><input id="name" maxlength="24" autocomplete="off"><button class="go" id="save"></button><button id="cx"></button></dialog>
+<button id="skip" hidden>Пропустити</button><div id="cap" aria-live="polite" hidden></div>
+<div id="box" role="dialog" aria-labelledby="bt" hidden><h2 id="bt"></h2><div id="stars" role="img" hidden></div><canvas id="demo" width="480" height="200" aria-hidden="true" hidden></canvas><p id="bp"></p><div><button class="go" id="ok"></button><button id="redo" hidden></button><button id="alt"></button></div></div>
+
+<dialog id="oops" aria-labelledby="ot"><h2 id="ot"></h2><p id="op"></p><button class="go" id="ob"></button></dialog>
+<script src="js/crash.js"></script>
+<img id="cat-front" src="cat-front.webp" alt="" hidden>
+<img id="cat-back" src="cat-back.webp" alt="" hidden>
+<script src="shared/learn.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/drawing.js"></script>
+<script src="js/animals.js"></script>
+<script src="js/places.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/state.js"></script>
+<script src="js/album.js"></script>
+<script src="js/house.js"></script>
+<script src="js/parents.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/progress-code.js"></script>
+<script src="js/windows.js"></script>
+<script src="js/story.js"></script>
+<script src="js/shooting.js"></script>
+<script src="js/learning.js"></script>
+<script src="js/balloons.js"></script>
+<script src="js/hints.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/loop.js"></script>
+<script>if(!/^(localhost|127\.)/.test(location.hostname))navigator.serviceWorker?.register('sw.js').catch(()=>{})</script></body></html>

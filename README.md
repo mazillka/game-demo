@@ -1,14 +1,15 @@
-# Киця Веселка (Rainbow Kitty)
+# Ігри для дітей (Games for children)
 
-A free browser game for children, in Ukrainian and English. A unicorn cat shoots rainbows at angry gnomes, frees eleven friends turned to stone, and makes the witch kind.
+Безкоштовні ігри українською (є й англійська): «Зорик-копач» і «Гараж Гайки». Без реклами, програти не можна.
+
+Free browser games in Ukrainian and English: Zoryk the Digger and Nutty's Garage. No ads, and you cannot lose.
 
 **Play:** https://mazillka.github.io/game-demo/ (it can be installed on a phone and works offline)
 
 ## Files
 
-- `index.html`: the page. `style.css`: how it looks. `cat-front.webp`, `cat-back.webp`: the kitty.
-- `js/`: the game, with no libraries. The files share their names and load in the order listed in `index.html`. Difficulty numbers are in `js/settings.js`, under `НАЛАШТУВАННЯ`.
-- `games/`: the page where a player picks a game. `zoryk/`: Zoryk the Digger. `garage/`: Nutty's Garage.
+- `index.html`: the page where a player picks a game, with `games/`. `zoryk/`: Zoryk the Digger. `garage/`: Nutty's Garage.
+- `kitty.html`, `style.css`, `js/`: an older game, hidden for now: nothing links to it. Its files share their names and load in the order listed in `kitty.html`. Difficulty numbers are in `js/settings.js`, under `НАЛАШТУВАННЯ`.
 - `shared/`: what the games have in common. `learn.js` (letters, numbers, colours, difficulty) serves all three; the rest serves the two new ones.
 - `inline.py`: joins everything into one page. GitHub runs it before publishing, so a phone never mixes files of two versions. You do not need it to run the game.
 - `sw.js`: offline support. `manifest.webmanifest`: install settings.
@@ -34,4 +35,4 @@ Pushing to `main` updates the site only if every test passes. If one fails, play
 
 ## Changing levels
 
-Saved progress stores level numbers. If you add, remove or reorder levels, convert old saves too: see `veselka-v` in `index.html`.
+Saved progress stores level numbers. If you add, remove or reorder levels, convert old saves too: see `veselka-v` in `js/`.

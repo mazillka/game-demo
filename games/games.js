@@ -1,4 +1,4 @@
-// Сторінка вибору гри. Нова гра: картка в index.html і рядок тут
+// Сторінка вибору гри. Нова гра: картка в ../index.html і рядок тут
 const read = (k) => {
   try {
     return localStorage.getItem(k);
@@ -21,11 +21,6 @@ const done = (k, n) => {
   return d ? tr(`Пройдено ${d} з ${n}`, `${d} of ${n} done`) : '';
 };
 const GAMES = {
-  kitty: [
-    tr('Киця Веселка', 'Rainbow Kitty'),
-    tr('Рятуй друзів веселкою, вчи літери й числа', 'Save friends with rainbows, learn letters and numbers'),
-    stars(),
-  ],
   zoryk: [
     tr('Зорик-копач', 'Zoryk the Digger'),
     tr('Копай ходи, шукай загублене, поливай квіти', 'Dig tunnels, find lost things, water the flowers'),
@@ -37,10 +32,6 @@ const GAMES = {
     done('garage', 6),
   ],
 };
-function stars() {
-  const n = list('veselka-stars', (a) => a).reduce((s, x) => s + Math.max(0, Math.min(3, x | 0)), 0);
-  return n ? `★ ${n} ${tr('з', 'of')} 36` : '';
-}
 document.documentElement.lang = tr('uk', 'en');
 document.title = document.querySelector('h1').textContent = tr('Усі ігри', 'All games');
 for (const a of document.querySelectorAll('[data-game]'))

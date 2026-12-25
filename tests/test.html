@@ -11,7 +11,7 @@ const check = (name, ok, info = '') => { if (!ok) failed++; log.textContent += `
 async function open(save = {}, keepSave) {
   if (!keepSave) { localStorage.clear(); for (const k in save) localStorage.setItem(k, save[k]); }
   frame?.remove();
-  frame = document.createElement('iframe'); frame.style.cssText = 'width:360px;height:745px'; frame.src = '../index.html';
+  frame = document.createElement('iframe'); frame.style.cssText = 'width:360px;height:745px'; frame.src = '../kitty.html';
   document.body.append(frame); await new Promise(r => frame.onload = r); await wait(150);
   const w = frame.contentWindow, $ = i => w.document.getElementById(i), G = w.game;
   const space = () => { w.dispatchEvent(new w.KeyboardEvent('keydown', { code: 'Space' })); w.dispatchEvent(new w.KeyboardEvent('keyup', { code: 'Space' })); };
@@ -349,7 +349,7 @@ async function digger() {
   t = await openMole({ 'veselka-limit': '15', 'veselka-played': JSON.stringify({ d: new Date().toDateString(), s: 900 }) }); t.$('play').click(); check('zoryk: play time is shared with Kitty', /спати/.test(t.$('ct').textContent) && t.M.s.mode == 'title'); t.$('ok').click(); check('zoryk: and closes', !t.$('card').open);
   t = await openMole({ 'veselka-played': JSON.stringify({ d: new Date().toDateString(), s: 100 }) }); t.$('play').click(); t.$('ok').click(); t.run(220); check('zoryk: playing here counts too', JSON.parse(localStorage.getItem('veselka-played')).s >= 105, localStorage.getItem('veselka-played'));
   t = await openMole({ 'veselka-lang': 'en' }); const bad = []; for (let i = 0; i < 8; i++) { t.M.begin(i); if (/[а-яіїєґ]|undefined/i.test(t.$('card').innerText)) bad.push(i); t.$('card').close(); } check('zoryk: English is complete', !bad.length && !/[а-яіїєґ]/i.test(t.$('title').textContent), bad);
-check('zoryk: leads to all games', new URL(t.$('hub').href).pathname == '/games/');
+check('zoryk: leads to all games', new URL(t.$('hub').href).pathname == '/');
 }
 
 // third game: the garage, and the page with all games
@@ -406,10 +406,12 @@ async function garage() {
   t = await page('garage/index.html', { 'veselka-limit': '15', 'veselka-played': JSON.stringify({ d: new Date().toDateString(), s: 900 }) }); t.$('learn').children[0].click(); check('learning keeps to the play time', /спати/.test(t.$('ct').textContent));
 
   const cards = () => [...t.w.document.querySelectorAll('[data-game]')];
-  t = await page('games/index.html', { 'veselka-stars': '[3,2]', zoryk: '{"done":[0,1,2]}', garage: '{oops' }); check('all games: every game with its progress', cards().map(a => a.querySelector('i').textContent).join('|') == '★ 5 з 36|Пройдено 3 з 8|' && cards().every(a => a.querySelector('b').textContent), cards().map(a => a.innerText));
-  const dead = []; for (const a of cards()) { const r = await fetch(a.href); if (!r.ok || !/<canvas/.test(await r.text())) dead.push(a.href); } check('all games: every card opens a game', cards().length == 3 && !dead.length, dead);
-  t = await page('games/index.html', { 'veselka-lang': 'en' }); check('all games: English is complete', !/[а-яіїєґ]/i.test(t.w.document.body.innerText), t.w.document.body.innerText);
-  for (const p of ['index.html', 'garage/index.html']) { t = await page(p); check('all games: opens from ' + p, new URL(t.$('hub').href).pathname == '/games/'); }
+  t = await page('index.html', { 'veselka-stars': '[3,2]', zoryk: '{"done":[0,1,2]}', garage: '{oops' }); check('all games: every game with its progress', cards().map(a => a.querySelector('i').textContent).join('|') == 'Пройдено 3 з 8|' && cards().every(a => a.querySelector('b').textContent), cards().map(a => a.innerText));
+  const dead = []; for (const a of cards()) { const r = await fetch(a.href); if (!r.ok || !/<canvas/.test(await r.text())) dead.push(a.href); } check('all games: every card opens a game', cards().length == 2 && !dead.length, dead);
+  t = await page('index.html', { 'veselka-lang': 'en' }); check('all games: English is complete', !/[а-яіїєґ]/i.test(t.w.document.body.innerText), t.w.document.body.innerText);
+  check('all games: the letters come with the game', (await t.w.document.fonts.load('16px "Shantell Sans"', 'Гg')).length > 0);
+  for (const p of ['', 'zoryk/', 'garage/', 'manifest.webmanifest']) { const s = await (await fetch('../' + p)).text(); check('hidden game is not shown on /' + p, !/href="[^"]*kitty|<title>Киця|"name": "Киця|kitty-192/.test(s)); }
+  for (const p of ['kitty.html', 'garage/index.html']) { t = await page(p); check('all games: opens from ' + p, new URL(t.$('hub').href).pathname == '/'); }
 }
 
 (async () => {

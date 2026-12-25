@@ -4,14 +4,16 @@ Without a name it takes index.html.
 
 GitHub publishes that single page, so a phone never mixes files of two versions. Not needed for local work.
 """
-import base64, re, sys
+import base64, os, re, sys
 from pathlib import Path
 
 source = Path(__file__).parent / (sys.argv[1] if len(sys.argv) > 1 else 'index.html')
 root = source.parent
 text = lambda name: (root / name).read_text('utf-8')
+# addresses inside a stylesheet start from its own folder, but once inside the page they start from the page's folder
+css = lambda name: re.sub(r'url\((["\']?)(?!data:|#)([^)"\']+)\1\)', lambda m: f'url({os.path.relpath((root / name).parent / m[2], root)})'.replace(os.sep, '/'), text(name))
 page = text(source.name)
-page = re.sub(r'<link rel="stylesheet" href="([^"]+)">', lambda m: f'<style>\n{text(m[1])}</style>', page)
+page = re.sub(r'<link rel="stylesheet" href="([^"]+)">', lambda m: f'<style>\n{css(m[1])}</style>', page)
 page = re.sub(r'<script src="([^"]+)"></script>', lambda m: f'<script>\n{text(m[1])}</script>', page)
 kind = {'webp': 'image/webp', 'svg': 'image/svg+xml'}
 data = lambda name: base64.b64encode((root / name).read_bytes()).decode()

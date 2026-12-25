@@ -2,7 +2,7 @@
 // Everything else comes from the cache and is refreshed in the background.
 const CACHE = 'veselka';
 const HOME = new URL('./', location).pathname;
-const PAGES = [HOME, ...['games/', 'zoryk/', 'garage/'].map(p => HOME + p)];
+const PAGES = [HOME, ...['zoryk/', 'garage/'].map(p => HOME + p)];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -13,7 +13,7 @@ self.addEventListener('activate', e => e.waitUntil(clients.claim()));
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || !e.request.url.startsWith('http')) return;
-  const page = e.request.mode === 'navigate' && PAGES.find(p => [p, p + 'index.html'].includes(new URL(e.request.url).pathname));
+  const page = e.request.mode === 'navigate' && [...PAGES, HOME + 'kitty.html'].find(p => [p, p + 'index.html'].includes(new URL(e.request.url).pathname));
   const key = page || e.request;
   const fresh = fetch(e.request, page ? { cache: 'no-cache' } : {}).then(async r => {
     if (r.ok) await (await caches.open(CACHE)).put(key, r.clone());
