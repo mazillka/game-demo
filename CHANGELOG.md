@@ -1,6 +1,6 @@
 # Changes from the original game
 
-Everything that differs between the original `Киця Веселка v2.html` and the game as of 24 December 2026.
+Everything that differs between the original `Киця Веселка v2.html` and the game as of 25 December 2026.
 
 ## At a glance
 
@@ -11,7 +11,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 | Bosses | Witch | Witch and Gnome King |
 | Languages | Ukrainian | Ukrainian and English |
 | Works offline / installs as an app | No | Yes |
-| Game file | 175 KB | 199 KB |
+| Game file | 175 KB | 220 KB |
 
 ## New in the game
 
@@ -25,15 +25,25 @@ Everything that differs between the original `Киця Веселка v2.html` a
 - **Easy mode:** 15 health instead of 10, with slower and fewer gnomes.
 - **Music:** one tune for levels and another for the witch.
 - **Holidays:** snow falls and the cat wears a Santa hat from 1 December to 7 January.
+- **Super shots:** five hits in a row charge one. The cat fires a giant rainbow; a friend uses their own power.
+- **New gnomes:** one with an umbrella (from level 4), one on a snail (from level 6) and one who throws snowballs (from level 7). Snowballs can be shot down.
+- **Balloon round:** 20 seconds of popping balloons after levels 3, 6 and 9, with no way to lose.
+- **Scenery surprises:** tap the sun, clouds, trees or icebergs.
+- **Two players:** a shared endless game on one phone, with each player guarding one half.
+- **Friend heroes:** play as any friend you've freed.
+- **Shots:** hearts (6 stars), little stars (13) and bubbles (20).
+- **Sticker album:** 31 stickers of friends, gnomes and places, each with a fact.
+- **Friends' house:** freed friends move in. Eight decorations cost 28 of the 36 stars; buying them doesn't lock outfits or shots.
 
 ## Changed behaviour
 
 - **The witch** moved from level 10 to level 12, and friends now help against her.
 - **"Нова гра"** asks before restarting; it used to erase progress immediately.
+- **"Рівні" window:** has three tabs: levels, wardrobe and friends.
 - **Level map:** replay any level you've reached. Replaying an early one doesn't move "Продовжити" back.
 - **Sound:** the on/off choice is remembered.
 - **Settings:** a gear on the title screen opens easy mode, sound and language.
-- **Hints:** levels 2, 5 and 9 have new or longer ones.
+- **Hints:** levels 2, 4–7 and 9 have new or longer ones.
 - **Old saves** convert automatically.
 
 ## Phones and tablets
@@ -55,12 +65,12 @@ Everything that differs between the original `Киця Веселка v2.html` a
 
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
-- There are 36 automatic tests and a README. The site updates only when every test passes.
+- There are 63 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 
 - The cat drawings.
-- Gnome counts, speeds and mix on the original ten levels, apart from the King being the last gnome on levels 5 and 9.
+- Gnome counts and how often they come on the original ten levels. From level 4, about one in five is now a new kind, and the King comes last on levels 5 and 9.
 - Normal health (10) and witch strength (45).
 - The story and the ending, apart from the two new friends joining in.
 

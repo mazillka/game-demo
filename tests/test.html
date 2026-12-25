@@ -18,7 +18,7 @@ async function open(save = {}, keepSave) {
   const play = (shooting = true, limit = 6000, until = () => false) => { let i = 0; for (; i < limit && G.s.mode == 'play' && G.s.run && !until(); i++) { G.step(.05); if (i % 20 == 0) G.draw(); if (shooting && i % 7 == 0) space(); } return i; };
   const begin = lv => { G.start(lv); $('ok').click(); for (let i = 0; i < 24; i++) G.step(.05); };
   const openLevels = () => { $('lv').click(); const r = [...$('lvls').children].map((b, i) => b.disabled ? 0 : i + 1).filter(Boolean).join(); $('map').close(); return r; };
-  return { w, $, G, play, begin, openLevels };
+  return { w, $, G, space, play, begin, openLevels };
 }
 
 const saves = {
@@ -51,7 +51,7 @@ async function run() {
   t.play(false); check('endless mode saves the best score', t.G.s.record >= score && +localStorage.getItem('veselka-best') == t.G.s.record, t.G.s);
 
   t = await open({ 'veselka-v': '2', 'veselka-top': '5', 'veselka-stars': '[3,3,3]' });
-  t.$('lv').click(); const wears = () => [...t.$('wears').children];
+  t.$('lv').click(); t.$('tabs').children[1].click(); const wears = () => [...t.$('wears').children];
   check('9 stars unlock two outfits', wears().filter(b => !b.disabled).length == 3, wears().map(b => b.disabled));
   wears()[2].click(); check('an outfit can be worn', t.G.s.wear == 'wreath', t.G.s.wear);
   t = await open({}, true); check('the outfit is remembered', t.G.s.wear == 'wreath', t.G.s.wear);
@@ -63,7 +63,41 @@ async function run() {
   check('settings are remembered', !t.$('set').open && set == 'Easy: on,Sound: off,Українська', set);
   const on = ['2026-11-30', '2026-12-01', '2026-12-24', '2027-01-07', '2027-01-08', '2027-07-01'].map(d => +t.G.festive(new Date(d + 'T12:00'))).join('');
   check('snow and Santa hat only from 1 December to 7 January', on == '011100', on);
+
+  // every special gnome appears and can be cheered up; tapping the right things works
+  t = await open({ 'veselka-v': '2', 'veselka-top': '13', 'veselka-stars': '[3,3,3,3,3,3,3,3,3,3,3,3]' });
+  const all = new Set(); t.begin(last + 1); t.play(true, 2500, () => { [...t.G.s.kinds].forEach(k => all.add(k)); return all.size == 7; });
+  check('all seven kinds of gnomes appear', all.size == 7, [...all]);
+  t.begin(0); t.play(true, 6000, () => t.G.combo >= 5); check('five hits in a row charge a super shot', t.G.combo >= 5, t.G.combo);
+  t.begin(0); t.G.snowball(); const hp = t.G.s.hp; t.play(false, 100); check('a snowball costs one health', t.G.s.hp == hp - 1 && !t.G.s.balls, t.G.s);
+  t.begin(0); t.G.snowball(); t.play(true, 60); check('a snowball can be shot down', t.G.s.hp == hp && !t.G.s.balls, t.G.s);
+  t.begin(2); t.play(); for (let i = 0; i < 90; i++) t.G.step(.05); t.$('ok').click(); check('a balloon round follows level 3', t.G.s.mode == 'pop', t.G.s);
+  for (let i = 0; i < 450 && t.G.s.run; i++) { t.G.step(.05); if (i % 20 == 0) t.G.draw(); if (i % 5 == 0) t.space(); }
+  check('balloons pop and the round ends', t.G.s.popped > 10 && !t.G.s.run, t.G.s); t.$('ok').click(); check('level 4 follows the balloons', t.G.s.lv == 3 && t.G.s.mode == 'ready', t.G.s);
+  for (let lv = 0; lv <= last; lv++) { t.G.start(lv); if (!t.G.spots.length) check(`level ${lv + 1} has scenery to tap`, false); for (const s of t.G.spots) t.G.poke(s.x, s.y); t.G.step(.2); t.G.draw(); }
+
+  t.G.start(last + 1, true); t.$('ok').click(); for (let i = 0; i < 24; i++) t.G.step(.05); t.play(true, 1500);
+  check('two players both score', t.G.s.duo && t.G.s.sides.every(n => n > 0), t.G.s); t.play(false); check('two-player game ends without touching the solo best', !t.G.s.run && !t.$('box').hidden && t.G.s.record == 0, t.G.s);
+
+  t.G.start(last + 1, true); t.$('ok').click(); for (let i = 0; i < 24; i++) t.G.step(.05); 
+  const touch = (id, x) => t.$('c').dispatchEvent(new t.w.PointerEvent('pointerdown', { pointerId: id, clientX: x, clientY: 500, bubbles: true })); touch(1, 60); touch(2, 300);
+  check('two fingers shoot at the same time', t.G.s.beams == 2, t.G.s.beams);
+  const pick = (row, i) => { t.$('lv').click(); t.$('tabs').children[1].click(); t.$(row).children[i].click(); t.$('map').close(); };
+  for (let i = 1; i <= last; i++) { pick('heroes', i); t.begin(last + 1); t.G.combo = 5; t.play(true, 400, () => t.G.s.shout); check(`hero ${t.G.s.me} uses a power`, t.G.s.me != 'cat' && t.G.s.shout == t.G.s.me, t.G.s); }
+  t.G.start(last - 1); check('a stone friend is not played on their own level', t.G.s.me == 'cat', t.G.s.me);
+  for (const i of [1, 2, 3]) { pick('shots', i); t.begin(0); t.play(true, 60); t.G.draw(); }
+  t.$('lv').click(); t.$('tabs').children[2].click(); const stickers = [...t.$('album').children];
+  check('every sticker is collected', stickers.length == 31 && stickers.every(b => !b.disabled), stickers.map(b => +b.disabled).join(''));
+  check('every sticker has a fact', stickers.every(b => { b.click(); return t.$('fact').textContent.length > 20 && !/undefined/.test(t.$('fact').textContent); }));
+  t.$('house').click(); t.$('deco').click(); for (let i = 0; i < 8; i++) t.$('goods').children[i].click(); t.$('px').click(); t.G.step(.05); t.G.draw();
+  check('the house can be fully decorated with 36 stars', t.G.s.items.length == 8 && t.$('purse').textContent == '★ 8', t.$('purse').textContent);
+  t.$('out').click();
+  t = await open({}, true); check('hero, shot, stickers and house are remembered', t.G.s.shot == 'bubble' && t.G.s.items.length == 8 && t.G.s.met.length == 7 && t.G.s.mode == 'title', t.G.s);
+  t = await open({ 'veselka-hero': 'frog', 'veselka-shot': 'star', 'veselka-house': '{oops' }); t.G.start(0); check('locked or damaged choices are ignored', t.G.s.me == 'cat' && t.G.s.shot == 'beam' && !t.G.s.items.length, t.G.s);
+  t = await open({ 'veselka-lang': 'en', 'veselka-v': '2', 'veselka-top': '13', 'veselka-met': 'nbsultk' });
+
   let ukrainian = [];
+  t.$('lv').click(); for (const b of [...t.$('tabs').children]) { b.click(); [...t.$('album').children].forEach(b => { b.click(); if (/[а-яіїєґ]/i.test(t.$('fact').textContent)) ukrainian.push(t.$('fact').textContent); }); if (/[а-яіїєґ]|undefined/i.test(t.$('map').innerText)) ukrainian.push(t.$('map').innerText); } t.$('map').close();
   for (let lv = 0; lv <= last + 1; lv++) { t.G.start(lv); const s = ['bt', 'bp', 'ok', 'left'].map(i => t.$(i).textContent).join(' '); if (/[а-яіїєґ]|undefined/i.test(s)) ukrainian.push(s); }
   check('English is complete', !ukrainian.length, ukrainian);
 }
