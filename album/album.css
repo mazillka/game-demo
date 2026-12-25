@@ -1,0 +1,61 @@
+body {
+  background: linear-gradient(#ffe6f0, #fff3d6);
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+#album {
+  width: min(900px, 100%);
+  margin: auto;
+  padding: calc(66px + var(--st)) calc(12px + var(--sr)) calc(84px + var(--sb)) calc(12px + var(--sl));
+  text-align: center;
+}
+#hub {
+  position: fixed;
+  z-index: 1;
+}
+#count {
+  margin: 4px 0 14px;
+}
+#page {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 10px;
+}
+#page button {
+  padding: 4px;
+  border-radius: 20px;
+  opacity: 1;
+}
+#page canvas {
+  display: block;
+  width: 100%;
+}
+#page .new {
+  background: #ffe9a3;
+}
+#page :disabled {
+  background: #fff8ea88;
+  box-shadow: none;
+}
+#page :disabled canvas {
+  filter: brightness(0);
+  opacity: 0.13;
+}
+/* назва наліпки, якої щойно торкнулися */
+#name {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + var(--sb));
+  margin: 0;
+  padding: 8px 24px;
+  border-radius: 22px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 24px;
+  font-weight: 800;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+#name:empty {
+  display: none;
+}

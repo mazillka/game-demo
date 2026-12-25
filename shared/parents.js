@@ -96,19 +96,50 @@ $('limit').onclick = () => {
 
 /* ---------- читання вголос у налаштуваннях ---------- */
 function aloudText() {
-  const v = voice();
+  const v = (!eng && $('who')) || voice(); // записаний український голос можна завантажити завжди; у грі про кицю його немає
   $('aloud').disabled = !v;
+  if ($('who')) $('who').hidden = eng;
   $('aloud').textContent = v
     ? tr(`Читати вголос: ${aloud ? 'так' : 'ні'}`, `Read aloud: ${aloud ? 'on' : 'off'}`)
     : tr('Читати вголос: немає голосу', 'Read aloud: no voice');
 }
+const hello = async () => {
+  if ($('who'))
+    try {
+      if (!eng && who != 'phone' && !pack) $('fs').textContent = 'Завантажую голос, 14 МБ…';
+      await loadPack(true);
+      $('fs').textContent = '';
+    } catch {
+      $('fs').textContent = 'Голос не завантажився. Перевір інтернет і вибери його ще раз.';
+    }
+  if (aloud) say(tr('Привіт! Я читатиму тобі вголос.', 'Hello! I will read to you.'));
+};
 $('aloud').onclick = () => {
   aloud = !aloud;
   keep('veselka-aloud', +aloud);
   aloudText();
-  if (aloud) say(tr('Привіт! Я читатиму тобі вголос.', 'Hello! I will read to you.'));
+  if (aloud) hello();
   else hush();
 };
+// два записані голоси й голос самого телефона
+if ($('who')) {
+  for (const [k, t] of [
+    ['siren', 'жіночий'],
+    ['boyd', 'чоловічий'],
+    ['phone', 'з телефона'],
+  ])
+    $('who').add(new Option('Голос: ' + t, k, false, k == who));
+  $('who').setAttribute('aria-label', 'Голос, який читає');
+  $('who').onchange = () => {
+    hush();
+    who = $('who').value;
+    keep('veselka-voice', who);
+    aloud = true; // голос вибирають, щоб його почути
+    keep('veselka-aloud', 1);
+    aloudText();
+    hello();
+  };
+}
 window.speechSynthesis?.addEventListener?.('voiceschanged', aloudText);
 
 /* ---------- запис рідного голосу: лежить у IndexedDB цього телефона й нікуди не надсилається ---------- */

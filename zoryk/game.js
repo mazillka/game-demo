@@ -512,7 +512,7 @@ function check() {
   mode = 'joy';
   tm = 0;
   aim = null;
-  if (!save.done.includes(lv)) save.done.push(lv);
+  mark(save.done, lv);
   remember();
   tune([523, 659, 784, 1047, 784, 1047], 0.13);
 }
@@ -866,7 +866,7 @@ function finished() {
     found = gem?.got ? ' ' + tr('Скарб: ', 'Treasure: ') + L.treasure[eng ? 2 : 1] + '!' : '';
   card(
     tr('Дякуємо, Зорику!', 'Thank you, Zoryk!'),
-    tr(...L.end) + found,
+    tr(...L.end) + found + prize(),
     last ? tr('До саду', 'To the garden') : tr('Далі', 'Next'),
     last ? leave : () => begin(lv + 1),
     last ? tr('Ще раз', 'Play again') : tr('На початок', 'Home'),

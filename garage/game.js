@@ -503,7 +503,7 @@ function step(dt) {
       mode = 'joy';
       tm = 0;
       hop = up = 0;
-      if (!save.done.includes(lv)) save.done.push(lv);
+      mark(save.done, lv);
       save.colors[lv] = color;
       remember();
       tune([523, 659, 784, 1047, 784, 1047], 0.13);
@@ -755,7 +755,7 @@ function finished() {
   const last = lv == CARS.length - 1;
   card(
     tr('Доїхали!', 'We made it!'),
-    tr(...CARS[lv].end),
+    tr(...CARS[lv].end) + prize(),
     last ? tr('До гаража', 'To the garage') : tr('Далі', 'Next'),
     last ? leave : () => begin(lv + 1),
     last ? tr('Ще раз', 'Play again') : tr('На початок', 'Home'),

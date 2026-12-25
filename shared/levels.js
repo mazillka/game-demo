@@ -62,19 +62,20 @@ function begin(i) {
     () => portrait(i, false),
   );
 }
-function win() {
+// quiet: гра сама щойно зіграла останню ноту
+function win(quiet) {
   mode = 'joy';
   tm = 0;
-  if (!save.done.includes(lv)) save.done.push(lv);
+  mark(save.done, lv);
   keep(KEY, JSON.stringify(save));
-  tune([523, 659, 784, 1047, 784, 1047], 0.13);
+  if (!quiet) tune([523, 659, 784, 1047, 784, 1047], 0.13);
 }
 function finished() {
   mode = 'card';
   const last = lv == LEVELS.length - 1;
   card(
     tr('Дякуємо!', 'Thank you!'),
-    tr(...LEVELS[lv].end),
+    tr(...LEVELS[lv].end) + prize(),
     last ? tr('На початок', 'Home') : tr('Далі', 'Next'),
     last ? leave : () => begin(lv + 1),
     last ? tr('Ще раз', 'Play again') : tr('На початок', 'Home'),

@@ -3,7 +3,7 @@
 // Publishing adds the version at the end of this file, so after every update the phone downloads all games again.
 const CACHE = 'veselka';
 const HOME = new URL('./', location).pathname;
-const PAGES = [HOME, ...['zoryk/', 'garage/', 'wash/', 'choir/', 'stars/', 'umbrella/', 'paint/', 'order/', 'hide/', 'nanny/', 'flower/', 'rocket/', 'garland/', 'cards/', 'puzzle/', 'tidy/', 'dress/', 'tales/', 'rainbow/'].map(p => HOME + p)];
+const PAGES = [HOME, ...['zoryk/', 'garage/', 'wash/', 'choir/', 'stars/', 'umbrella/', 'paint/', 'order/', 'hide/', 'nanny/', 'flower/', 'rocket/', 'garland/', 'cards/', 'puzzle/', 'tidy/', 'dress/', 'tales/', 'rainbow/', 'album/', 'ark/', 'bible/', 'piano/'].map(p => HOME + p)];
 
 self.addEventListener('install', e => {
   self.skipWaiting();

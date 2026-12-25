@@ -353,6 +353,8 @@ check('zoryk: leads to all games', new URL(t.$('hub').href).pathname == '/');
 }
 
 // games with the shared level flow (shared/levels.js); each is played the way a child plays it
+// перелік речень на початку файла з голосом
+const heads = {}, head = async who => { const b = await (await fetch(`../voice/${who}.bin`)).arrayBuffer(), n = new DataView(b).getUint32(0), l = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))); if (Object.values(l).some(([a, k]) => k < 500 || 4 + n + a + k > b.byteLength)) return {}; return l; };
 async function small(half) {
   const page = async (path, save = {}, keepSave) => {
     if (!keepSave) { localStorage.clear(); for (const k in save) localStorage.setItem(k, save[k]); }
@@ -380,6 +382,9 @@ async function small(half) {
     stars(t) { const s = t.M.s; let p = s.spot(0); t.at('pointerdown', p.x, p.y); for (let i = 1; i < s.total; i++) { p = s.spot(i); t.at('pointermove', p.x, p.y); } t.at('pointerup', p.x, p.y); },
     umbrella(t) { t.at('pointerdown', 180, 600); t.run(3000, () => { const o = t.M.s.items.find(o => o.k == t.M.s.want); if (o) t.at('pointermove', o.x, 600); return t.won(); }); t.at('pointerup', 180, 600); },
     paint(t) { for (let y = -140; y < 146; y += 9) for (let x = -146; x < 150; x += 9) { const s = t.M.s; if (s.fills.every(f => f != null)) break; const n = s.fills.filter(f => f != null).length % 8; if (s.color != n) t.tap(s.pots[n].x, s.pots[n].y); t.tap(s.X + x * s.S, s.Y + y * s.S); } t.run(60, t.won); },
+    ark(t) { for (let k = 0; k < 40 && !t.won(); k++) { const s = t.M.s; if (s.busy) { t.run(3); continue; } const open = s.deck.find(d => d.up && !d.home), a = s.deck.find(d => !d.home), b = s.deck.find(d => d != a && d.k == a.k && !d.home); if (k == 0) { const x = s.deck.find(d => d.k != a.k); t.tap(a.x, a.y); t.tap(x.x, x.y); if (t.M.s.left != s.left || !t.M.s.busy) return; t.run(40, () => !t.M.s.busy); continue; } t.tap(a.x, a.y); t.tap(b.x, b.y); } },
+    bible(t) { PLAY.tales(t); },
+    piano(t) { const s0 = t.M.s; if (s0.want >= 0) { const no = s0.keys[(s0.want + 3) % 8]; t.tap(no.x, no.y); if (t.M.s.at) return; } for (let k = 0; k < 50 && !t.won(); k++) { const s = t.M.s, p = s.keys[Math.max(0, s.want)]; t.tap(p.x, p.y); t.run(2, t.won); } },
     order(t) { for (let k = 0; k < 6 && !t.won(); k++) { const s = t.M.s, p = s.tiles[s.cards.indexOf(s.put)]; if (p) t.tap(p.x, p.y); t.run(12, t.won); } },
   };
   for (const [turn, game] of Object.keys(PLAY).entries()) { if (turn % 2 != half) continue;
@@ -390,6 +395,8 @@ async function small(half) {
     t = await page(game, {}, true); check(game + ': progress stays', t.M.save.done.length == n && t.$('pick').children.length == n && t.$('play').textContent == 'Грати ще', t.M.save);
     t.M.begin(1); t.$('ok').click(); for (let i = 0; i < 400 && !t.won(); i++) { t.space(); t.run(12, t.won); } check(game + ': can be played with Space', t.won());
     t = await page(game, { [game]: '{"done":[0,77,"x",null]}' }); check(game + ': damaged save is cleaned', t.M.save.done.join() == '0');
+    { const said = []; t = await page(game); check(game + ': the album knows how many levels it has', t.w.eval('STAGES')[game] == n); t.w.__said = said; t.w.eval('say = (x) => __said.push(...sentences(x))'); for (let i = 0; i < n; i++) { t.M.begin(i); t.$('ok').click(); if (t.M.LEVELS[i].pages) PLAY.tales(t); t.$('card').close(); said.push(...t.w.eval('sentences')(t.M.LEVELS[i].end[0])); }
+      const mute = []; for (const who of ['siren', 'boyd']) { heads[who] ??= await head(who); mute.push(...said.filter(x => !heads[who][x])); } check(game + ': both recorded voices know every sentence', said.length > n * 2 && !mute.length, mute.slice(0, 5)); }
     t = await page(game, { 'veselka-lang': 'en' }); const bad = []; for (let i = 0; i < n; i++) { t.M.begin(i); if (/[а-яіїєґ]|undefined/i.test(t.$('card').innerText)) bad.push(i); if (t.M.LEVELS[i].end.length != 2) bad.push(i); } check(game + ': English has no Ukrainian left', !bad.length && !/[а-яіїєґ]/i.test(t.w.document.title + t.$('play').textContent), bad);
     t = await page(game, { 'veselka-limit': '15', 'veselka-played': JSON.stringify({ d: new Date().toDateString(), s: 900 }) }); t.$('play').click(); check(game + ': play time for today is over', t.M.s.mode == 'title' && t.$('card').open && /досить/.test(t.$('cp').textContent));
   }
@@ -483,7 +490,16 @@ async function garage() {
       for (const [, u] of s.matchAll(/(?:<(?:script|img|source|audio)[^>]* src="|<link rel="(?:stylesheet|preload|manifest)"[^>]* href="|url\(["']?)(?!data:|#)([^"')]+)/g)) { const f = new URL(u, new URL(p, root)).href; if (!f.startsWith(root.href) || !kept.includes(f.slice(root.href.length))) out.push(p + ' ' + u); } }
     check('offline: no page needs a file that is not kept on the phone', !out.length, out);
     const ev = new t.w.Event('beforeinstallprompt', { cancelable: true }); let asked = 0; ev.prompt = async () => { asked++; }; const hid = t.$('app').hidden; t.w.dispatchEvent(ev); const seen = !t.$('app').hidden; t.$('app').click(); await wait(30); check('app: install button works once and only after an offer', hid && ev.defaultPrevented && seen && asked == 1 && t.$('app').hidden, [hid, seen, asked]); }
-  const dead = []; for (const a of cards()) { const r = await fetch(a.href); if (!r.ok || !/<canvas/.test(await r.text())) dead.push(a.href); } check('all games: every card opens a game', cards().length == 19 && !dead.length, dead);
+  const dead = []; for (const a of cards()) { const r = await fetch(a.href); if (!r.ok || !/<canvas/.test(await r.text())) dead.push(a.href); } check('all games: every card opens a game', cards().length == 22 && !dead.length, dead);
+  // розділи, альбом, музика й записані голоси
+  { const shown = () => [...t.w.document.querySelectorAll('.tiles')].filter(x => x.offsetHeight).map(x => x.querySelectorAll('a').length).join(); const n = []; for (const b of t.w.document.querySelectorAll('#tabs button')) { b.click(); n.push(shown()); } check('main page: three groups hold all the games', n.join() == '8,7,7', n);
+    t = await page('index.html', {}, true); check('main page: the group is remembered', shown() == '7'); }
+  { t = await page('album/index.html', { ark: '{"done":[0,1,1,77]}', piano: '{"done":[2]}' }); const b = [...t.w.document.querySelectorAll('button[aria-label]')], got = t.w.eval('have'); check('album: one sticker for every finished level', got == 3 && t.w.eval('ORDER.length == STICKERS && new Set(ORDER.map(String)).size == STICKERS'), got);
+    t = await page('album/index.html', { zoryk: '{"done":"boom"}', ark: 'null' }); check('album: damaged saves do not matter', t.w.eval('have') >= 0); t = await page('album/index.html', { 'veselka-lang': 'en' }); check('album: English is complete', !/[а-яіїєґ]/i.test(t.w.document.body.innerText + t.w.document.title)); }
+  { t = await page('index.html'); const off = t.w.localStorage['veselka-music']; t.$('music').click(); check('music: silent until a grown-up turns it on', off == null && t.w.localStorage['veselka-music'] == '1'); }
+  { t = await page('garage/index.html', { 'veselka-aloud': '1' }); const w = t.w, played = [], told = []; w.speechSynthesis.getVoices = () => []; w.Audio = class { constructor(u) { this.u = u; } play() { played.push(this); return Promise.resolve(); } pause() {} }; w.SpeechSynthesisUtterance = class { constructor(x) { this.text = x; } }; w.speechSynthesis.speak = u => told.push(u);
+    await w.loadPack(true); w.say('Лев. Лисиця.'); const one = played.length; played[0]?.onended(); check('voice: recorded sentences follow one another', w.eval('reads()') && one == 1 && played.length == 2 && !told.length, [one, played.length, told.length]);
+    w.speechSynthesis.getVoices = () => [{ lang: 'uk-UA', name: 'x', localService: true }]; played.length = 0; w.say('Такого речення ніхто не записував.'); check('voice: the phone reads what is not recorded', !played.length && told.length == 1); }
   t = await page('index.html', { 'veselka-lang': 'en' }); check('all games: English is complete', !/[а-яіїєґ]/i.test(t.w.document.body.innerText), t.w.document.body.innerText);
   // settings for parents on the main page
   t = await page('index.html', { 'veselka-learn': '{"num2":-1,"num3":2}', 'veselka-played': JSON.stringify({ d: new Date().toDateString(), s: 130 }) });
@@ -499,7 +515,7 @@ async function garage() {
   t = await page('garage/index.html', {}, true); check('parents: the games follow the settings', t.$('play').textContent == 'Play' && t.$('snd').getAttribute('aria-pressed') == 'false');
   t = await page('index.html');
   check('all games: the letters come with the game', (await t.w.document.fonts.load('16px "Shantell Sans"', 'Гg')).length > 0);
-  for (const p of ['', 'zoryk/', 'garage/', 'wash/', 'choir/', 'stars/', 'umbrella/', 'paint/', 'order/', 'hide/', 'nanny/', 'flower/', 'rocket/', 'garland/', 'cards/', 'puzzle/', 'tidy/', 'tales/', 'dress/', 'rainbow/', 'manifest.webmanifest']) { const s = await (await fetch('../' + p)).text(); check('hidden game is not shown on /' + p, !/href="[^"]*kitty|<title>Киця|"name": "Киця|kitty-192/.test(s)); }
+  for (const p of ['', 'zoryk/', 'garage/', 'wash/', 'choir/', 'stars/', 'umbrella/', 'paint/', 'order/', 'hide/', 'nanny/', 'flower/', 'rocket/', 'garland/', 'cards/', 'puzzle/', 'tidy/', 'tales/', 'dress/', 'rainbow/', 'album/', 'ark/', 'bible/', 'piano/', 'manifest.webmanifest']) { const s = await (await fetch('../' + p)).text(); check('hidden game is not shown on /' + p, !/href="[^"]*kitty|<title>Киця|"name": "Киця|kitty-192/.test(s)); }
   for (const p of ['kitty.html', 'garage/index.html']) { t = await page(p); check('all games: opens from ' + p, new URL(t.$('hub').href).pathname == '/'); }
 }
 

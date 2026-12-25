@@ -27,11 +27,17 @@ let aloud = read('veselka-aloud') == '1',
   limit = +read('veselka-limit') || 0,
   mute = read('veselka-mute') == '1',
   AC;
-function tone(f, t = 0.14, type = 'triangle', v = 0.1, to = f, when = 0) {
-  if (mute) return;
+function audio() {
   try {
     AC ??= new (window.AudioContext || webkitAudioContext)();
     AC.resume();
+    return AC;
+  } catch {}
+}
+function tone(f, t = 0.14, type = 'triangle', v = 0.1, to = f, when = 0) {
+  if (mute) return;
+  try {
+    audio();
     const n = AC.currentTime + when,
       o = AC.createOscillator(),
       a = AC.createGain();
@@ -48,6 +54,9 @@ function tone(f, t = 0.14, type = 'triangle', v = 0.1, to = f, when = 0) {
 const tune = (a, d = 0.12) => a.forEach((f, i) => tone(f, 0.3, 'sine', 0.13, f, i * d));
 const hush = () => {
   window.speechSynthesis?.cancel();
+  if (talk) talk.onended = talk.onerror = null;
+  talk?.pause();
+  talk = null;
   stopClip();
 };
 // голосів однієї мови буває кілька: беремо найживіший; лише встановлені на телефоні, бо онлайнові надсилали б текст у мережу
@@ -64,15 +73,68 @@ const voice = () =>
     ?.getVoices()
     .filter((v) => v.localService && (eng ? /^en/i : /^uk/i).test(v.lang))
     .sort((a, b) => lively(b) - lively(a))[0];
+/* Записані голоси: voice/<ім'я>.bin має всі українські речення ігор. Файл завантажується лише тоді, коли голос вибрали
+   в налаштуваннях, і лежить у телефоні. На початку файлу чотири байти довжини, далі { речення: [звідки, скільки] } і самі mp3. */
+const VOICE = '?1'; // після перезапису голосів збільшити
+let who = read('veselka-voice') || 'siren', // siren, boyd або phone: голос самого телефона
+  pack = null,
+  talk = null;
+const reads = () => !!pack || !!voice();
+async function loadPack(download) {
+  pack = null;
+  if (eng || who == 'phone') return;
+  const name = who,
+    url = new URL(`voice/${name}.bin`, document.querySelector('[rel=manifest]').href).href,
+    box = await caches.open('veselka-voice');
+  let r = (await box.match(url + VOICE)) || (!download && (await box.match(url, { ignoreSearch: true })));
+  if (!r && download) {
+    r = await fetch(url + VOICE);
+    if (!r.ok) throw Error(r.status);
+    await box.delete(url, { ignoreSearch: true });
+    await box.put(url + VOICE, r);
+    r = await box.match(url + VOICE);
+  }
+  if (!r) return;
+  const all = await r.blob(),
+    n = new DataView(await all.slice(0, 4).arrayBuffer()).getUint32(0),
+    list = JSON.parse(await all.slice(4, 4 + n).text());
+  if (name == who) pack = { list, sound: all.slice(4 + n) };
+}
+loadPack().catch(() => {});
+// речення тексту в тому вигляді, в якому вони записані в голосі
+const sentences = (text) =>
+  (String(text).match(/[^.!?…]+[.!?…]*[»”")]*/g) || [])
+    .map((s) =>
+      s
+        .trim()
+        .replace(/([^.!?…])\.$/, '$1')
+        .replace(/([!?…])\.$/, '$1'),
+    )
+    .filter(Boolean);
 // asked: дитина сама натиснула «послухати», тож читаємо й тоді, коли читання вголос вимкнене
 function say(text, asked) {
   hush();
-  const v = (aloud || asked) && !mute && voice();
+  if (!(aloud || asked) || mute) return;
+  const all = sentences(text),
+    v = voice();
+  if (pack && (!v || all.every((s) => pack.list[s]))) {
+    const next = () => {
+      const p = pack?.list[all.shift()];
+      if (!p) return all.length ? next() : (talk = null);
+      const u = URL.createObjectURL(pack.sound.slice(p[0], p[0] + p[1], 'audio/mpeg'));
+      talk = new Audio(u);
+      talk.onended = talk.onerror = () => {
+        URL.revokeObjectURL(u);
+        next();
+      };
+      talk.play().catch(() => {});
+    };
+    return next();
+  }
   if (!v) return;
   // кожне речення окремо: так чути паузи й питальну інтонацію, і Chrome не обриває довгий текст
-  for (const s of String(text).match(/[^.!?…]+[.!?…]*[»”")]*/g) || []) {
-    if (!s.trim()) continue;
-    const u = new SpeechSynthesisUtterance(s.trim());
+  for (const s of all) {
+    const u = new SpeechSynthesisUtterance(/[.!?…»]$/.test(s) ? s : s + '.');
     u.voice = v;
     u.lang = v.lang;
     u.rate = 0.92;
@@ -88,6 +150,90 @@ function tick(dt) {
   if (played.d != today()) played = { d: today(), s: 0 };
   played.s += dt;
   if (((o / 5) | 0) != ((played.s / 5) | 0)) keep('veselka-played', JSON.stringify(played));
+}
+
+/* ---------- альбом наліпок: кожен уперше пройдений рівень будь-якої гри дає одну наліпку ---------- */
+// скільки рівнів у грі; збереження самі знають, що пройдено, тож окремого запису альбом не має
+const STAGES = {
+  zoryk: 8,
+  garage: 6,
+  rainbow: 8,
+  tales: 6,
+  cards: 17,
+  puzzle: 8,
+  tidy: 7,
+  dress: 8,
+  wash: 7,
+  choir: 8,
+  stars: 8,
+  umbrella: 7,
+  paint: 7,
+  order: 8,
+  hide: 7,
+  nanny: 7,
+  flower: 7,
+  rocket: 8,
+  garland: 7,
+  ark: 8,
+  bible: 8,
+  piano: 8,
+};
+const passed = (k) => new Set([].concat(json(k)?.done ?? []).filter((i) => Number.isInteger(i) && i >= 0 && i < STAGES[k])).size,
+  STICKERS = 104,
+  earned = () =>
+    Math.min(
+      STICKERS,
+      Object.keys(STAGES).reduce((n, k) => n + passed(k), 0),
+    );
+let fresh = false; // рівень щойно пройдено вперше
+const mark = (list, i) => list.includes(i) || ((fresh = earned() < STICKERS), list.push(i)),
+  prize = () => {
+    const p = fresh ? tr(' А в альбомі нова наліпка!', ' And there is a new sticker in the album!') : '';
+    fresh = false;
+    return p;
+  };
+
+/* ---------- тиха музика: складається сама з м'яких нот, доки сторінка відкрита; типово вимкнена ---------- */
+let music = read('veselka-music') == '1',
+  hum = 4; // нота мелодії
+const CHORDS = [
+    [0, 4, 7],
+    [-3, 0, 4],
+    [-7, 0, 5],
+    [-5, 2, 7],
+  ],
+  NOTES = [0, 2, 4, 7, 9, 12, 14, 16];
+// нота піаніно: удар, що згасає, і тихіші обертони; n рахуємо півтонами від «до»
+function piano(n, when, v) {
+  [1, 2, 3].forEach((k, i) => {
+    const o = AC.createOscillator(),
+      a = AC.createGain(),
+      len = 1.8 / k;
+    o.type = i ? 'sine' : 'triangle';
+    o.frequency.value = 262 * 2 ** (n / 12) * k;
+    a.gain.setValueAtTime(0.0001, when);
+    a.gain.linearRampToValueAtTime(v / (1 + i * 3), when + 0.008);
+    a.gain.exponentialRampToValueAtTime(0.0001, when + len);
+    o.connect(a).connect(AC.destination);
+    o.start(when);
+    o.stop(when + len);
+  });
+}
+let barNo = 0;
+function bar() {
+  if (!music || mute || document.hidden || AC?.state != 'running' || window.speechSynthesis?.speaking || talk || clip) return;
+  const t = AC.currentTime + 0.1;
+  for (const n of CHORDS[(barNo++ >> 1) % 4]) piano(n - 12, t, 0.018);
+  for (let i = 0; i < 4; i++) {
+    if (Math.random() < 0.35) continue;
+    hum = Math.max(0, Math.min(NOTES.length - 1, hum + Math.round(Math.random() * 4 - 2)));
+    piano(NOTES[hum], t + i * 0.8, 0.022);
+  }
+}
+// у хорі й за піаніно дитина слухає ноти, тож там музики немає
+if ($('c') && !/\/(choir|piano)\//.test(location.pathname)) {
+  setInterval(bar, 3200);
+  addEventListener('pointerdown', () => music && !mute && audio()); // звук дозволено лише після дотику
 }
 
 /* ---------- записи рідного голосу ---------- */

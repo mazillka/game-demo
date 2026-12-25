@@ -5,19 +5,71 @@ body {
 }
 /* малюнки плитками, бо дитина ще не читає і вибирає очима; двох стовпчиків вистачає і на 320 пікселів */
 #all {
+  width: min(900px, 100%);
+  margin: auto;
+  padding: calc(66px + var(--st)) calc(12px + var(--sr)) calc(20px + var(--sb)) calc(12px + var(--sl));
+}
+.tiles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
   gap: 12px;
-  width: min(900px, 100%);
-  min-height: 100%;
-  margin: auto;
-  padding: calc(66px + var(--st)) calc(12px + var(--sr)) calc(20px + var(--sb)) calc(12px + var(--sl));
-  align-content: center;
 }
-#all h1 {
-  grid-column: 1 / -1;
+.tiles[hidden] {
+  display: none;
 }
-#all a {
+#tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-width: 480px;
+  margin: 10px auto 16px;
+}
+#tabs > * {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+  padding: 6px 2px;
+  border-radius: 18px;
+  background: #fff8ea99;
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: none;
+}
+#tabs b {
+  margin-top: 4px;
+  font-size: min(15px, 3.6vw);
+  line-height: 1.2;
+}
+#tabs img {
+  width: 44px;
+  aspect-ratio: 1;
+  border-radius: 13px;
+}
+#tabs [aria-pressed='true'] {
+  background: var(--paper);
+  box-shadow: 0 0 0 3px var(--go);
+}
+#tabs i {
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  padding: 0 7px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 800;
+  font-style: normal;
+  line-height: 22px;
+}
+#tabs i:empty {
+  display: none;
+}
+#tabs .new i {
+  background: var(--go);
+}
+.tiles a {
   display: grid;
   justify-items: center;
   align-content: start;
@@ -29,26 +81,26 @@ body {
   text-decoration: none;
   box-shadow: 0 5px 0 #0002;
 }
-#all a:active {
+.tiles a:active {
   transform: translateY(4px);
   box-shadow: 0 1px 0 #0002;
 }
-#all img {
+.tiles img {
   width: min(116px, 100%);
   aspect-ratio: 1;
   border-radius: 24px;
 }
-#all b {
+.tiles b {
   margin-top: 6px;
   font-size: min(17px, 4.3vw);
   line-height: 1.1;
 }
-#all span {
+.tiles span {
   display: none;
   font-size: 15px;
   line-height: 1.25;
 }
-#all i {
+.tiles i {
   font-size: 14px;
   font-style: normal;
   font-weight: 800;
@@ -57,7 +109,7 @@ body {
 }
 /* опис ігор: на комп'ютері, де є місце */
 @media (min-width: 600px) and (hover: hover) {
-  #all span {
+  .tiles span {
     display: block;
   }
 }
@@ -68,7 +120,7 @@ body {
   #all h1 {
     font-size: 32px;
   }
-  #all img {
+  .tiles img {
     width: 88px;
   }
 }
@@ -95,8 +147,24 @@ body {
 #set {
   touch-action: pan-y;
 }
-#set button {
+#set button,
+#who {
   margin-top: 8px;
+}
+#who {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 18px;
+  background: #f1e4c8;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  text-align: center;
+  text-align-last: center;
+}
+#who[hidden] {
+  display: none;
 }
 #set .two {
   display: flex;
@@ -117,7 +185,7 @@ body {
 }
 /* на широкому екрані літери більші, і довга назва має вміститися в плитку */
 @media (min-width: 440px) {
-  #all {
+  .tiles {
     grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
   }
 }

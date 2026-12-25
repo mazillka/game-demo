@@ -174,7 +174,7 @@ function start(i) {
   turn = 1;
   shake = null;
   said = -1;
-  hears = !!voice();
+  hears = reads();
   if (phase == 'quiz') deal();
 }
 function deal() {
