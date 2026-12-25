@@ -11,7 +11,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 | Bosses | Witch | Witch and Gnome King |
 | Languages | Ukrainian | Ukrainian and English |
 | Works offline / installs as an app | No | Yes |
-| Game file | 175 KB | 249 KB |
+| Game file | 175 KB | 250 KB |
 
 ## New in the game
 
@@ -33,7 +33,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 - **Friend heroes:** play as any friend you've freed.
 - **Shots:** hearts (6 stars), little stars (13) and bubbles (20).
 - **Sticker album:** 31 stickers of friends, gnomes and places, each with a fact.
-- **Reading aloud:** the phone's own voice reads the story, hints and sticker facts, if it has one for the chosen language.
+- **Reading aloud:** the phone's own voice reads the story, hints and sticker facts, if it has one for the chosen language. Off until turned on in settings.
 - **Letters, numbers and colours:** gnomes carry signs, and the child hits the one that is asked for. There is no way to lose.
 - **Certificate:** after the witch, a picture with the child's name and stars to save or share.
 - **Birthday:** cake, balloons and a greeting on the child's day.
@@ -47,6 +47,8 @@ Everything that differs between the original `Киця Веселка v2.html` a
 - **"Меню" window** (was "Рівні"): has four picture tabs: levels, games, wardrobe and friends. "Звичайна гра" is the first card under games. Tapping outside a window closes it.
 - **Phone Back button:** closes the open window or pauses the game instead of leaving it.
 - **Ways out:** a level's intro can be left, and pause can restart the level.
+- **Shorter paths:** leaving a game returns to the menu tab it was started from, and "Ще раз" starts at once without repeating the intro.
+- **Next step offered:** try on a new outfit right after winning it, replay a level for more stars, switch to easy mode after two losses, or open the certificate and endless game after the witch.
 - **First steps:** a finger shows what to tap until the first hit on level 1, in the balloon round and in the learning games.
 - **Unlocking:** locked friends and the certificate say what opens them. Buying for the house takes two taps.
 - **Results:** won stars are big and pop in one by one.
@@ -76,7 +78,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
-- There are 105 automatic tests and a README. The site updates only when every test passes.
+- There are 114 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 

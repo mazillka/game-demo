@@ -119,6 +119,8 @@ async function family() {
   let t = await open(); const last = t.G.s.last;
   // reading aloud, with a pretend voice
   t = await open(); const said = [], fake = lang => { t.w.speechSynthesis.getVoices = () => [{ lang, localService: true }]; t.w.speechSynthesis.speak = u => said.push(u.text); t.w.SpeechSynthesisUtterance = class { constructor(x) { this.text = x; } }; };
+  fake('uk_UA'); t.G.start(0); check('nothing is read aloud until it is turned on', !said.length, said);
+  t.$('gear').click(); t.$('aloud').click(); t.$('sx').click(); said.length = 0;
   fake('en-US'); t.G.start(0); check('Ukrainian is never read by a foreign voice', !said.length, said);
   fake('uk_UA'); t.G.start(0); check('level hints are read aloud', said.length == 1 && /Густий ліс/.test(said[0]), said);
   t.$('snd').click(); t.G.start(0); check('muting also stops reading', said.length == 1, said); t.$('snd').click();
@@ -131,10 +133,17 @@ async function family() {
   t.$('cont').click(); await tick(); check('a level intro can be left', up('box') && up('alt') && t.$('pause').inert && t.$('title').inert); t.$('alt').click(); await tick(); check('and leads home', t.G.s.mode == 'title' && !up('box') && !t.$('title').inert);
   t.$('cont').click(); t.$('ok').click(); t.play(false, 40); await back(); check('Back pauses the game', /play|intro/.test(t.G.s.mode) && !t.G.s.run && up('box') && up('redo'), t.G.s); await back(); check('Back again resumes it', t.G.s.run && !up('box'));
   t.$('pause').click(); t.w.dispatchEvent(new t.w.KeyboardEvent('keydown', { code: 'Escape' })); check('Escape resumes too', t.G.s.run && !up('box'));
-  t.$('pause').click(); t.$('redo').click(); check('Restart begins the same level again', t.G.s.mode == 'ready' && t.G.s.lv == 2 && t.G.s.hp == 10 && !up('redo'), t.G.s); await back(); check('Back leaves the intro', t.G.s.mode == 'title');
+  t.$('pause').click(); t.$('redo').click(); check('Restart begins the same level at once', t.G.s.mode == 'intro' && t.G.s.run && t.G.s.lv == 2 && t.G.s.hp == 10 && !up('box'), t.G.s); t.$('pause').click(); t.$('alt').click(); t.$('cont').click(); await tick(); await back(); check('Back leaves the intro', t.G.s.mode == 'title');
   t.$('lv').click(); await back(); check('Back closes a window', !t.$('map').open); t.$('play').click(); await back(); check('Back never starts a new game', t.G.s.mode == 'title' && t.G.s.saved == 2 && !up('box'));
   t.$('play').click(); t.$('alt').click(); await back(); check('Back leaves the story', t.G.s.mode == 'title' && !up('skip') && !up('cap'));
 
+  const shown = () => t.$('map').open && [...t.w.document.querySelectorAll('.tab')].findIndex(p => !p.hidden), lose = () => { for (let i = 0; i < 4000 && t.G.s.run; i++) t.G.step(.05); };
+  t.$('lv').click(); t.$('tabs').children[1].click(); t.$('games').children[2].click(); t.$('alt').click(); check('leaving a game returns to its menu tab', t.G.s.mode == 'title' && shown() === 1, shown()); t.$('mx').click();
+  t.$('cont').click(); t.$('alt').click(); check('leaving the story returns to the title', shown() === false);
+  t.$('cont').click(); t.$('ok').click(); lose(); const first = up('redo'); t.$('ok').click(); check('trying again skips the intro', t.G.s.run && !up('box')); lose(); check('easy mode is offered after two losses', !first && up('redo')); t.$('redo').click(); check('and starts the same level', t.G.s.hp == 15 && t.G.s.lv == t.G.s.saved && t.G.s.run, t.G.s);
+  t = await open({ 'veselka-v': '2', veselka2: '1', 'veselka-top': '1', 'veselka-stars': '[2]' }); t.begin(1); t.play(); for (let i = 0; i < 90; i++) t.G.step(.05); t.$('redo').click(); check('a new outfit can be tried on at once', shown() === 2 && up('box')); t.$('wears').children[1].click(); t.$('mx').click(); check('and the win message is still there', t.G.s.wear != 'none' && up('box'), t.G.s.wear);
+  t.$('gear').click(); t.$('moveb').click(); t.$('vx').click(); check('closing the code window returns to settings', t.$('set').open && !t.$('move').open); t.$('sx').click();
+  t = await open();
   for (const kind of ['abc', 'num', 'hue']) {
     t.G.lesson(kind); t.$('ok').click(); t.play(false, 200); check(`${kind}: nothing is lost by waiting`, t.G.s.run && t.G.s.hp == 10 && t.G.s.want != '' && t.G.s.gn == 3, t.G.s);
     const f = t.G.s.found, seen = new Set(); t.play(true, 3000, () => { seen.add(t.G.s.want); }); check(`${kind}: ten finds finish the lesson`, f == 0 && t.G.s.found == 10 && !t.G.s.run && !t.$('box').hidden && seen.size > 3, t.G.s);
