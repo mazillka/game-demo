@@ -57,7 +57,6 @@ h1,h2{margin:0;font-weight:800;line-height:1.05}
 #boss canvas{width:52px;height:52px;border-radius:50%;background:#c9b3e8;border:3px solid var(--ink);z-index:1;flex:none}
 #bar{flex:1;height:26px;margin-left:-10px;border:3px solid var(--ink);border-radius:0 13px 13px 0;overflow:hidden;background:linear-gradient(90deg,#f0475f,#ff8f3a,#fbd02c,#6cc52f,#1f8fe8,#7a4fbd)}
 #power{height:100%;width:100%;background:#4b2a7a;border-right:3px solid var(--ink);transition:width .2s}
-#btns div{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 #btns{display:flex;flex-direction:column;gap:12px;align-items:center;margin-bottom:calc(3*var(--vh,1vh))}
 @media(max-height:460px){#btns{flex-flow:row wrap;justify-content:center;margin:0}#title h1{font-size:34px}#boss{top:calc(8px + var(--st));left:calc(270px + var(--sl));right:calc(130px + var(--sr));width:auto;transform:none}#boss:not([hidden])~*{--x:0}body:has(#boss:not([hidden])) #left{visibility:hidden}}
 #box{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 32px));background:var(--paper);border:4px solid var(--ink);border-radius:24px;padding:20px 22px;text-align:center;box-shadow:0 8px 0 var(--ink)}
@@ -69,8 +68,13 @@ h1,h2{margin:0;font-weight:800;line-height:1.05}
 #cap:empty{visibility:hidden}
 #cap.say{background:var(--pink);color:#fff;font-weight:800;font-size:clamp(22px,calc(4*var(--vmin,1vmin)),34px)}
 #cap.say::before{content:"";position:absolute;left:50%;top:-17px;margin-left:-13px;border:13px solid transparent;border-top:0;border-bottom:16px solid var(--ink)}
-#map{width:min(620px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;touch-action:pan-y;background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:24px;padding:16px;text-align:center}
-#map::backdrop{background:#2b1b5e99}
+#gear{position:fixed;right:calc(12px + var(--sr));bottom:calc(12px + var(--sb));width:48px;height:48px;padding:0;display:grid;place-items:center}
+#gear svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:4.5}
+@media(max-height:460px){#gear{bottom:auto;top:calc(12px + var(--st))}}
+#set{width:min(320px,calc(100% - 24px))!important}
+#set button{display:block;width:100%;margin-top:12px}
+dialog{width:min(620px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;touch-action:pan-y;background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:24px;padding:16px;text-align:center}
+dialog::backdrop{background:#2b1b5e99}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px;margin:12px 0}
 .grid button{padding:4px 1px;font-size:14px;touch-action:pan-y}
 .grid .wide{grid-column:1/-1;padding:10px}
@@ -86,9 +90,11 @@ h1,h2{margin:0;font-weight:800;line-height:1.05}
 </style>
 <div id="boss" role="img" hidden><canvas id="hag"></canvas><div id="bar"><div id="power"></div></div></div>
 <div id="title"><h1>Киця Веселка</h1>
-  <div id="btns"><button class="go" id="cont" hidden>Продовжити</button><button class="go" id="play">Нова гра</button><div><button id="lv">Рівні</button><button id="easy"></button><button id="lang"></button></div></div>
+  <div id="btns"><button class="go" id="cont" hidden>Продовжити</button><button class="go" id="play">Нова гра</button><button id="lv">Рівні</button></div>
+  <button id="gear"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2L7 7M17 17l2.8 2.8M19.8 4.2L17 7M7 17l-2.8 2.8"/></svg></button>
 </div>
 <dialog id="map" aria-labelledby="mt"><h2 id="mt">Обери рівень</h2><div id="lvls" class="grid"></div><h2 id="wt"></h2><div id="wears" class="grid"></div><button id="mx">Закрити</button></dialog>
+<dialog id="set" aria-labelledby="st"><h2 id="st"></h2><button id="easy"></button><button id="snd2"></button><button id="lang"></button><button class="go" id="sx"></button></dialog>
 <button id="skip" hidden>Пропустити</button><div id="cap" aria-live="polite" hidden></div>
 <div id="box" role="dialog" aria-labelledby="bt" hidden><h2 id="bt"></h2><p id="bp"></p><div><button class="go" id="ok"></button><button id="alt"></button></div></div>
 
@@ -363,7 +369,7 @@ const spread=()=>Math.min(1.7,W/S/400);
 function burst(x,y,n,sp=220,stone){if(calm)n=n>>2;for(let i=0;i<n;i++){const a=Math.random()*TAU,v=sp*S*(.3+Math.random());bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120*S,l:.7+Math.random()*.7,c:stone?STONE[i%3]:RB[i%6],r:(stone?9:5)*S*(.5+Math.random()),stone,a})}}
 // планшети й режим «Версія для ПК» на телефоні: кнопки ростуть разом із грою, а vmin і vh ділимо, бо zoom множить і їх
 function zoomUI(){const z=matchMedia('(pointer:coarse)').matches?Math.max(1,Math.min(W/400,H/620)):1,r=document.documentElement.style;
-  r.setProperty('--vmin',Math.min(W,H)/100/z+'px');r.setProperty('--vh',H/100/z+'px');for(const i of['hud','boss','title','skip','cap','box','map'])$(i).style.zoom=z}
+  r.setProperty('--vmin',Math.min(W,H)/100/z+'px');r.setProperty('--vh',H/100/z+'px');for(const i of['hud','boss','title','skip','cap','box','map','set'])$(i).style.zoom=z}
 function resize(){const d=Math.min(2,devicePixelRatio||1);if(d==DPR&&W==innerWidth&&H==innerHeight)return;DPR=d;W=innerWidth;H=innerHeight;zoomUI();cv.width=W*DPR;cv.height=H*DPR;S=Math.min(W/400,H/620);HOR=H*.38;CX=W/2;CY=H*.94;cache={};paint(key());drawn=false;if(mode!='title')warmUp()}
 // малюнки рівня готуються наперед, по одному за кадр, щоб гра не смикалась, коли хтось з'являється вперше
 let warm=[],drawn=false; // drawn: нерухомий кадр уже намальовано
@@ -388,12 +394,13 @@ function start(i){$('skip').hidden=$('cap').hidden=true;lv=i;mode='ready';run=fa
   box((i>LAST?'':`${tr('Рівень','Level')} ${i+1}. `)+tx(L,'place'),i>LAST?tr(`Гномики біжать дедалі швидше! Скільки проженеш? Рекорд: ${record}.`,`The gnomes keep getting faster! How many can you chase away? Best: ${record}.`):i==LAST?tr('У всіх друзів тепер є веселкова суперсила! Влучайте разом у відьму, щоб вона стала доброю.','All your friends have rainbow powers now! Hit the witch together to make her kind.'):tr(`Відьма перетворила ${L.who} на камінь. `,`The witch turned ${L.en.who} to stone. `)+(tx(L,'hint')||tr('Прожени злих гномиків!','Chase the angry gnomes away!')),tr('Уперед!','Go!'),go,'',null,'high')}
 const fresh=()=>{store(0);story()};
 $('play').onclick=()=>saved?box(tr('Почати спочатку?','Start over?'),tr('Історія почнеться з першого рівня. Відкриті рівні залишаться.','The story starts from level 1. Unlocked levels stay open.'),tr('Ні, назад','No, go back'),()=>{},tr('Так, нова гра','Yes, new game'),fresh):fresh();$('skip').onclick=()=>start(0);$('cont').onclick=()=>start(saved);
-const wave=()=>$('wave').style.display=mute?'none':'';wave();
+const wave=()=>{$('wave').style.display=mute?'none':'';$('snd2').textContent=tr(`Звук: ${mute?'ні':'так'}`,`Sound: ${mute?'off':'on'}`)};wave();
 $('snd').onclick=()=>{mute=!mute;keep('veselka-mute',+mute);wave()};
 const easyText=()=>$('easy').textContent=tr(`Легко: ${easy?'так':'ні'}`,`Easy: ${easy?'on':'off'}`);
 function texts(){document.documentElement.lang=tr('uk','en');document.title=document.querySelector('h1').textContent=tr('Киця Веселка','Rainbow Kitty');
-  $('cont').textContent=`${tr('Продовжити: рівень','Continue: level')} ${saved+1}`;$('play').textContent=tr('Нова гра','New game');$('lv').textContent=tr('Рівні','Levels');$('mt').textContent=tr('Обери рівень','Choose a level');$('mx').textContent=tr('Закрити','Close');$('skip').textContent=tr('Пропустити','Skip');
-  $('lang').textContent=tr('EN','УКР');$('lang').setAttribute('aria-label',tr('English','Українська'));for(const[i,uk,en]of[['snd','Звук','Sound'],['pause','Пауза','Pause'],['c','Поле гри','Game field']])$(i).setAttribute('aria-label',tr(uk,en));easyText()}
+  $('cont').textContent=`${tr('Продовжити: рівень','Continue: level')}\u00a0${saved+1}`;$('play').textContent=tr('Нова гра','New game');$('lv').textContent=tr('Рівні','Levels');$('mt').textContent=tr('Обери рівень','Choose a level');$('mx').textContent=tr('Закрити','Close');$('skip').textContent=tr('Пропустити','Skip');
+  $('lang').textContent=tr('English','Українська');$('st').textContent=tr('Налаштування','Settings');$('sx').textContent=tr('Готово','Done');wave();for(const[i,uk,en]of[['gear','Налаштування','Settings'],['snd','Звук','Sound'],['pause','Пауза','Pause'],['c','Поле гри','Game field']])$(i).setAttribute('aria-label',tr(uk,en));easyText()}
+$('snd2').onclick=()=>$('snd').click();$('gear').onclick=()=>$('set').showModal();$('sx').onclick=()=>$('set').close();
 $('lang').onclick=()=>{eng=!eng;keep('veselka-lang',eng?'en':'uk');texts()};
 $('easy').onclick=()=>{easy=!easy;keep('veselka-easy',+easy);easyText()};
 function wardrobe(){const n=total();$('wt').textContent=`${tr('Вбрання','Outfits')} · ★ ${n} ${tr('з','of')} ${(LAST+1)*3}`;
@@ -604,7 +611,7 @@ addEventListener('resize',resize);
 addEventListener('contextmenu',e=>e.preventDefault());
 let last=0;const loop=n=>{const dt=Math.min(.05,(n-last)/1000||0);last=n;step(dt);warm.shift()?.();
   // на паузі кадр не змінюється: не малюємо, щоб берегти батарею
-  const still=!run&&/play|intro/.test(mode)&&hurt<=0&&!beams.length&&!bits.length||$('map').open;if(!still||!drawn)draw();drawn=still;requestAnimationFrame(loop)};
+  const still=!run&&/play|intro/.test(mode)&&hurt<=0&&!beams.length&&!bits.length||$('map').open||$('set').open;if(!still||!drawn)draw();drawn=still;requestAnimationFrame(loop)};
 window.game={step,draw,start,get s(){return{mode,lv,hp,done,wh,run,saved,gn:gn.length,score,record,wear,shout:shout?.k,last:LAST,bonus,slow,stars,kinds:gn.map(q=>q.k).join('')}},gift(k){bonus={k,d:1,a:0,x:W/2,y:HOR+(CY-HOR)*.3}}};
 const boot=d=>{if(d?.lv>=0)start(d.lv);else home()};
 resize();face0();window.claude?.hot?.snapshot?.(()=>/play|ready|intro/.test(mode)?{lv}:{});

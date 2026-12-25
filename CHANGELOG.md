@@ -31,6 +31,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 - **"Нова гра"** asks before restarting; it used to erase progress immediately.
 - **Level map:** replay any level you've reached. Replaying an early one doesn't move "Продовжити" back.
 - **Sound:** the on/off choice is remembered.
+- **Settings:** a gear on the title screen opens easy mode, sound and language.
 - **Hints:** levels 2, 5 and 9 have new or longer ones.
 - **Old saves** convert automatically.
 
@@ -53,7 +54,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
-- There are 32 automatic tests and a README.
+- There are 35 automatic tests and a README.
 
 ## Not changed
 

@@ -56,7 +56,12 @@ async function run() {
   wears()[2].click(); check('an outfit can be worn', t.G.s.wear == 'wreath', t.G.s.wear);
   t = await open({}, true); check('the outfit is remembered', t.G.s.wear == 'wreath', t.G.s.wear);
 
-  t.$('lang').click(); let ukrainian = [];
+  check('the title screen has three buttons and a gear', [...t.$('title').querySelectorAll('button')].map(b => b.id).join() == 'cont,play,lv,gear');
+  t.$('gear').click(); check('the gear opens settings', t.$('set').open);
+  t.$('easy').click(); t.$('snd2').click(); t.$('lang').click(); t.$('sx').click();
+  t = await open({}, true); const set = ['easy', 'snd2', 'lang'].map(i => t.$(i).textContent).join();
+  check('settings are remembered', !t.$('set').open && set == 'Easy: on,Sound: off,Українська', set);
+  let ukrainian = [];
   for (let lv = 0; lv <= last + 1; lv++) { t.G.start(lv); const s = ['bt', 'bp', 'ok', 'left'].map(i => t.$(i).textContent).join(' '); if (/[а-яіїєґ]|undefined/i.test(s)) ukrainian.push(s); }
   check('English is complete', !ukrainian.length, ukrainian);
 }
