@@ -1,5 +1,7 @@
-// Serve from cache at once, refresh it in the background: an update shows on the next launch.
+// The page comes from the network, so updates show at once; offline or slow, it comes from the cache.
+// Everything else comes from the cache and is refreshed in the background.
 const CACHE = 'veselka';
+const HOME = new URL('./', location).pathname;
 
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -10,11 +12,16 @@ self.addEventListener('activate', e => e.waitUntil(clients.claim()));
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || !e.request.url.startsWith('http')) return;
-  const fresh = caches.open(CACHE).then(async c => {
-    const r = await fetch(e.request);
-    if (r.ok) await c.put(e.request, r.clone());
+  const page = e.request.mode === 'navigate' && [HOME, HOME + 'index.html'].includes(new URL(e.request.url).pathname);
+  const key = page ? HOME : e.request;
+  const fresh = fetch(e.request, page ? { cache: 'no-cache' } : {}).then(async r => {
+    if (r.ok) await (await caches.open(CACHE)).put(key, r.clone());
     return r;
   });
   e.waitUntil(fresh.catch(() => {}));
-  e.respondWith(caches.match(e.request, { ignoreSearch: e.request.mode === 'navigate' }).then(hit => hit || fresh));
+  const cached = caches.match(key);
+  const slow = new Promise(done => setTimeout(done, 2500));
+  e.respondWith(page
+    ? Promise.race([fresh, slow]).catch(() => {}).then(async r => r?.ok ? r : await cached || fresh)
+    : cached.then(hit => hit || fresh));
 });
