@@ -303,7 +303,7 @@ function start(i) {
   const L = LEVELS[i];
   misses = no = 0;
   held = null;
-  clothes = shuffled([...L.need, ...L.extra]).map((k) => ({ k, on: false, x: 0, y: 0 }));
+  clothes = shuffled([...L.need, ...L.extra.slice(save.skill < 0)]).map((k) => ({ k, on: false, x: 0, y: 0 }));
 }
 function place() {
   const wide = W > H,
@@ -362,6 +362,7 @@ dragging(
     if (Math.abs(t.x - P0.x) > 150 * P0.s || t.y > P0.y + 30 * P0.s) return;
     if (lvl().free || lvl().need.includes(t.k)) return wear(t);
     misses++;
+    slips++;
     no = 1;
     tone(230, 0.18, 'sine', 0.08, 180);
     const s = tr(...lvl().tip);

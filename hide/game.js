@@ -159,7 +159,7 @@ let spots = [], // {who, found, pop, shake}
 const lvl = () => LEVELS[lv];
 function start(i) {
   const L = LEVELS[i];
-  spots = shuffled(Array.from({ length: L.n }, (_, j) => L.who[j] || '')).map((who, j) => ({
+  spots = shuffled(Array.from({ length: amount(L.n, L.who.length + 1) }, (_, j) => L.who[j] || '')).map((who, j) => ({
     who,
     found: false,
     pop: 0,
@@ -203,6 +203,7 @@ function open(i) {
   s.shake = 1;
   if (!s.who) {
     misses++;
+    slips++;
     tone(300, 0.12, 'sine', 0.07, 240);
     return tell(tr('Тут нікого.', 'Nobody here.'));
   }

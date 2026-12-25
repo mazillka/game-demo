@@ -273,6 +273,12 @@ dialog button {
 dialog button:not(.go) {
   background: #f1e4c8;
 }
+#ok img {
+  display: block;
+  width: 76px;
+  margin: 2px auto 6px;
+  border-radius: 18px;
+}
 #card #hear {
   position: absolute;
   z-index: 1;
@@ -288,6 +294,13 @@ button:disabled {
   box-shadow: none;
 }
 @media (max-height: 460px) {
+  #ok img {
+    display: inline-block;
+    width: 44px;
+    margin: 0 10px 0 0;
+    border-radius: 11px;
+    vertical-align: middle;
+  }
   /* телефон боком: малюнок ліворуч, тож динамік не закриває назви */
   #card #hear {
     right: auto;

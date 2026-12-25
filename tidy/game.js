@@ -175,7 +175,7 @@ function start(i) {
   things = shuffled(
     L.to.flatMap((kind) =>
       shuffled(HOME4[kind].of())
-        .slice(0, L.n)
+        .slice(0, amount(L.n, 1))
         .map((c) => ({ kind, c, in: false })),
     ),
   );
@@ -265,6 +265,7 @@ dragging(
     if (!b) return;
     if (b.kind == t.kind) return store(t);
     misses++;
+    slips++;
     tone(230, 0.18, 'sine', 0.08, 180);
     const s = tr(...HOME4[t.kind].tip);
     tell(s);

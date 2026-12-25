@@ -862,15 +862,12 @@ function begin(i) {
 function finished() {
   mode = 'card';
   const L = LEVELS[lv],
-    last = lv == LEVELS.length - 1,
     found = gem?.got ? ' ' + tr('Скарб: ', 'Treasure: ') + L.treasure[eng ? 2 : 1] + '!' : '';
-  card(
+  ending(
     tr('Дякуємо, Зорику!', 'Thank you, Zoryk!'),
     tr(...L.end) + found + prize(),
-    last ? tr('До саду', 'To the garden') : tr('Далі', 'Next'),
-    last ? leave : () => begin(lv + 1),
-    last ? tr('Ще раз', 'Play again') : tr('На початок', 'Home'),
-    last ? () => begin(lv) : leave,
+    LEVELS.length,
+    tr('До саду', 'To the garden'),
     () => {
       portrait(L, true)();
       if (gem?.got) at(250, 50, 1.1, THING[L.treasure[0]]);

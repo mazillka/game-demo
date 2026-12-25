@@ -3,10 +3,10 @@
 <title>Усі ігри</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#cfe8ff">
-<meta name="description" content="23 безкоштовні гри для дітей 3–8 років українською: картки, пазли, казки, лічба, літери. Без реклами й без інтернету.">
+<meta name="description" content="25 безкоштовних ігор для дітей 3–8 років українською: картки, пазли, казки, лічба, літери. Без реклами й без інтернету.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ігри для малят">
-<meta property="og:description" content="23 безкоштовні гри українською. Без реклами, програти не можна.">
+<meta property="og:description" content="25 безкоштовних ігор українською. Без реклами, програти не можна.">
 <meta property="og:url" content="https://mazillka.github.io/kids-games/">
 <meta property="og:image" content="https://mazillka.github.io/kids-games/shots/cover.jpg">
 <meta property="og:image:width" content="1280">
@@ -40,6 +40,7 @@
 <section class="tiles">
   <a href="cards/" data-game="cards"><img src="cards/icon.svg" alt=""><b></b><span></span><i></i></a>
   <a href="sorter/" data-game="sorter"><img src="sorter/icon.svg" alt=""><b></b><span></span><i></i></a>
+  <a href="words/" data-game="words"><img src="words/icon.svg" alt=""><b></b><span></span><i></i></a>
   <a href="ark/" data-game="ark"><img src="ark/icon.svg" alt=""><b></b><span></span><i></i></a>
   <a href="stars/" data-game="stars"><img src="stars/icon.svg" alt=""><b></b><span></span><i></i></a>
   <a href="rocket/" data-game="rocket"><img src="rocket/icon.svg" alt=""><b></b><span></span><i></i></a>
@@ -50,6 +51,7 @@
 <section class="tiles">
   <a href="tales/" data-game="tales"><img src="tales/icon.svg" alt=""><b></b><span></span><i></i></a>
   <a href="bible/" data-game="bible"><img src="bible/icon.svg" alt=""><b></b><span></span><i></i></a>
+  <a href="trace/" data-game="trace"><img src="trace/icon.svg" alt=""><b></b><span></span><i></i></a>
   <a href="puzzle/" data-game="puzzle"><img src="puzzle/icon.svg" alt=""><b></b><span></span><i></i></a>
   <a href="paint/" data-game="paint"><img src="paint/icon.svg" alt=""><b></b><span></span><i></i></a>
   <a href="dress/" data-game="dress"><img src="dress/icon.svg" alt=""><b></b><span></span><i></i></a>
@@ -57,15 +59,18 @@
   <a href="choir/" data-game="choir"><img src="choir/icon.svg" alt=""><b></b><span></span><i></i></a>
 </section>
 </main>
-<button id="gear"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2L7 7M17 17l2.8 2.8M19.8 4.2L17 7M7 17l-2.8 2.8"/></svg></button><p id="tip" role="status" hidden></p>
+<button id="kid" hidden><img alt=""></button><button id="gear"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2L7 7M17 17l2.8 2.8M19.8 4.2L17 7M7 17l-2.8 2.8"/></svg></button><p id="tip" role="status" hidden></p>
 <dialog id="set" aria-labelledby="st"><h2 id="st"></h2>
-  <button id="repb"></button><button id="limit"></button>
+  <button id="repb"></button><div class="two"><button id="kidsb"></button><button id="limit"></button></div>
   <div class="two"><button id="snd2"></button><button id="music"></button></div>
   <div class="two"><button id="lang"></button><button id="aloud"></button></div>
-  <select id="who"></select><button id="recb"></button>
+  <select id="who"></select><p id="vs" role="status"></p><button id="recb"></button>
   <div class="two"><button id="fsave"></button><button id="fload"></button></div><input id="ffile" type="file" accept=".json,application/json" hidden><p id="fs" role="status"></p>
+  <button id="againb"></button>
   <button id="app" hidden></button><p id="appt" hidden></p>
   <button class="go" id="sx"></button></dialog>
+<dialog id="kids" aria-labelledby="kidt"><h2 id="kidt"></h2><div><button><img src="games/kid0.svg" alt=""></button><button><img src="games/kid1.svg" alt=""></button><button><img src="games/kid2.svg" alt=""></button><button><img src="games/kid3.svg" alt=""></button></div></dialog>
+<dialog id="again" aria-labelledby="agt"><h2 id="agt"></h2><p id="agp"></p><div id="agl"></div><p id="ags" role="status"></p><button class="go" id="agx"></button></dialog>
 <dialog id="report" aria-labelledby="qt"><h2 id="qt"></h2><p id="qp"></p><div id="ql"></div><button class="go" id="qx"></button></dialog>
 <dialog id="rec" aria-labelledby="rt"><h2 id="rt"></h2><p id="rp"></p><div id="rtabs"><button></button><button></button><button></button><button></button></div><div id="rl"></div><p id="rs" role="status"></p><button class="go" id="rx"></button></dialog>
 <script src="shared/common.js"></script>

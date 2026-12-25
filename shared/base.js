@@ -140,6 +140,32 @@ function card(title, text, ok, f, alt, fa, pic) {
   hear.hidden = !reads();
   say(cardText);
 }
+// гра, до якої кличемо після останнього рівня: спершу та, якої дитина ще не пробувала
+const offer = () => {
+  const here = location.pathname.split('/').at(-2),
+    left = Object.keys(STAGES).filter((k) => k != here && passed(k) < STAGES[k]);
+  return left.find((k) => !passed(k)) || left[0];
+};
+// картка «дякую»: далі наступний рівень, а після останнього інша гра з її значком
+function ending(title, text, count, out, pic) {
+  const last = lv == count - 1,
+    other = last && offer();
+  card(
+    title,
+    text + (other ? tr(' А тепер спробуй іншу гру! ', ' Now try another game! ') + tr(...TITLES[other]) + '.' : ''),
+    other ? tr(...TITLES[other]) : last ? out : tr('Далі', 'Next'),
+    other ? () => location.assign(`../${other}/`) : last ? leave : () => begin(lv + 1),
+    !last ? tr('На початок', 'Home') : other ? out : tr('Ще раз', 'Play again'),
+    last && !other ? () => begin(lv) : leave,
+    pic,
+  );
+  if (!other) return;
+  const i = new Image();
+  i.alt = '';
+  i.onerror = () => i.remove();
+  i.src = `../${other}/icon.svg`;
+  $('ok').prepend(i);
+}
 const close = (f) => {
   hush();
   $('card').close();

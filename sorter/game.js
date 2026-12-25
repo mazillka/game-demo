@@ -158,6 +158,7 @@ dragging(
     if (q[0] > R * 1.1) return;
     if (q[1].to == p.to) return fits(p);
     misses++;
+    slips++;
     tone(230, 0.15, 'sine', 0.07, 180);
     tell(tr('Сюди не підходить.', 'It does not fit here.'));
   },

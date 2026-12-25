@@ -157,7 +157,7 @@ function plant(i = lv) {
   const L = LEVELS[i],
     all = [L.f],
     seen = new Set([key(L.f)]);
-  for (let t = 0; all.length < L.n; t++) {
+  for (let t = 0; all.length < amount(L.n, 3); t++) {
     const v = variant(t > 60 ? all[(Math.random() * all.length) | 0] : L.f, t > 40 ? ['c', 'n', 's', 'm'] : L.diff);
     if (!seen.has(key(v))) (seen.add(key(v)), all.push(v));
   }
@@ -190,6 +190,7 @@ function pick(i) {
   idle = 0;
   if (key(opts[i]) != key(LEVELS[lv].f)) {
     misses++;
+    slips++;
     shake = { i, t: 0.5 };
     tone(230, 0.18, 'sine', 0.08, 180);
     return tell(tr('Схожа, але не така.', 'Similar, but not the same.'));

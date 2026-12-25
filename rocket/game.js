@@ -134,6 +134,7 @@ function add(k) {
   // зайву зірку ракета не приймає: рахуємо далі
   if (load[k] >= want()[k]) {
     misses++;
+    slips++;
     puffs = 0.8;
     tone(200, 0.25, 'sine', 0.09, 140);
     const t = tr(`Досить! Треба ${want()[k]}.`, `Enough! It needs ${want()[k]}.`);
@@ -147,6 +148,7 @@ function launch() {
   idle = 0;
   if (!full()) {
     misses++;
+    slips++;
     puffs = 1;
     tone(160, 0.35, 'square', 0.04, 90);
     const t = tr('Пального ще замало.', 'Not enough fuel yet.');

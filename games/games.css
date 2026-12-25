@@ -132,6 +132,57 @@ body {
   width: 48px;
   padding: 10px;
 }
+#kid {
+  position: fixed;
+  top: calc(10px + var(--st));
+  left: calc(10px + var(--sl));
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 50%;
+}
+#kid img,
+#kids img {
+  display: block;
+  width: 100%;
+}
+#kids div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-height: 460px) {
+  #kids div {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+#kids button {
+  margin: 0;
+  padding: 6px;
+  border-radius: 24px;
+}
+#kids [aria-pressed='true'] {
+  box-shadow: inset 0 0 0 5px #ffb52e;
+}
+#agl {
+  max-height: 50vh;
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+@media (max-height: 460px) {
+  #agl {
+    max-height: none;
+  }
+}
+#agl .sure {
+  background: #b3261e;
+  color: #fff;
+}
+#vs {
+  margin: 6px 0 0;
+  font-size: 15px;
+}
 #tip {
   position: fixed;
   top: calc(64px + var(--st));

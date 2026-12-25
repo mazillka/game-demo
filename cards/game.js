@@ -179,7 +179,7 @@ function start(i) {
 function deal() {
   gone = [];
   misses = hit = 0;
-  four = shuffled([deck[n], ...shuffled(pool().filter((c) => c != deck[n])).slice(0, 3)]);
+  four = shuffled([deck[n], ...shuffled(pool().filter((c) => c != deck[n])).slice(0, amount(4) - 1 + (save.skill > 0))]);
   place();
 }
 function place() {
@@ -204,13 +204,14 @@ function place() {
   }
   const from = (wide ? 74 : 128) * U,
     room = H - from - 12,
-    cols = wide ? 4 : 2,
-    r = Math.min((W - 24) / cols / 2.12, room / (4 / cols) / 2.12, 190 * U),
-    mid = from + Math.min(room / 2, (4 / cols) * r * 1.06 + 24 * U); // картинки ближче до запитання
+    cols = wide ? (four.length > 4 ? 3 : four.length) : 2,
+    rows = Math.ceil(four.length / cols),
+    r = Math.min((W - 24) / cols / 2.12, room / rows / 2.12, 190 * U),
+    mid = from + Math.min(room / 2, rows * r * 1.06 + 24 * U); // картинки ближче до запитання
   spots = four.map((_, i) => ({
     r,
-    x: W / 2 + ((i % cols) - (cols - 1) / 2) * r * 2.12,
-    y: mid + (((i / cols) | 0) - (4 / cols - 1) / 2) * r * 2.12,
+    x: W / 2 + ((i % cols) - (((i / cols) | 0) < rows - 1 ? cols : four.length - (rows - 1) * cols) / 2 + 0.5) * r * 2.12,
+    y: mid + (((i / cols) | 0) - (rows - 1) / 2) * r * 2.12,
   }));
   ear = { r: 25 * U, x: W / 2, y: 0 };
 }
@@ -237,6 +238,7 @@ function choose(i) {
   idle = 0;
   if (i != right()) {
     misses++;
+    slips++;
     gone.push(i);
     shake = { i, t: 0.5 };
     tone(230, 0.18, 'sine', 0.08, 180);
@@ -371,7 +373,7 @@ keys(() => (phase == 'learn' ? flip(1) : choose(right())));
 addEventListener('keydown', (e) => {
   if (mode != 'play' || e.target != cv) return;
   if (phase == 'learn' && /^Arrow(Left|Right)$/.test(e.key)) flip(e.key == 'ArrowRight' ? 1 : -1);
-  if (phase == 'quiz' && /^[1-4]$/.test(e.key)) choose(e.key - 1);
+  if (phase == 'quiz' && four[e.key - 1]) choose(e.key - 1);
 });
 titled('Картки', 'Picture Cards');
 cv.setAttribute(

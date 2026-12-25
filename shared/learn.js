@@ -34,9 +34,11 @@ const SIZES = {
     first: [4, 5, 6, 8, 9, 11],
   },
   STEPS = 6;
+// у кожної дитини свої успіхи; сторінка «Киці Веселки» дітей не розрізняє
+const mine = (k) => (typeof own == 'function' ? own(k) : k);
 let steps = {};
 try {
-  steps = JSON.parse(localStorage.getItem('veselka-steps')) || {};
+  steps = JSON.parse(localStorage.getItem(mine('veselka-steps'))) || {};
 } catch {}
 const stepOf = (k) => Math.max(0, Math.min(STEPS - 1, steps[k] | 0)),
   setStep = (k, n) => {
@@ -45,7 +47,7 @@ const stepOf = (k) => Math.max(0, Math.min(STEPS - 1, steps[k] | 0)),
   };
 let known = {}; // «гра + знак»: від −2 (знає) до 3 (плутає)
 try {
-  known = JSON.parse(localStorage.getItem('veselka-learn')) || {};
+  known = JSON.parse(localStorage.getItem(mine('veselka-learn'))) || {};
 } catch {}
 const clipStore = (m, f) =>
   new Promise((ok, no) => {

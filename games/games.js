@@ -1,102 +1,40 @@
 // Сторінка вибору гри. Нова гра: картка в ../index.html і рядок тут
-const done = (k) => (passed(k) ? tr(`Пройдено ${passed(k)} з ${STAGES[k]}`, `${passed(k)} of ${STAGES[k]} done`) : '');
-const GAMES = {
-  zoryk: [
-    tr('Зорик-копач', 'Zoryk the Digger'),
-    tr('Копай ходи, шукай загублене, поливай квіти', 'Dig tunnels, find lost things, water the flowers'),
-    done('zoryk'),
-  ],
-  garage: [
-    tr('Гараж Гайки', 'Nutty’s Garage'),
-    tr('Склади машинку, пофарбуй і поїхали!', 'Build a car, paint it and off you go!'),
-    done('garage'),
-  ],
-  rainbow: [
-    tr('Веселкові рятівники', 'Rainbow Rescuers'),
-    tr('Розвеселяй хмаринки веселкою й рятуй друзів', 'Cheer up the clouds with a rainbow and save your friends'),
-    done('rainbow'),
-  ],
-  sorter: [tr('Сортер', 'The Sorter'), tr('Клади фігурки у свої отвори', 'Put every shape where it belongs'), done('sorter')],
-  piano: [tr('Піаніно', 'The Piano'), tr('Грай на кольорових клавішах', 'Play the coloured keys'), done('piano')],
-  ark: [
-    tr('Ноїв ковчег', 'Noah’s Ark'),
-    tr('Знайди пари тварин і посади їх на корабель', 'Find pairs of animals and take them aboard'),
-    done('ark'),
-  ],
-  bible: [
-    tr('Біблійні історії', 'Bible Stories'),
-    tr('Вісім історій із малюнками', 'Eight stories with pictures'),
-    done('bible'),
-  ],
-  tales: [tr('Казки Зорика', 'Zoryk’s Tales'), tr('Шість історій із малюнками', 'Six stories with pictures'), done('tales')],
-  cards: [
-    tr('Картки', 'Picture Cards'),
-    tr('Тварини, комахи, речі, кольори, цифри й фігури', 'Animals, insects, things, colours, numbers and shapes'),
-    done('cards'),
-  ],
-  puzzle: [tr('Пазл', 'Jigsaw'), tr('Склади картинку зі шматочків', 'Put the picture together'), done('puzzle')],
-  tidy: [
-    tr('Чиста кімната', 'The Tidy Room'),
-    tr('Розклади речі по місцях і витри плями', 'Put things away and wipe up the stains'),
-    done('tidy'),
-  ],
-  dress: [
-    tr('Одягни звірят', 'Dress the Animals'),
-    tr('Добери одяг до снігу, дощу, моря і свята', 'Choose clothes for snow, rain, the sea and a party'),
-    done('dress'),
-  ],
-  wash: [
-    tr('Лазня Бульки', 'Bubbles’ Bathhouse'),
-    tr('Намиль, сполосни й витри замурзаних звірят', 'Soap, rinse and dry the muddy animals'),
-    done('wash'),
-  ],
-  choir: [
-    tr('Жаб’ячий хор', 'Frog Choir'),
-    tr('Послухай пісеньку й повтори за жабками', 'Listen to the song and repeat it with the frogs'),
-    done('choir'),
-  ],
-  stars: [
-    tr('Зоряний світлячок', 'Star Firefly'),
-    tr('З’єднуй зірки за числами й оживляй малюнки', 'Join the stars by numbers and wake up the pictures'),
-    done('stars'),
-  ],
-  umbrella: [
-    tr('Дивопарасолька', 'The Wonder Umbrella'),
-    tr('Лети, пливи й лови все потрібне', 'Fly, sail and catch what you need'),
-    done('umbrella'),
-  ],
-  paint: [
-    tr('Лісовий маляр', 'The Forest Painter'),
-    tr('Вибирай фарбу й розмальовуй друзів', 'Choose a colour and paint your friends'),
-    done('paint'),
-  ],
-  order: [tr('Що за чим?', 'What Comes Next?'), tr('Склади картинки по порядку', 'Put the pictures in order'), done('order')],
-  hide: [tr('Хованки', 'Hide and Seek'), tr('Знайди друзів, що поховалися', 'Find the friends who are hiding'), done('hide')],
-  nanny: [
-    tr('Няня для пташеняти', 'The Chick’s Nanny'),
-    tr('Годуй, грій і навчи пташеня літати', 'Feed the chick, keep it warm and teach it to fly'),
-    done('nanny'),
-  ],
-  flower: [
-    tr('Ліки для мишки', 'Medicine for the Mouse'),
-    tr('Знайди таку саму квітку, як на малюнку', 'Find the flower that matches the picture'),
-    done('flower'),
-  ],
-  rocket: [
-    tr('Ракета на старт', 'Ready for Lift-off'),
-    tr('Порахуй зірочки й запусти ракету', 'Count the stars and launch the rocket'),
-    done('rocket'),
-  ],
-  garland: [
-    tr('Святкова гірлянда', 'The Party Garland'),
-    tr('Продовж візерунок і засвіти ялинку', 'Continue the pattern and light the tree'),
-    done('garland'),
-  ],
+const ABOUT = {
+  zoryk: ['Копай ходи, шукай загублене, поливай квіти', 'Dig tunnels, find lost things, water the flowers'],
+  garage: ['Склади машинку, пофарбуй і поїхали!', 'Build a car, paint it and off you go!'],
+  rainbow: ['Розвеселяй хмаринки веселкою й рятуй друзів', 'Cheer up the clouds with a rainbow and save your friends'],
+  sorter: ['Клади фігурки у свої отвори', 'Put every shape where it belongs'],
+  piano: ['Грай на кольорових клавішах', 'Play the coloured keys'],
+  ark: ['Знайди пари тварин і посади їх на корабель', 'Find pairs of animals and take them aboard'],
+  bible: ['Вісім історій із малюнками', 'Eight stories with pictures'],
+  tales: ['Шість історій із малюнками', 'Six stories with pictures'],
+  cards: ['Тварини, комахи, речі, кольори, цифри й фігури', 'Animals, insects, things, colours, numbers and shapes'],
+  puzzle: ['Склади картинку зі шматочків', 'Put the picture together'],
+  tidy: ['Розклади речі по місцях і витри плями', 'Put things away and wipe up the stains'],
+  dress: ['Добери одяг до снігу, дощу, моря і свята', 'Choose clothes for snow, rain, the sea and a party'],
+  wash: ['Намиль, сполосни й витри замурзаних звірят', 'Soap, rinse and dry the muddy animals'],
+  choir: ['Послухай пісеньку й повтори за жабками', 'Listen to the song and repeat it with the frogs'],
+  stars: ['З’єднуй зірки за числами й оживляй малюнки', 'Join the stars by numbers and wake up the pictures'],
+  umbrella: ['Лети, пливи й лови все потрібне', 'Fly, sail and catch what you need'],
+  paint: ['Вибирай фарбу й розмальовуй друзів', 'Choose a colour and paint your friends'],
+  order: ['Склади картинки по порядку', 'Put the pictures in order'],
+  hide: ['Знайди друзів, що поховалися', 'Find the friends who are hiding'],
+  nanny: ['Годуй, грій і навчи пташеня літати', 'Feed the chick, keep it warm and teach it to fly'],
+  flower: ['Знайди таку саму квітку, як на малюнку', 'Find the flower that matches the picture'],
+  rocket: ['Порахуй зірочки й запусти ракету', 'Count the stars and launch the rocket'],
+  garland: ['Продовж візерунок і засвіти ялинку', 'Continue the pattern and light the tree'],
+  words: ['Склади слово з літер', 'Build a word from letters'],
+  trace: ['Проведи друга пальчиком до мети', 'Lead a friend along the path'],
 };
 document.documentElement.lang = tr('uk', 'en');
 document.title = document.querySelector('h1').textContent = tr('Усі ігри', 'All games');
-for (const a of document.querySelectorAll('[data-game]'))
-  ['b', 'span', 'i'].forEach((t, i) => (a.querySelector(t).textContent = GAMES[a.dataset.game][i]));
+for (const a of document.querySelectorAll('[data-game]')) {
+  const k = a.dataset.game,
+    n = passed(k);
+  a.querySelector('b').textContent = tr(...TITLES[k]);
+  a.querySelector('span').textContent = tr(...ABOUT[k]);
+  a.querySelector('i').textContent = n ? tr(`Пройдено ${n} з ${STAGES[k]}`, `${n} of ${STAGES[k]} done`) : '';
+}
 
 // групи: дев'ятнадцять ігор разом забагато, тож видно одну; яку, сторінка пам'ятає
 const TABS = [
@@ -151,6 +89,99 @@ $('gear').setAttribute('aria-label', tr('Налаштування для бат�
 $('st').textContent = tr('Для батьків', 'For parents');
 $('sx').textContent = tr('Готово', 'Done');
 $('sx').onclick = () => $('set').close();
+
+// дорослим перед дорогою: чи все вже звучатиме без інтернету. Дитині цього не показуємо, вона й так може гратися
+const voiceText = async () => {
+  if (eng) return;
+  const part = await voiceHere().catch(() => 0);
+  $('vs').textContent =
+    part < 1 ? `Голос для гри без інтернету: ${Math.floor(part * 100)}%` : 'Голос готовий до гри без інтернету.';
+};
+addEventListener('voicepart', voiceText);
+
+/* ---------- діти: у кожної свої наліпки, успіхи й час гри; дорослі лише кажуть, скільки дітей грає ---------- */
+const faces = [...document.querySelectorAll('#kids button')],
+  KIDS = [
+    ['лисеня', 'the little fox'],
+    ['ведмедик', 'the little bear'],
+    ['зайчик', 'the little hare'],
+    ['левеня', 'the little lion'],
+  ];
+const kidText = () => {
+  const n = kidCount();
+  $('kidsb').textContent = tr(`Дітей: ${n}`, `Children: ${n}`);
+  $('kid').hidden = n < 2;
+  faces.forEach((b, i) => (b.hidden = i >= n));
+};
+$('kid').querySelector('img').src = faces[kid].querySelector('img').src;
+$('kid').setAttribute('aria-label', `${tr('Хто грає?', 'Who is playing?')} ${tr(...KIDS[kid])}`);
+$('kid').onclick = () => {
+  $('kids').showModal();
+  say(tr('Хто грає?', 'Who is playing?'));
+};
+$('kidt').textContent = tr('Хто грає?', 'Who is playing?');
+faces.forEach((b, i) => {
+  b.setAttribute('aria-label', tr(...KIDS[i]));
+  b.setAttribute('aria-pressed', i == kid);
+  b.onclick = () => {
+    keep('veselka-kid', i);
+    location.reload();
+  };
+});
+// менше дітей: збереження зайвих лишаються в телефоні й повернуться, якщо дитину додати знову
+$('kidsb').onclick = () => {
+  keep('veselka-kids', (kidCount() % KIDS.length) + 1);
+  kidText();
+};
+/* ---------- почати спочатку: одна гра або всі, лише для дитини, яка зараз грає; кнопка перепитує ---------- */
+let wiped = false;
+function wipe(keys) {
+  keys.forEach(forget);
+  keep('veselka-seen', Math.min(+read('veselka-seen') || 0, earned())); // нові наліпки знову світитимуться
+  wiped = true;
+}
+function againList() {
+  const games = Object.keys(STAGES).filter((k) => read(k) != null);
+  const row = (name, keys) => {
+    const b = document.createElement('button');
+    b.textContent = name;
+    b.onclick = () => {
+      if (b.className != 'sure') {
+        for (const o of $('agl').children) if (o.className == 'sure') ((o.className = ''), (o.textContent = o.name));
+        b.name = name;
+        b.className = 'sure';
+        b.textContent = tr(`Стерти «${name}»? Торкнися ще раз`, `Erase “${name}”? Tap again`);
+        return;
+      }
+      wipe(keys);
+      againList();
+      $('ags').textContent = tr(`Стерто: ${name}.`, `Erased: ${name}.`);
+      $('agx').focus();
+    };
+    return b;
+  };
+  $('agl').replaceChildren(
+    ...(games.length || read('veselka-learn') || read('veselka-steps')
+      ? [row(tr('Усі ігри й уроки', 'All games and lessons'), [...Object.keys(STAGES), 'veselka-steps', 'veselka-learn'])]
+      : []),
+    ...games.map((k) => row(`${tr(...TITLES[k])}: ${passed(k)} ${tr('з', 'of')} ${STAGES[k]}`, [k])),
+  );
+  $('agp').textContent = $('agl').children.length
+    ? (kidCount() > 1 ? tr(`Зараз грає ${KIDS[kid][0]}. `, `Playing now: ${KIDS[kid][1]}. `) : '') +
+      tr('Рівні й наліпки за них зникнуть назавжди.', 'The levels and their stickers will be gone for good.')
+    : tr('Ще нічого не пройдено.', 'Nothing has been played yet.');
+}
+$('againb').textContent = $('agt').textContent = tr('Почати спочатку', 'Start over');
+$('agx').textContent = tr('Готово', 'Done');
+$('againb').onclick = () => {
+  $('ags').textContent = '';
+  againList();
+  $('again').showModal();
+};
+$('agx').onclick = () => $('again').close();
+$('again').addEventListener('close', () => wiped && location.reload());
+$('set').addEventListener('close', () => kid >= kidCount() && location.reload());
+kidText();
 $('lang').textContent = tr('English', 'Українська');
 $('lang').onclick = () => {
   keep('veselka-lang', eng ? 'uk' : 'en');
@@ -189,7 +220,7 @@ $('app').onclick = async () => {
   appText();
 };
 grownUps(() => {
-  for (const f of [report, limitText, soundText, musicText, aloudText, recText, fileText, appText]) f();
+  for (const f of [kidText, voiceText, report, limitText, soundText, musicText, aloudText, recText, fileText, appText]) f();
   $('fs').textContent = '';
   $('set').showModal();
 });

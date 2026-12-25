@@ -34,7 +34,9 @@ function lessonButtons(kinds, start) {
     }),
   );
 }
+let taught; // фрази уроків завантажуємо, лише коли дитина відкрила урок
 function startLesson(k, go, pic, n = 10) {
+  taught ??= moreVoice('learn');
   kind = k;
   want = '';
   found = clean = 0;
@@ -66,12 +68,6 @@ function pick() {
   ask();
   return pool;
 }
-// як літеру називають уголос: саме «В» голос прочитав би, як прийменник
-const NAMES = Object.fromEntries(
-  'Б бе,В ве,Г ге,Ґ ґе,Д де,Ж же,З зе,Й йот,К ка,Л ел,М ем,Н ен,П пе,Р ер,С ес,Т те,Ф еф,Х ха,Ц це,Ч че,Ш ша,Щ ща'
-    .split(',')
-    .map((s) => s.split(' ')),
-);
 const heard = (s) => (!eng && kind == 'abc' && NAMES[s]) || named(s);
 function ask() {
   if (clip && !clip.ended) return void (after = ask);

@@ -202,6 +202,7 @@ function tap(i) {
   idle = 0;
   if (i != song()[pos]) {
     misses++;
+    slips++;
     mouth[i] = 0.5;
     tone(170, 0.25, 'triangle', 0.1, 130);
     tell(tr('Ква? Послухай ще раз.', 'Croak? Listen again.'));

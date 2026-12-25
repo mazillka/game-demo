@@ -6,7 +6,17 @@ let mode = 'title', // title, card, play, joy
   tm = 0,
   idle = 0, // скільки секунд дитина нічого не робить
   KEY = '';
-const save = { done: [] };
+const save = { done: [], skill: 0, clean: 0 }; // skill: −1 легше, 1 важче; clean: скільки рівнів поспіль без помилок
+let slips = 0; // помилки за весь рівень
+// скільки варіантів показати: менше, якщо дитині важко, і більше, якщо легко
+const amount = (n, min = 2) => Math.max(min, n + save.skill);
+function weigh() {
+  save.clean = slips ? 0 : save.clean + 1;
+  if (slips > 3 || save.clean > 1) {
+    save.skill = Math.max(-1, Math.min(1, save.skill + (slips ? -1 : 1)));
+    save.clean = 0;
+  }
+}
 
 function resize() {
   W = innerWidth;
@@ -45,6 +55,7 @@ function begin(i) {
   $('title').hidden = true;
   $('home').hidden = false;
   if (history.state != 'dig') history.pushState('dig', '');
+  slips = 0;
   start(i);
   resize();
   const L = LEVELS[i];
@@ -67,20 +78,14 @@ function win(quiet) {
   mode = 'joy';
   tm = 0;
   mark(save.done, lv);
+  weigh();
   keep(KEY, JSON.stringify(save));
   if (!quiet) tune([523, 659, 784, 1047, 784, 1047], 0.13);
 }
 function finished() {
   mode = 'card';
-  const last = lv == LEVELS.length - 1;
-  card(
-    tr('Дякуємо!', 'Thank you!'),
-    tr(...LEVELS[lv].end) + prize(),
-    last ? tr('На початок', 'Home') : tr('Далі', 'Next'),
-    last ? leave : () => begin(lv + 1),
-    last ? tr('Ще раз', 'Play again') : tr('На початок', 'Home'),
-    last ? () => begin(lv) : leave,
-    () => portrait(lv, true),
+  ending(tr('Дякуємо!', 'Thank you!'), tr(...LEVELS[lv].end) + prize(), LEVELS.length, tr('На початок', 'Home'), () =>
+    portrait(lv, true),
   );
 }
 function step(dt) {
@@ -89,7 +94,7 @@ function step(dt) {
   confetti(dt);
   if (mode == 'play') {
     tick(dt);
-    idle += dt;
+    idle += save.skill < 0 ? dt * 1.6 : dt; // кому важко, тому рука підкаже раніше
     play(dt);
   }
   if (mode == 'joy') {
@@ -198,7 +203,9 @@ function keys(f) {
 }
 function levels(key) {
   KEY = key;
-  save.done = numbers(json(key)?.done, LEVELS.length);
+  const old = json(key);
+  save.done = numbers(old?.done, LEVELS.length);
+  save.skill = [-1, 1].includes(old?.skill) ? old.skill : 0;
   cv.setAttribute('role', 'application');
   window.level = {
     LEVELS,

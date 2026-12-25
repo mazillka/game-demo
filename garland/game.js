@@ -138,7 +138,7 @@ function start(i) {
   fly = shake = null;
   opts = [...LEVELS[i].use];
   // третя кнопка, щоб було з чого вибирати
-  if (opts.length < 3 && i) opts.push(['bell', 'cone', 'yelball', 'star'].find((k) => !opts.includes(k)));
+  while (opts.length < amount(i ? 3 : opts.length)) opts.push(['bell', 'cone', 'yelball', 'star'].find((k) => !opts.includes(k)));
   opts = shuffled(opts);
 }
 function place() {
@@ -166,6 +166,7 @@ function pick(i) {
   idle = 0;
   if (opts[i] != toy(shown())) {
     misses++;
+    slips++;
     shake = { i, t: 0.5 };
     tone(230, 0.18, 'sine', 0.08, 180);
     return tell(tr('Подивись на початок гірлянди.', 'Look at the start of the garland.'));

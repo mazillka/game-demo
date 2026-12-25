@@ -375,6 +375,7 @@ dragging(
     if (Math.hypot(p.x - p.tx, p.y - p.ty) < Math.min(cw, ch) * 0.5) return fits(p);
     if (p.x > bx && p.x < bx + B && p.y > by && p.y < by + B) {
       misses++;
+      slips++;
       tone(230, 0.15, 'sine', 0.07, 180);
       tell(tr('Сюди не підходить.', 'It does not fit here.'));
     }

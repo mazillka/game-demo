@@ -216,7 +216,7 @@ function choices() {
     other = shuffled(
       Object.keys(ICON).filter((k) => k != good && !(good == 'berry' && k == 'seed') && !(good == 'seed' && k == 'berry')),
     );
-  opts = shuffled([good, ...other.slice(0, lv < 2 ? 2 : 3)]);
+  opts = shuffled([good, ...other.slice(0, amount(lv < 2 ? 2 : 3, 1))]);
   place();
 }
 function start() {
@@ -237,6 +237,7 @@ function pick(i) {
   idle = 0;
   if (opts[i] != now()[0]) {
     misses++;
+    slips++;
     shake = { i, t: 0.5 };
     tone(230, 0.18, 'sine', 0.08, 180);
     tell(tr(...now()[2]));

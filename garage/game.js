@@ -752,14 +752,11 @@ function begin(i) {
 }
 function finished() {
   mode = 'card';
-  const last = lv == CARS.length - 1;
-  card(
+  ending(
     tr('Доїхали!', 'We made it!'),
     tr(...CARS[lv].end) + prize(),
-    last ? tr('До гаража', 'To the garage') : tr('Далі', 'Next'),
-    last ? leave : () => begin(lv + 1),
-    last ? tr('Ще раз', 'Play again') : tr('На початок', 'Home'),
-    last ? () => begin(lv) : leave,
+    CARS.length,
+    tr('До гаража', 'To the garage'),
     portrait(lv, color),
   );
 }
