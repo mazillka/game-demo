@@ -11,7 +11,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 | Bosses | Witch | Witch and Gnome King |
 | Languages | Ukrainian | Ukrainian and English |
 | Works offline / installs as an app | No | Yes |
-| Games | 1 | 26 (one is hidden), with a page to choose from |
+| Games | 1 | 28 (one is hidden), with a page to choose from |
 | Game file | 175 KB | 336 KB, and under 70 KB for each new game |
 
 ## New games
@@ -61,10 +61,18 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **Start over:** grown-ups can erase the progress of one game or of all of them, for the child who is playing now. It asks twice and shows what will be gone.
 - **The Endless Road** in Nutty’s Garage: pick any car and paint, put it together, then drive as long as you like. Every ten apples the place changes: morning, evening, stars, snow. Daily play time still applies.
 - **Eighteen more cars** in the garage, 24 in all, with new friends to drive and three new parts: a ladder, a flag and a suitcase. Long rows of cars and levels scroll sideways.
+- **Add and Take Away:** friends bring apples and take some; count how many there are now, up to 10. A wrong answer counts the apples aloud. 8 levels.
+- **Fishing:** catch the fish the bear asks for, by colour, size, pattern or number. A wrong fish swims on. 8 levels.
+- **Sixteen picture styles:** in the settings, stickers can become lifelike with fur, or look like clay, crayons, watercolour, paper craft, knitting, wood, stained glass, balloons, felt, mosaic, embroidery, comics or toy bricks. In the rainbow style animals get wax-crayon coats, rainbow ears and eyelashes. Every game follows the choice; backgrounds stay as they are.
+- **“Without End”** in Runaway Letters, the Sorter, Picture Cards, the Jigsaw, Add and Take Away and Fishing: tasks follow one another without stopping. It gives no stickers, and daily play time still applies.
+- **A livelier Endless Road:** puddles splash, friends wave, and the road runs over bridges and through tunnels.
+- **Moving progress to another phone:** grown-ups save levels, stickers and recordings to one file and add it on the other phone. Finished levels from both phones add up.
+- **Settings in four groups:** child, sound and voice, phone and TV, about the games.
+- **Cars instead of level numbers** in the garage, so a child finds a favourite by its picture.
 - **TV mode:** settings explain how to show the phone on a TV through Chromecast or AirPlay. In this mode every game goes sideways on the full screen after the first touch, and the screen stays lit.
 - **Update button in the settings:** downloads the newest games at once. Progress stays, and without a connection the old copy keeps working.
 - **QR code in the settings:** point another phone’s camera at it to open the games there.
-- **Golden stickers:** the album now has a sticker for every level, 215 in all. After the first 104 the same friends come in gold, then in rainbow colours.
+- **Golden stickers:** the album now has a sticker for every level, 231 in all. After the first 104 the same friends come in gold, then in rainbow colours.
 - **Reading aloud from the start:** tasks and praise are read without any settings, and names on cards are always spoken. Only the sound button silences them. A game first loads only its own part of the voice (about 1 to 2 MB), the rest comes quietly later; settings show how much is ready for playing without the internet. A speaker button on every task repeats it.
 - **The long-press menu of the browser** is off on every page, so the gear for parents opens reliably.
 - **Faster drawing:** still pictures in the Bible stories, tales, cards and jigsaw are drawn once and then copied, and the rain in Noah’s Ark no longer slows the game.
@@ -148,7 +156,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
 - The code is split into readable files under `js/`; GitHub joins them into one page for players.
-- There are 578 automatic tests and a README. The site updates only when every test passes.
+- There are 621 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 

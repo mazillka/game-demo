@@ -21,7 +21,7 @@ Free browser games for young children (about 3 to 8), played mostly on phones. L
 |---|---|
 | `index.html`, `games/` | main page: choose a game, settings for parents |
 | `zoryk/`, `garage/` | the games: `game.js` is the game, `lesson.js` its learning mode |
-| `wash/`, `choir/`, `stars/`, `umbrella/`, `paint/`, `order/`, `hide/`, `nanny/`, `flower/`, `rocket/`, `garland/`, `cards/`, `puzzle/`, `tidy/`, `dress/`, `tales/`, `rainbow/`, `ark/`, `bible/`, `piano/`, `sorter/`, `words/`, `trace/` | small games on `shared/levels.js`: `game.js` holds levels, input and drawing |
+| `wash/`, `choir/`, `stars/`, `umbrella/`, `paint/`, `order/`, `hide/`, `nanny/`, `flower/`, `rocket/`, `garland/`, `cards/`, `puzzle/`, `tidy/`, `dress/`, `tales/`, `rainbow/`, `ark/`, `bible/`, `piano/`, `sorter/`, `words/`, `trace/`, `sums/`, `fishing/` | small games on `shared/levels.js`: `game.js` holds levels, input and drawing |
 | `shared/common.js` | saving, language, sound, voice, play time, button size |
 | `shared/learn.js` | letters, numbers, colours, difficulty steps, recordings; every page uses it |
 | `shared/base.js` | canvas drawing, cards, title screen, main loop |
@@ -47,7 +47,9 @@ There is no build step for local work: `python -m http.server 8123`.
 - Page code uses the shared `$`, `tr`, `keep`, `json`, `tone`, `say`. Look there before writing a helper.
 - Comments are in Ukrainian and say why, not what.
 - Format changed files: `npx prettier --write --print-width 130 --single-quote <files>`. Leave `tests/test.html` as it is.
-- Animals are stickers: wrap a new one in `sticker(draw, line)` from `shared/base.js`; it adds the white edge and the dark outline.
+- Animals are stickers: wrap a new one in `sticker(draw, line)` from `shared/base.js`; it adds the white edge and the dark outline. The same wrapper draws the other fifteen styles (`veselka-look`), so draw only with `E` and `P` inside it.
+- A new flat style is a tile and a line in `FLAT` (`shared/base.js`), a name in `LOOKS` (`games/games.js`), a button in `index.html` and a sample in `games/look/`.
+- `LEVELS.endless(n)` gives a game on `shared/levels.js` its endless mode; it must return a level like the others.
 - Sizes on the canvas come from the screen (`C`, `Z`); fixed ones are multiplied by `U`, so "Desktop site" mode stays readable.
 
 ## Before you finish
