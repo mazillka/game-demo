@@ -132,7 +132,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
 - The code is split into readable files under `js/`; GitHub joins them into one page for players.
-- There are 500 automatic tests and a README. The site updates only when every test passes.
+- There are 501 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 

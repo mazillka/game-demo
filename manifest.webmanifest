@@ -109,11 +109,11 @@
       "label": "Картки"
     },
     {
-      "src": "shots/7.webp",
+      "src": "shots/10.webp",
       "sizes": "540x1170",
       "type": "image/webp",
       "form_factor": "narrow",
-      "label": "Пазл"
+      "label": "Ноїв ковчег"
     }
   ]
 }
