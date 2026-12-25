@@ -138,7 +138,7 @@ function start(i) {
   fly = shake = null;
   opts = [...LEVELS[i].use];
   // третя кнопка, щоб було з чого вибирати
-  while (opts.length < amount(i ? 3 : opts.length)) opts.push(['bell', 'cone', 'yelball', 'star'].find((k) => !opts.includes(k)));
+  while (opts.length < amount(i ? 3 : 2)) opts.push(['bell', 'cone', 'yelball', 'star'].find((k) => !opts.includes(k)));
   opts = shuffled(opts);
 }
 function place() {
