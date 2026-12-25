@@ -3,8 +3,8 @@
 <h1 align="center">Ігри для малят</h1>
 
 <p align="center">
-23 безкоштовні гри для дітей 3–8 років. Українською, без реклами, програти не можна.<br>
-<i>23 free browser games for children aged 3 to 8, in Ukrainian and English. No ads, and nobody loses.</i>
+25 безкоштовних ігор для дітей 3–8 років. Українською, без реклами, програти не можна.<br>
+<i>25 free browser games for children aged 3 to 8, in Ukrainian and English. No ads, and nobody loses.</i>
 </p>
 
 <p align="center"><a href="https://mazillka.github.io/kids-games/"><b>▶ Грати · Play</b></a></p>
@@ -33,7 +33,9 @@
 - **Працює без інтернету** після першого відкриття. Можна встановити на телефон, як застосунок.
 - **Помилка нічого не псує:** запитання просто повторюється.
 - **Для дорослих** (шестірню треба тримати 3 секунди): час гри на день, успіхи дитини, читання вголос (увімкнене з самого початку) записаним голосом (жіночим чи чоловічим) або голосом телефона, запис вашого голосу, тиха музика, українська чи англійська.
-- **Альбом наліпок:** за кожен уперше пройдений рівень дитина отримує наліпку, усього їх 104.
+- **Альбом наліпок:** за кожен уперше пройдений рівень дитина отримує наліпку, усього їх 197: звичайні, а далі золоті.
+- **Кілька дітей в одному телефоні:** кожна має свої наліпки, успіхи й час гри.
+- **Складність під дитину:** без помилок варіантів більшає, з помилками меншає.
 
 ## Ігри
 
@@ -48,6 +50,8 @@
 | <img src="piano/icon.svg" width="44" alt=""> | [Піаніно](https://mazillka.github.io/kids-games/piano/) | Грай на кольорових клавішах і збирай пісеньки |
 | <img src="cards/icon.svg" width="44" alt=""> | [Картки](https://mazillka.github.io/kids-games/cards/) | Тварини, комахи, речі, кольори, цифри й фігури |
 | <img src="sorter/icon.svg" width="44" alt=""> | [Сортер](https://mazillka.github.io/kids-games/sorter/) | Клади фігурки, речі й тварин туди, де їм місце |
+| <img src="words/icon.svg" width="44" alt=""> | [Букви тікають](https://mazillka.github.io/kids-games/words/) | Склади слово з літер під малюнком: від «кіт» до «ракета» |
+| <img src="trace/icon.svg" width="44" alt=""> | [Доріжки](https://mazillka.github.io/kids-games/trace/) | Веди друга пальцем уздовж доріжки: підготовка до письма |
 | <img src="puzzle/icon.svg" width="44" alt=""> | [Пазл](https://mazillka.github.io/kids-games/puzzle/) | Склади картинку зі шматочків |
 | <img src="tidy/icon.svg" width="44" alt=""> | [Чиста кімната](https://mazillka.github.io/kids-games/tidy/) | Розклади речі по місцях і витри плями |
 | <img src="dress/icon.svg" width="44" alt=""> | [Одягни звірят](https://mazillka.github.io/kids-games/dress/) | Добери одяг до снігу, дощу, моря і свята |
@@ -83,7 +87,7 @@ Pushing to `main` updates the site only if every test passes. If one fails, play
 |---|---|
 | `index.html`, `games/` | the main page and the settings for parents |
 | `zoryk/`, `garage/` | the two big games with learning modes |
-| the other game folders | twenty-one small games on `shared/levels.js` |
+| the other game folders | twenty-three small games on `shared/levels.js` |
 | `album/` | the sticker album |
 | `voice/` | the recorded voices: a game loads its own part at once, the rest follows quietly over Wi-Fi |
 | `shared/` | drawing, animals, pictures, saving, sound, language, speech |

@@ -12,13 +12,16 @@ Free browser games for young children (about 3 to 8), played mostly on phones. L
 - **Reading aloud is on by default,** the owner’s wish; grown-ups can turn it off. Names on picture cards (Cards, Noah’s Ark, the Sorter, the album) are always spoken. A child who cannot read must understand every task: the speaker on the task window (`hear` in `shared/base.js`) repeats it when touched, even with reading turned off. Settings for grown-ups sit behind a button held for 3 seconds.
 - **`kitty.html` is hidden** on the owner's request: do not link to it, name it on other pages or delete it.
 
+- **Several children share a phone.** `read`, `keep` and `json` add the child’s number to the key (`1/ark`); the first child keeps the old keys, settings for grown-ups are shared. Never use `localStorage` directly in the new games.
+- **Difficulty follows the child** in games on `shared/levels.js`: count every mistake with `slips++` and take the number of choices from `amount(n)`.
+
 ## Where things are
 
 | Path | What |
 |---|---|
 | `index.html`, `games/` | main page: choose a game, settings for parents |
 | `zoryk/`, `garage/` | the games: `game.js` is the game, `lesson.js` its learning mode |
-| `wash/`, `choir/`, `stars/`, `umbrella/`, `paint/`, `order/`, `hide/`, `nanny/`, `flower/`, `rocket/`, `garland/`, `cards/`, `puzzle/`, `tidy/`, `dress/`, `tales/`, `rainbow/`, `ark/`, `bible/`, `piano/`, `sorter/` | small games on `shared/levels.js`: `game.js` holds levels, input and drawing |
+| `wash/`, `choir/`, `stars/`, `umbrella/`, `paint/`, `order/`, `hide/`, `nanny/`, `flower/`, `rocket/`, `garland/`, `cards/`, `puzzle/`, `tidy/`, `dress/`, `tales/`, `rainbow/`, `ark/`, `bible/`, `piano/`, `sorter/`, `words/`, `trace/` | small games on `shared/levels.js`: `game.js` holds levels, input and drawing |
 | `shared/common.js` | saving, language, sound, voice, play time, button size |
 | `shared/learn.js` | letters, numbers, colours, difficulty steps, recordings; every page uses it |
 | `shared/base.js` | canvas drawing, cards, title screen, main loop |
@@ -31,7 +34,7 @@ Free browser games for young children (about 3 to 8), played mostly on phones. L
 | `shared/lesson.js` | questions of the learning modes |
 | `shared/parents.js`, `parents.css` | progress, play time, reading aloud, recording |
 | `album/` | sticker album: one sticker per finished level, counted from the saves by `STAGES` in `shared/common.js` |
-| `voice/` | recorded Ukrainian voices, `voice/<name>/<part>.bin`: one part per game plus `shared`, `names` (cards) and `learn` (lessons). A page loads only its own parts, `restOfVoice` in `shared/common.js` fetches the others later. A new or changed sentence is read by the phone until it is recorded; the tests name the missing ones. After recording raise `VOICE` |
+| `voice/` | recorded Ukrainian voices, `voice/<name>/<part>.bin`: one part per game plus `shared`, `names` and `quiz` (cards), `letters` (letter names) and `learn` (lessons, loaded when a lesson opens). A page loads only its own parts, `restOfVoice` in `shared/common.js` fetches the others later. A new or changed sentence is read by the phone until it is recorded; the tests name the missing ones. After recording raise `VOICE` |
 | `shots/` | pictures for the README and for shared links (`og/` has one per game) |
 | `kitty.html`, `js/`, `style.css` | the hidden game |
 | `sw.js`, `inline.py` | offline copy; joins each page into one file for publishing |

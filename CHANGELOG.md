@@ -11,7 +11,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 | Bosses | Witch | Witch and Gnome King |
 | Languages | Ukrainian | Ukrainian and English |
 | Works offline / installs as an app | No | Yes |
-| Games | 1 | 24 (one is hidden), with a page to choose from |
+| Games | 1 | 26 (one is hidden), with a page to choose from |
 | Game file | 175 KB | 336 KB, and under 70 KB for each new game |
 
 ## New games
@@ -42,7 +42,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **Noah’s Ark:** find the pairs of animals and take them aboard. The first cards lie open, later ones are face down. 8 levels, from building the ark to the rainbow.
 - **Bible Stories:** a picture book with eight stories in our own words, five pages each: the Creation, Noah, Moses, David, Daniel, Jonah, Christmas and the Lost Sheep.
 - **The Piano:** play anything you like, or follow the glowing key through seven well-known tunes, Shchedryk among them. A wrong key sounds too and spoils nothing. 8 levels.
-- **Sticker album:** every level finished for the first time gives a sticker, 104 in all. Levels finished earlier count too.
+- **Sticker album:** every level finished for the first time gives a sticker. Levels finished earlier count too.
 - **Groups on the main page:** games to play, games to learn and quiet games. The page remembers the last group.
 - **Quiet music:** a soft piano in the background. It is off until a grown-up turns it on.
 - **Sticker animals:** all animals in the new games have a dark outline and a white edge, so they are easy to see on a small screen. The pictures on the main page show the same animals. The site's own icon is now a fox on four coloured squares.
@@ -53,7 +53,14 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **Settings for parents** are on the main page behind a gear held for 3 seconds: the child's progress and difficulty, daily play time, sound, language, reading aloud, and recording your own voice.
 - **"Desktop site" mode on a phone:** buttons and text grow to a normal size on every page.
 - **The Sorter:** put shapes into their windows, things into baskets by colour, bears by size, animals and vehicles onto their shadows. 8 levels. A wrong place only sends the piece back.
-- **Reading aloud from the start:** tasks and praise are read without any settings, and names on cards are always spoken. Only the sound button silences them. A game first loads only its own part of the voice (about 1 to 3 MB), the rest comes quietly later. A speaker button on every task repeats it.
+- **Runaway Letters:** the wind blew the letters off the signs. Drag or tap letters to build the word under the picture, or type it. 8 levels of three words, from 3 letters to 6; later levels mix in extra letters.
+- **Little Paths:** lead a friend along a path with a finger: a line, hills, corners, a loop, a spiral. A finger off the path only makes the friend wait. 8 levels.
+- **What to play next:** after the last level the child is offered another game, with its picture on the button.
+- **Difficulty that follows the child:** two levels without mistakes add a choice, many mistakes remove one and bring the hint sooner. Works in cards, the garland, medicine, the nanny, hide and seek, the tidy room, dressing up, letters and paths.
+- **Several children on one phone:** a grown-up sets how many children play (up to 4) and each picks an animal. Stickers, progress and play time are separate.
+- **Start over:** grown-ups can erase the progress of one game or of all of them, for the child who is playing now. It asks twice and shows what will be gone.
+- **Golden stickers:** the album now has a sticker for every level, 197 in all. After the first 104 the same friends come in gold.
+- **Reading aloud from the start:** tasks and praise are read without any settings, and names on cards are always spoken. Only the sound button silences them. A game first loads only its own part of the voice (about 1 to 2 MB), the rest comes quietly later; settings show how much is ready for playing without the internet. A speaker button on every task repeats it.
 - **The long-press menu of the browser** is off on every page, so the gear for parents opens reliably.
 - **Faster drawing:** still pictures in the Bible stories, tales, cards and jigsaw are drawn once and then copied, and the rain in Noah’s Ark no longer slows the game.
 - You cannot lose in any of them. Language, sound and the daily play limit are shared.
@@ -136,7 +143,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
 - The code is split into readable files under `js/`; GitHub joins them into one page for players.
-- There are 518 automatic tests and a README. The site updates only when every test passes.
+- There are 549 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 
