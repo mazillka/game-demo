@@ -24,6 +24,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 - **Friend powers:** friends take turns helping in the witch battle.
 - **Easy mode:** 15 health instead of 10, with slower and fewer gnomes.
 - **Music:** one tune for levels and another for the witch.
+- **Holidays:** snow falls and the cat wears a Santa hat from 1 December to 7 January.
 
 ## Changed behaviour
 
@@ -54,7 +55,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
-- There are 35 automatic tests and a README. The site updates only when every test passes.
+- There are 36 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 

@@ -61,6 +61,8 @@ async function run() {
   t.$('easy').click(); t.$('snd2').click(); t.$('lang').click(); t.$('sx').click();
   t = await open({}, true); const set = ['easy', 'snd2', 'lang'].map(i => t.$(i).textContent).join();
   check('settings are remembered', !t.$('set').open && set == 'Easy: on,Sound: off,Українська', set);
+  const on = ['2026-11-30', '2026-12-01', '2026-12-24', '2027-01-07', '2027-01-08', '2027-07-01'].map(d => +t.G.festive(new Date(d + 'T12:00'))).join('');
+  check('snow and Santa hat only from 1 December to 7 January', on == '011100', on);
   let ukrainian = [];
   for (let lv = 0; lv <= last + 1; lv++) { t.G.start(lv); const s = ['bt', 'bp', 'ok', 'left'].map(i => t.$(i).textContent).join(' '); if (/[а-яіїєґ]|undefined/i.test(s)) ukrainian.push(s); }
   check('English is complete', !ukrainian.length, ukrainian);
