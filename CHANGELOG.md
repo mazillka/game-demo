@@ -19,7 +19,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 The main page lets the player pick a game and shows progress. The Kitty game is hidden for now: it stays at `kitty.html`, with everyone's progress, but nothing links to it. Heroes, stories and drawings are original.
 
 - **Zoryk the Digger:** a star-nosed mole digs tunnels, finds lost things for friends and leads water to flowers. 8 levels, a hidden treasure in each.
-- **Nutty's Garage:** a hedgehog mechanic builds 6 cars out of vegetables and fruit. Drag the parts, pick a paint, then drive and hop for apples.
+- **Nutty's Garage:** a hedgehog mechanic builds 24 cars out of vegetables and fruit. Drag the parts, pick a paint, then drive and hop for apples.
 - **Bubbles' Bathhouse:** soap, rinse and dry 7 muddy animals.
 - **Frog Choir:** listen to the frogs and repeat the song. It grows by one note at a time. 8 levels.
 - **Star Firefly:** join the stars from 1 up to 11 and the picture comes alive. 8 levels.
@@ -59,8 +59,12 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **Difficulty that follows the child:** two levels without mistakes add a choice, many mistakes remove one and bring the hint sooner. Works in cards, the garland, medicine, the nanny, hide and seek, the tidy room, dressing up, letters and paths.
 - **Several children on one phone:** a grown-up sets how many children play (up to 4) and each picks an animal. Stickers, progress and play time are separate.
 - **Start over:** grown-ups can erase the progress of one game or of all of them, for the child who is playing now. It asks twice and shows what will be gone.
+- **The Endless Road** in Nutty’s Garage: pick any car and paint, put it together, then drive as long as you like. Every ten apples the place changes: morning, evening, stars, snow. Daily play time still applies.
+- **Eighteen more cars** in the garage, 24 in all, with new friends to drive and three new parts: a ladder, a flag and a suitcase. Long rows of cars and levels scroll sideways.
+- **TV mode:** settings explain how to show the phone on a TV through Chromecast or AirPlay. In this mode every game goes sideways on the full screen after the first touch, and the screen stays lit.
+- **Update button in the settings:** downloads the newest games at once. Progress stays, and without a connection the old copy keeps working.
 - **QR code in the settings:** point another phone’s camera at it to open the games there.
-- **Golden stickers:** the album now has a sticker for every level, 197 in all. After the first 104 the same friends come in gold.
+- **Golden stickers:** the album now has a sticker for every level, 215 in all. After the first 104 the same friends come in gold, then in rainbow colours.
 - **Reading aloud from the start:** tasks and praise are read without any settings, and names on cards are always spoken. Only the sound button silences them. A game first loads only its own part of the voice (about 1 to 2 MB), the rest comes quietly later; settings show how much is ready for playing without the internet. A speaker button on every task repeats it.
 - **The long-press menu of the browser** is off on every page, so the gear for parents opens reliably.
 - **Faster drawing:** still pictures in the Bible stories, tales, cards and jigsaw are drawn once and then copied, and the rain in Noah’s Ark no longer slows the game.
@@ -144,7 +148,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
 - The code is split into readable files under `js/`; GitHub joins them into one page for players.
-- There are 550 automatic tests and a README. The site updates only when every test passes.
+- There are 578 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 

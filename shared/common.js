@@ -4,7 +4,7 @@ const $ = (i) => document.getElementById(i);
 for (const type of ['contextmenu', 'dragstart']) addEventListener(type, (e) => e.preventDefault());
 // у телефоні може гратися кілька дітей. Перша має давні ключі, у решти перед ключем номер; налаштування дорослих спільні
 const kidCount = () => Math.max(1, Math.min(4, read('veselka-kids') | 0)),
-  shared = /^veselka-(lang|mute|aloud|voice|music|limit|tab|kids?)$/,
+  shared = /^veselka-(lang|mute|aloud|voice|music|limit|tab|tv|kids?)$/,
   own = (k) => (shared.test(k) || !kid ? k : `${kid}/${k}`);
 let kid = 0;
 const read = (k) => {
@@ -91,7 +91,7 @@ const voice = () =>
 /* Записані голоси: voice/<ім'я>/<частина>.bin. Кожна гра має свою частину; shared — спільні фрази, names — назви карток. Гра
    одразу бере лише свої частини, решта завантажується тихо, щоб усе звучало й без інтернету. На початку файлу чотири байти
    довжини, далі { речення: [звідки, скільки] } і самі mp3. */
-const VOICE = '?3'; // після перезапису голосів збільшити
+const VOICE = '?4'; // після перезапису голосів збільшити
 let who = read('veselka-voice') || 'siren', // siren, boyd або phone: голос самого телефона
   pack = null, // { речення: звук }
   jobs = [], // завантаження, що тривають, одне за одним
@@ -211,6 +211,25 @@ function readOut(text) {
 const today = () => new Date().toDateString();
 let played = json('veselka-played');
 if (!(played?.d && played.s >= 0)) played = { d: '', s: 0 };
+/* ---------- режим телевізора: екран телефона транслюють, тож гра йде боком, на весь екран, і екран не гасне ---------- */
+let bigScreen = read('veselka-tv') == '1',
+  awake = null;
+async function spread() {
+  if (!bigScreen) return;
+  if (!awake || awake.released) awake = await navigator.wakeLock?.request('screen').catch(() => null);
+}
+// на весь екран браузер пускає лише після дотику, а кожна гра це нова сторінка
+addEventListener('pointerup', () => {
+  if (!bigScreen) return;
+  spread();
+  if (document.fullscreenElement) return;
+  document.documentElement
+    .requestFullscreen?.({ navigationUI: 'hide' })
+    .then(() => screen.orientation?.lock?.('landscape'))
+    .catch(() => {}); // де цього немає, гра йде, як звичайно
+});
+document.addEventListener('visibilitychange', () => document.hidden || spread());
+
 const asleep = () => limit > 0 && played.d == today() && played.s >= limit * 60;
 function tick(dt) {
   const o = played.s;
@@ -229,7 +248,7 @@ const NAMES = Object.fromEntries(
 // скільки рівнів у грі; збереження самі знають, що пройдено, тож окремого запису альбом не має
 const STAGES = {
   zoryk: 8,
-  garage: 6,
+  garage: 24,
   rainbow: 8,
   tales: 6,
   cards: 17,

@@ -141,6 +141,72 @@ $('qrx').textContent = tr('Готово', 'Done');
 $('qrb').onclick = () => $('qr').showModal();
 $('qrx').onclick = () => $('qr').close();
 
+/* ---------- ігри на телевізорі: трансляцію вмикає сам телефон, а ми пояснюємо й готуємо екран ---------- */
+const tvText = () =>
+  ($('tvs').textContent = tr(`Режим телевізора: ${bigScreen ? 'так' : 'ні'}`, `TV mode: ${bigScreen ? 'on' : 'off'}`));
+$('tvb').textContent = tr('На телевізорі', 'On the TV');
+$('tvt').textContent = tr('Ігри на телевізорі', 'Games on the TV');
+[
+  ['Підключи телефон і Chromecast до одного Wi-Fi.', 'Connect the phone and the Chromecast to the same Wi-Fi.'],
+  [
+    'У застосунку Google Home утримуй назву телевізора й обери трансляцію екрана.',
+    'In the Google Home app hold the name of your TV and choose to cast the screen.',
+  ],
+  [
+    'Увімкни тут режим телевізора: ігри підуть боком на весь екран, і він не гаснутиме.',
+    'Turn on TV mode here: games go sideways on the full screen, and it stays lit.',
+  ],
+].forEach((t, i) => ($('tv').querySelectorAll('li')[i].textContent = tr(...t)));
+$('tvp').textContent = tr(
+  'Дитина грає на телефоні, а на телевізорі видно все. На iPhone: «Повтор екрана» й телевізор з AirPlay.',
+  'The child plays on the phone, and the TV shows it all. On an iPhone: Screen Mirroring and a TV with AirPlay.',
+);
+$('tvx').textContent = tr('Готово', 'Done');
+$('tvb').onclick = () => {
+  tvText();
+  $('tv').showModal();
+};
+$('tvx').onclick = () => $('tv').close();
+$('tvs').onclick = () => {
+  bigScreen = !bigScreen;
+  keep('veselka-tv', bigScreen ? '1' : '0');
+  tvText();
+  if (bigScreen) return;
+  awake?.release();
+  if (document.fullscreenElement) document.exitFullscreen();
+};
+
+/* ---------- примусове оновлення: свіжі ігри в запас телефона; збереження й голос не чіпаємо ---------- */
+// спершу завантажуємо все й лише тоді замінюємо: без інтернету ігри залишаються, які були
+async function renew() {
+  if (!self.caches) return;
+  (await navigator.serviceWorker?.getRegistration())?.update().catch(() => {}); // нові ігри додасть sw.js
+  const box = await caches.open('veselka'),
+    keys = await box.keys(),
+    got = await Promise.all(
+      // адресу зі знаком питання sw.js пропускає повз запас, просто в інтернет
+      keys.map((k) => fetch(`${k.url.split('?')[0]}?${Date.now()}`, { cache: 'reload' })),
+    );
+  if (got.some((r) => !r.ok && r.status != 404)) throw new Error('server');
+  await Promise.all(keys.map((k, i) => (got[i].ok ? box.put(k, got[i]) : box.delete(k))));
+}
+$('updb').textContent = tr('Оновити ігри', 'Update the games');
+$('updb').onclick = async () => {
+  $('updb').disabled = true;
+  $('ups').textContent = tr('Завантажую…', 'Downloading…');
+  try {
+    if (!navigator.onLine) throw new Error('offline');
+    await renew();
+    location.reload();
+  } catch {
+    $('updb').disabled = false;
+    $('ups').textContent = tr(
+      'Не вийшло: немає зв’язку. Ігри працюють, як і раніше.',
+      'It did not work: no connection. The games still work as before.',
+    );
+  }
+};
+
 /* ---------- почати спочатку: одна гра або всі, лише для дитини, яка зараз грає; кнопка перепитує ---------- */
 let wiped = false;
 function wipe(keys) {
@@ -229,7 +295,7 @@ $('app').onclick = async () => {
 };
 grownUps(() => {
   for (const f of [kidText, voiceText, report, limitText, soundText, musicText, aloudText, recText, fileText, appText]) f();
-  $('fs').textContent = '';
+  $('fs').textContent = $('ups').textContent = '';
   $('set').showModal();
 });
 // назад із гри: показуємо свіжий поступ

@@ -207,7 +207,7 @@ function picker(levels, done, begin, extra = () => '') {
   $('play').onclick = () => begin(n < 0 ? 0 : n);
   // гра з levels.draw(i) показує теми картинками, і всі вони відкриті одразу
   $('pick').hidden = !any && !levels.draw;
-  $('pick').className = levels.draw ? (levels.length > 16 ? 'pics many' : 'pics') : '';
+  $('pick').className = levels.draw ? (levels.length > 16 ? 'pics many' : 'pics') : levels.length > 16 ? 'strip' : '';
   $('pick').replaceChildren(
     ...levels.map((L, i) => {
       const b = document.createElement('button');
@@ -231,6 +231,7 @@ function picker(levels, done, begin, extra = () => '') {
       return b;
     }),
   );
+  if ($('pick').className == 'strip') $('pick').children[Math.max(n, 0)].scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 function titled(uk, en) {
   document.documentElement.lang = tr('uk', 'en');

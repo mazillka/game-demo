@@ -41,6 +41,19 @@ const PART = {
     P('M0 -22 L46 -22 Q50 26 14 28 L0 14Z', AMBER),
     P('M46 -20 l12 6 M46 -2 l12 5 M40 14 l10 8', null, '#f0a91b', 7)
   ),
+  flag: () => (
+    P('M-14 34 L-14 -36', null, '#8a8fa3', 7),
+    P('M-12 -36 Q6 -46 20 -34 Q32 -26 42 -32 L42 -2 Q30 4 18 -6 Q4 -14 -12 -6Z', '#ff6f91')
+  ),
+  trunk: () => (
+    P('M-12 -20 Q-12 -34 0 -34 Q12 -34 12 -20', null, '#6b4030', 7),
+    P('M-32 -20 L32 -20 L32 24 L-32 24Z', '#a4683c'),
+    P('M-16 -20 L-16 24 M16 -20 L16 24', null, AMBER, 6)
+  ),
+  ladder: () => (
+    P('M-66 26 L62 -8 M-70 4 L58 -30', null, '#d9dde8', 8),
+    P('M-46 22 L-50 -2 M-16 14 L-20 -10 M14 6 L10 -18 M44 -2 L40 -26', null, '#8a8fa3', 6)
+  ),
   seat: () => (P('M-28 26 L-28 -30 Q-14 -40 -8 -26 L-6 4 L28 6 L28 26Z', '#6f63c9'), E(8, 6, 20, 6, '#8d82e0')),
 };
 // підказка для незрячих і для читання вголос
@@ -55,6 +68,9 @@ const PARTS = {
   siren: ['мигалку', 'the flashing light'],
   pipe: ['трубу', 'the pipe'],
   bucket: ['ківш', 'the digger bucket'],
+  flag: ['прапорець', 'the flag'],
+  trunk: ['валізу', 'the suitcase'],
+  ladder: ['драбину', 'the ladder'],
   seat: ['крісло', 'the seat'],
 };
 const seeds = (list, c = '#ffe08a') => list.forEach(([x, y]) => E(x, y, 4, 6, c, 0.3));
@@ -235,6 +251,499 @@ const CARS = [
       ['lamp', 112, -92],
     ],
   },
+  {
+    name: ['Огірковий потяг', 'Cucumber train'],
+    paint: '#5fae4f',
+    ask: [
+      'Мишка Соня ніколи не їздила потягом. Склади їй зелений паровозик!',
+      'Dozy the mouse has never been on a train. Put a little green engine together for her!',
+    ],
+    end: ['Чух-чух! Соня махала лапкою кожному дереву.', 'Choo-choo! Dozy waved to every single tree.'],
+    who: 'mouse',
+    sits: [-92, -196],
+    body(c) {
+      P('M-40 -44 L-40 -130 L108 -130 Q162 -126 162 -86 Q162 -44 122 -44Z', c);
+      P('M-150 -44 L-150 -188 L-36 -188 L-36 -44Z', c);
+      P('M-160 -192 L-26 -192', null, '#3f9b57', 16);
+      P('M0 -126 L0 -52 M52 -126 L52 -52 M104 -126 L104 -52', null, '#0002', 6);
+      P('M-152 -46 L146 -46', null, '#6b7086', 12);
+    },
+    slots: [
+      ['big', -92, -50],
+      ['wheel', 14, -34],
+      ['wheel', 100, -34],
+      ['window', -94, -134],
+      ['pipe', 80, -166],
+      ['lamp', 152, -90],
+    ],
+  },
+  {
+    name: ['Лимонне таксі', 'Lemon taxi'],
+    paint: '#ffc62b',
+    ask: [
+      'Порося Хрум поспішає до бабусі на пиріг. Склади лимонне таксі!',
+      'Crunch the piglet is hurrying to Granny’s for pie. Put the lemon taxi together!',
+    ],
+    end: ['Хрум устиг, поки пиріг був теплий!', 'Crunch got there while the pie was still warm!'],
+    who: 'pig',
+    sits: [34, -160],
+    body(c) {
+      P(
+        'M-166 -76 Q-140 -92 -112 -100 Q-80 -166 0 -166 Q76 -166 106 -104 Q146 -98 166 -74 Q150 -36 110 -36 L-110 -36 Q-146 -40 -166 -76Z',
+        c,
+      );
+      P('M-78 -154 L-72 -182 L-20 -182 L-14 -162Z', '#fff8ea');
+      for (let i = 0; i < 9; i++) P(`M${-98 + i * 22} ${i % 2 ? -76 : -86} h22 v10 h-22Z`, INK);
+    },
+    slots: [
+      ['wheel', -88, -34],
+      ['wheel', 88, -34],
+      ['window', -40, -124],
+      ['window', 44, -124],
+      ['lamp', 148, -72],
+    ],
+  },
+  {
+    name: ['Помідорна пожежна', 'Tomato fire engine'],
+    paint: '#ef4b45',
+    ask: [
+      'Ведмедик Тарас став пожежником. Допоможи зібрати його машину з драбиною!',
+      'Taras the bear is a firefighter now. Help build his engine with a ladder!',
+    ],
+    end: ['Тарас зняв із дерева повітряного змія. Усі плескали!', 'Taras got a kite down from a tree. Everybody clapped!'],
+    who: 'bear',
+    sits: [-116, -142],
+    body(c) {
+      P('M34 -40 L34 -166 Q40 -180 70 -180 Q132 -176 148 -106 Q164 -96 160 -40Z', c);
+      P('M-160 -88 Q-158 -150 -62 -150 Q40 -150 36 -84 L36 -40 L-146 -40 Q-160 -52 -160 -88Z', c);
+      P('M-150 -92 L30 -92 M44 -92 L144 -92', null, '#fff8ea', 10);
+      P('M-40 -146 Q-60 -140 -72 -124 Q-58 -128 -44 -130 L-34 -112 L-26 -130 Q-12 -130 0 -122 Q-12 -142 -40 -146Z', LEAF);
+    },
+    slots: [
+      ['big', -92, -50],
+      ['wheel', 98, -34],
+      ['window', 84, -132],
+      ['siren', 84, -194],
+      ['ladder', -34, -172],
+    ],
+  },
+  {
+    name: ['Ананасовий будиночок', 'Pineapple camper'],
+    paint: '#f0a02e',
+    ask: [
+      'Лисеня Рудик вирушає в мандри. Склади йому будиночок на колесах!',
+      'Rusty the fox cub is off travelling. Build him a house on wheels!',
+    ],
+    end: ['Рудик щоранку снідає в новому місці!', 'Rusty has breakfast in a new place every morning!'],
+    who: 'fox',
+    sits: [48, -182],
+    body(c) {
+      P('M-152 -104 Q-150 -186 -70 -186 L70 -186 Q150 -182 154 -100 Q152 -36 110 -36 L-110 -36 Q-150 -36 -152 -104Z', c);
+      P(
+        'M-134 -76 L-62 -180 M-84 -44 L8 -180 M-16 -44 L76 -180 M52 -44 L134 -152 M-134 -148 L-62 -44 M-76 -180 L16 -44 M-6 -180 L86 -44 M64 -180 L138 -72',
+        null,
+        '#0002',
+        6,
+      );
+    },
+    slots: [
+      ['wheel', -92, -34],
+      ['wheel', 92, -34],
+      ['door', -10, -84],
+      ['window', 84, -126],
+      ['leaf', -90, -206],
+      ['lamp', 144, -74],
+    ],
+  },
+  {
+    name: ['Чорничний всюдихід', 'Blueberry jeep'],
+    paint: '#5468c4',
+    ask: [
+      'Єнотик Смужка хоче глянути, що за горою. Потрібні великі колеса!',
+      'Stripe the raccoon wants to see what is behind the hill. Big wheels are needed!',
+    ],
+    end: ['За горою була ще одна гора. Смужка дуже зраділа!', 'Behind the hill there was another hill. Stripe was delighted!'],
+    who: 'raccoon',
+    sits: [-14, -122],
+    body(c) {
+      P('M48 -108 L30 -170', null, '#8a8fa3', 9);
+      for (const [x, y] of [
+        [-128, -130],
+        [-86, -128],
+        [-108, -160],
+      ]) {
+        E(x, y, 24, 24, '#3d4d9c');
+        E(x + 4, y - 10, 9, 6, '#8fa0ec');
+      }
+      P('M-156 -64 Q-160 -116 -124 -116 L44 -116 Q150 -112 162 -78 L158 -52 L-152 -52Z', c);
+    },
+    slots: [
+      ['big', -90, -50],
+      ['big', 92, -50],
+      ['seat', -22, -128],
+      ['horn', 96, -128],
+      ['lamp', 150, -84],
+    ],
+  },
+  {
+    name: ['Бананобіль', 'Bananamobile'],
+    paint: '#ffd23f',
+    ask: [
+      'Зайчик Стриб любить гойдатися. Склади йому машинку, схожу на гойдалку!',
+      'Hop the hare loves swings. Build him a car that looks like one!',
+    ],
+    end: ['Стриб гойдався всю дорогу й приїхав усміхнений!', 'Hop swung all the way and arrived smiling!'],
+    who: 'hare',
+    sits: [6, -100],
+    body(c) {
+      P(
+        'M-168 -150 Q-152 -160 -140 -140 Q-100 -88 0 -88 Q100 -88 142 -138 Q156 -154 170 -136 Q164 -36 60 -32 L-60 -32 Q-150 -40 -168 -150Z',
+        c,
+      );
+      P('M-146 -106 Q-96 -62 0 -60 Q96 -62 150 -104', null, '#0002', 6);
+      E(-156, -152, 13, 10, '#8a5a34');
+      E(156, -144, 13, 10, '#8a5a34');
+    },
+    slots: [
+      ['wheel', -76, -34],
+      ['wheel', 76, -34],
+      ['seat', -4, -106],
+      ['horn', -98, -128],
+      ['lamp', 152, -92],
+    ],
+  },
+  {
+    name: ['Грушевий трактор', 'Pear tractor'],
+    paint: '#c3d64a',
+    ask: [
+      'Овечка Кучерявка посадила моркву й хоче привезти водички. Склади трактор!',
+      'Curly the sheep has planted carrots and wants to bring them water. Build a tractor!',
+    ],
+    end: ['Морква напилася й підросла на цілий вершечок!', 'The carrots had a drink and grew a whole leaf taller!'],
+    who: 'sheep',
+    sits: [-66, -178],
+    body(c) {
+      P('M-150 -48 L-150 -112 Q-146 -176 -78 -176 Q-20 -176 -8 -122 Q60 -128 122 -112 Q152 -100 150 -48Z', c);
+      E(-126, -90, 14, 22, '#fff6', 0.3);
+      P('M-146 -46 L146 -46', null, '#6b7086', 12);
+    },
+    slots: [
+      ['big', -88, -50],
+      ['wheel', 100, -34],
+      ['window', -68, -138],
+      ['pipe', 64, -156],
+      ['lamp', 146, -88],
+    ],
+  },
+  {
+    name: ['Кексомобіль', 'Cupcake car'],
+    paint: '#ff9fb8',
+    ask: [
+      'У ведмедика свято! Склади машинку, що привезе солодкий кекс.',
+      'It is the bear’s birthday! Build a car that will bring a sweet cupcake.',
+    ],
+    end: ['Кекс доїхав цілий, навіть із вишенькою!', 'The cupcake arrived whole, cherry and all!'],
+    who: 'bear',
+    sits: [-104, -106],
+    body(c) {
+      P('M-30 -112 Q-44 -150 -6 -156 Q-6 -196 40 -196 Q88 -196 88 -156 Q124 -148 112 -112Z', '#fff1f4');
+      for (const [x, y, k] of [
+        [6, -134, '#ef4b45'],
+        [40, -168, '#3f9fd8'],
+        [72, -138, '#ffc62b'],
+        [36, -128, '#3f9b57'],
+      ])
+        P(`M${x} ${y} l9 5`, null, k, 6);
+      E(41, -204, 14, 14, '#ef4b45');
+      P('M-160 -108 L160 -108 L138 -36 L-138 -36Z', c);
+      P('M-104 -104 L-94 -40 M-52 -104 L-47 -40 M0 -104 L0 -40 M52 -104 L47 -40 M104 -104 L94 -40', null, '#0002', 6);
+    },
+    slots: [
+      ['wheel', -84, -34],
+      ['wheel', 84, -34],
+      ['flag', -148, -140],
+      ['lamp', 146, -80],
+    ],
+  },
+  {
+    name: ['Кукурудзяний гонщик', 'Corn racer'],
+    paint: '#ffd23f',
+    ask: [
+      'Слоненя Топ бігає повільно, зате вміє швидко кермувати. Склади йому гоночну машинку!',
+      'Stomp the little elephant runs slowly but steers fast. Build a racing car!',
+    ],
+    end: ['Топ прилетів, наче вітер! Аж вуха розвівалися.', 'Stomp came in like the wind, ears flapping!'],
+    who: 'elephant',
+    sits: [-20, -112],
+    body(c) {
+      P('M-160 -46 Q-176 -150 -112 -150 Q-120 -110 -60 -100 Q90 -108 176 -58 Q176 -36 158 -34 L-140 -34Z', c);
+      for (let i = 0; i < 9; i++) for (let j = 0; j < 2; j++) E(-46 + i * 20, -82 + j * 18 + i * 1.4, 6, 6, '#f0a91b');
+      P('M-166 -46 Q-176 -142 -112 -150 Q-116 -84 -72 -40Z', LEAF);
+    },
+    slots: [
+      ['big', -96, -50],
+      ['wheel', 98, -34],
+      ['seat', -24, -112],
+      ['flag', 60, -132],
+      ['lamp', 154, -58],
+    ],
+  },
+  {
+    name: ['Вишневе морозиво', 'Cherry ice cream van'],
+    paint: '#e8506e',
+    ask: [
+      'Спекотно! Левеня Грива розвозить морозиво. Склади йому фургончик!',
+      'It is hot! Mane the lion cub delivers ice cream. Put his van together!',
+    ],
+    end: [
+      'Морозива вистачило всім, а останній ріжок дістався Гриві!',
+      'There was ice cream for everyone, and the last cone went to Mane!',
+    ],
+    who: 'lion',
+    sits: [96, -152],
+    body(c) {
+      P('M-154 -36 L-154 -164 Q-152 -176 -138 -176 L44 -176 L50 -150 L112 -148 Q136 -142 144 -100 Q160 -92 156 -36Z', c);
+      P('M-154 -110 L46 -110 L46 -100 L-154 -100Z', '#fff8ea');
+      P('M-134 -180 L-112 -222 L-90 -180Z', '#e2a45c');
+      E(-112, -226, 27, 24, '#fff1f4');
+      E(-112, -250, 11, 11, '#ef4b45');
+      for (let i = 0; i < 5; i++) P(`M${-154 + i * 40} -176 h40 v16 q-20 16 -40 0Z`, i % 2 ? '#fff8ea' : '#ff9fb8');
+    },
+    slots: [
+      ['wheel', -88, -34],
+      ['wheel', 92, -34],
+      ['window', -84, -130],
+      ['door', 12, -84],
+      ['window', 96, -116],
+      ['horn', 4, -198],
+    ],
+  },
+  {
+    name: ['Авокадик', 'Little avocado'],
+    paint: '#7fae4a',
+    ask: [
+      'Равлик Тихон хоче машинку завбільшки з хатку. Склади маленьку!',
+      'Slowpoke the snail wants a car the size of his shell. Build a little one!',
+    ],
+    end: ['Тихон припаркувався під листочком лопуха!', 'Slowpoke parked under a burdock leaf!'],
+    who: 'snail',
+    sits: [-6, -160],
+    body(c) {
+      P('M-122 -40 Q-140 -164 -20 -164 Q50 -164 76 -110 Q136 -104 130 -40Z', c);
+      P('M-100 -46 Q-112 -144 -20 -144 Q34 -144 56 -100 Q108 -92 108 -46Z', '#e6eda0');
+      E(-62, -92, 25, 25, '#a4683c');
+      E(-70, -100, 7, 7, '#fff5');
+    },
+    slots: [
+      ['wheel', -72, -34],
+      ['wheel', 74, -34],
+      ['window', 14, -112],
+      ['lamp', 122, -72],
+    ],
+  },
+  {
+    name: ['Гороховий стручок', 'Pea-pod cabriolet'],
+    paint: '#6dbb4f',
+    ask: [
+      'Сонечко Крапка кличе друзів-горошин кататися. Склади стручок на колесах!',
+      'Dot the ladybug is taking her pea friends for a ride. Put the pod on wheels!',
+    ],
+    end: ['Горошини підстрибували на кожному горбочку й сміялися!', 'The peas bounced on every bump and laughed!'],
+    who: 'ladybug',
+    sits: [-120, -122],
+    body(c) {
+      for (let i = 0; i < 4; i++) {
+        E(-62 + i * 44, -112, 25, 25, '#a5dd6b');
+        E(-68 + i * 44, -116, 3, 4, INK);
+        E(-54 + i * 44, -116, 3, 4, INK);
+        P(`M${-66 + i * 44} -106 q5 6 10 0`, null, INK, 3);
+      }
+      P('M-184 -118 Q-120 -100 0 -100 Q120 -100 176 -124 Q172 -34 70 -34 L-80 -34 Q-164 -40 -184 -118Z', c);
+      P('M-150 -90 Q-90 -70 0 -70 Q90 -70 150 -92', null, '#0002', 6);
+    },
+    slots: [
+      ['wheel', -80, -34],
+      ['wheel', 80, -34],
+      ['leaf', -160, -140],
+      ['horn', 126, -132],
+      ['lamp', 152, -84],
+    ],
+  },
+  {
+    name: ['Сирний самоскид', 'Cheese dump truck'],
+    paint: '#ffc94d',
+    ask: [
+      'Мишка Соня знайшла цілу гору сиру. Допоможи його перевезти!',
+      'Dozy the mouse has found a mountain of cheese. Help her move it!',
+    ],
+    end: ['Сир доїхав, тільки дірок стало більше. Цікаво, чому?', 'The cheese arrived, but with more holes. I wonder why?'],
+    who: 'mouse',
+    sits: [92, -178],
+    body(c) {
+      P('M36 -40 L36 -164 Q40 -176 62 -176 Q122 -174 138 -104 Q160 -98 156 -40Z', c);
+      P('M-164 -116 L20 -180 L20 -76 L-150 -76Z', '#ffdf7d');
+      for (const [x, y, r] of [
+        [-108, -98, 13],
+        [-56, -118, 17],
+        [-14, -96, 11],
+        [-6, -146, 14],
+      ])
+        E(x, y, r, r * 0.9, '#e9ae2f');
+      P('M-160 -74 L28 -74 L28 -44 L-150 -44Z', '#8a8fa3');
+    },
+    slots: [
+      ['big', -88, -50],
+      ['wheel', 98, -34],
+      ['window', 82, -128],
+      ['lamp', 146, -72],
+      ['flag', -134, -140],
+    ],
+  },
+  {
+    name: ['Апельсинка', 'Orange beetle'],
+    paint: '#ff9a3d',
+    ask: [
+      'Цвіркун загубив смичок десь на галявині. Поїхали шукати!',
+      'The cricket has lost his bow somewhere in the meadow. Let’s go and look!',
+    ],
+    end: ['Смичок знайшовся! Цвіркун одразу заграв веселу пісню.', 'The bow was found! The cricket played a merry tune at once.'],
+    who: 'cricket',
+    sits: [0, -170],
+    body(c) {
+      P('M-150 -40 Q-150 -174 0 -174 Q150 -174 150 -40Z', c);
+      P('M-150 -76 Q-190 -70 -168 -38 L168 -38 Q190 -70 150 -76Z', '#e07d22');
+      for (const [x, y] of [
+        [-112, -110],
+        [-80, -150],
+        [98, -128],
+        [0, -158],
+        [-126, -86],
+      ])
+        E(x, y, 4, 4, '#0002');
+    },
+    slots: [
+      ['wheel', -90, -34],
+      ['wheel', 90, -34],
+      ['window', -50, -118],
+      ['window', 48, -118],
+      ['lamp', 142, -80],
+      ['leaf', -18, -194],
+    ],
+  },
+  {
+    name: ['Хлібний фургон', 'Bread van'],
+    paint: '#d99a55',
+    ask: [
+      'Порося Хрум розвозить теплі булочки. Склади фургончик, поки вони не вистигли!',
+      'Crunch the piglet delivers warm buns. Put the van together before they get cold!',
+    ],
+    end: [
+      'Булочки пахли так смачно, що їх зустрічало все село!',
+      'The buns smelled so good that the whole village came to meet them!',
+    ],
+    who: 'pig',
+    sits: [102, -140],
+    body(c) {
+      P('M-160 -40 L-160 -136 Q-176 -196 -110 -196 L10 -196 Q64 -194 52 -140 L108 -138 Q132 -130 142 -96 Q160 -88 156 -40Z', c);
+      P('M-124 -184 L-108 -152 M-78 -186 L-62 -154 M-32 -186 L-16 -154', null, '#fbe0b0', 11);
+    },
+    slots: [
+      ['wheel', -92, -34],
+      ['wheel', 94, -34],
+      ['door', -14, -84],
+      ['window', 92, -108],
+      ['trunk', -96, -98],
+      ['lamp', 144, -70],
+    ],
+  },
+  {
+    name: ['Виноградний автобус', 'Grape bus'],
+    paint: '#8a5fc4',
+    ask: [
+      'Нічка кличе всіх на вечірні вогники. Склади автобус на два поверхи!',
+      'Luna the moth invites everyone to see the evening lights. Build a double-decker!',
+    ],
+    end: ['Згори було видно всі вогники, навіть найменші!', 'From the top deck you could see every light, even the tiniest!'],
+    who: 'moth',
+    sits: [-112, -214],
+    body(c) {
+      P(
+        'M-152 -50 L-152 -196 Q-150 -212 -134 -212 L120 -212 Q146 -210 150 -176 L156 -50 Q154 -36 140 -36 L-138 -36 Q-152 -38 -152 -50Z',
+        c,
+      );
+      P('M-152 -124 L152 -124', null, '#fff8ea', 9);
+      for (const [x, y] of [
+        [-126, -100],
+        [-106, -100],
+        [-116, -82],
+        [118, -100],
+        [138, -100],
+        [128, -82],
+      ])
+        E(x, y, 10, 10, '#b79ae6');
+    },
+    slots: [
+      ['wheel', -94, -34],
+      ['wheel', 94, -34],
+      ['door', 0, -78],
+      ['window', -88, -166],
+      ['window', 4, -166],
+      ['window', 94, -166],
+    ],
+  },
+  {
+    name: ['Кокосовий багі', 'Coconut buggy'],
+    paint: '#a87449',
+    ask: [
+      'Єнотик Смужка їде до моря будувати замок із піску. Склади багі!',
+      'Stripe the raccoon is off to the sea to build a sandcastle. Put the buggy together!',
+    ],
+    end: ['Замок вийшов вищий за багі, з мушлею на вежі!', 'The castle was taller than the buggy, with a shell on its tower!'],
+    who: 'raccoon',
+    sits: [-26, -116],
+    body(c) {
+      P('M-96 -96 L-70 -186 L40 -186 L76 -96', null, '#6b7086', 9);
+      P('M-160 -60 Q-160 -110 -110 -110 L60 -108 Q150 -104 164 -62 Q160 -44 140 -44 L-140 -44Z', c);
+      P('M-138 -92 l16 6 M-60 -92 l18 4 M30 -90 l18 5 M96 -86 l16 8 M-20 -66 l18 2', null, '#7d5233', 5);
+      P('M-150 -62 L150 -62', null, '#fff8ea', 8);
+    },
+    slots: [
+      ['big', -94, -50],
+      ['big', 96, -50],
+      ['seat', -34, -116],
+      ['trunk', -132, -132],
+      ['lamp', 152, -78],
+    ],
+  },
+  {
+    name: ['Капустяний кабріолет', 'Cabbage convertible'],
+    paint: '#8fcf6a',
+    ask: [
+      'Зайчик Стриб запросив усіх на обід. Допоможи йому не спізнитися!',
+      'Hop the hare has invited everyone to lunch. Help him not to be late!',
+    ],
+    end: [
+      'Обід був смачний, а машинку довелося берегти від гостей!',
+      'Lunch was tasty, and the car had to be kept safe from the guests!',
+    ],
+    who: 'hare',
+    sits: [-10, -106],
+    body(c) {
+      P(
+        'M-164 -60 Q-188 -130 -120 -136 Q-84 -150 -66 -104 L52 -104 Q90 -132 130 -108 Q178 -96 162 -46 Q150 -34 130 -34 L-134 -34 Q-160 -36 -164 -60Z',
+        c,
+      );
+      P('M-140 -44 Q-140 -100 -118 -120 M-126 -84 L-150 -100 M-124 -76 L-100 -96 M114 -48 Q118 -84 124 -96', null, '#e3f5cf', 6);
+      P('M46 -104 L30 -156', null, '#8a8fa3', 8);
+    },
+    slots: [
+      ['wheel', -90, -34],
+      ['wheel', 90, -34],
+      ['seat', -18, -112],
+      ['horn', 92, -138],
+      ['lamp', 152, -74],
+    ],
+  },
 ];
 const COLORS = ['#ef4b45', '#ff8a3d', '#ffc62b', '#3f9b57', '#3f9fd8', '#7a56b8', '#ff7fa8'];
 
@@ -320,6 +829,12 @@ const WHO = {
     P('M-5 -72 Q-10 -86 -20 -86 M5 -72 Q10 -86 20 -86 M-4 -53 Q0 -49 4 -53', null, INK, 3);
   },
   nutty: () => at(0, 0, 0.85, () => nutty(0)),
+  ...Object.fromEntries(
+    ['mouse', 'pig', 'bear', 'fox', 'raccoon', 'hare', 'sheep', 'elephant', 'lion'].map((k) => [
+      k,
+      () => at(0, 0, 0.34, () => beast(k)),
+    ]),
+  ),
   zoryk() {
     E(-4, -26, 32, 27, '#5f66b3');
     E(14, -40, 22, 20, '#737ac6');
@@ -334,7 +849,7 @@ const WHO = {
 for (const k in WHO) if (k != 'nutty') WHO[k] = sticker(WHO[k], 3.2);
 
 /* ---------- стан ---------- */
-let mode = 'title', // title, card, build, paint, drive, joy
+let mode = 'title', // title, card, build, paint, choose, drive, joy
   lv = 0,
   T = 0,
   tm = 0,
@@ -347,6 +862,8 @@ let mode = 'title', // title, card, build, paint, drive, joy
   up = 0,
   apples = [],
   eaten = 0,
+  free = false, // безкінечна дорога: без кількості яблук і без кінця
+  shade = 0, // де їдемо: ціле число це місце з PLACES, дріб це перехід
   CXX,
   FLOOR,
   Z; // Z: масштаб машинки
@@ -409,6 +926,9 @@ function fit(p, s) {
   mode = 'paint';
   tune([523, 659, 784, 1047]);
   cans();
+  if (!free) return;
+  $('cans').replaceChildren(); // фарбу вже обрали
+  say(tr('Машинка готова. Поїхали!', 'The car is ready. Off we go!'));
 }
 function cans() {
   $('bar').hidden = false;
@@ -439,14 +959,22 @@ function cans() {
     }),
   );
   $('ride').focus({ preventScroll: true });
-  say(tr('Обери колір, і поїхали!', 'Pick a colour, and off we go!'));
+  if (!free) say(tr('Обери колір, і поїхали!', 'Pick a colour, and off we go!'));
 }
 $('ride').onclick = () => {
   if (kind) return counted();
   hush();
   $('bar').hidden = true;
+  if (mode == 'choose') {
+    $('cars').hidden = true;
+    parts = scatter(lv);
+    mode = 'build';
+    idle = 0;
+    resize();
+    return cv.focus({ preventScroll: true });
+  }
   mode = 'drive';
-  tm = road = hop = up = eaten = 0;
+  tm = road = hop = up = eaten = shade = 0;
   apples = [];
   cv.focus({ preventScroll: true });
   tune([392, 523, 659]);
@@ -487,19 +1015,28 @@ function step(dt) {
       }
     }
     // яблука йдуть рядком одне за одним: пропустив, то буде наступне
-    if (!apples.length || apples.at(-1).x < road + 420) apples.push({ x: (apples.at(-1)?.x ?? road + 260) + 400 });
+    if (!apples.length || apples.at(-1).x < road + 420) {
+      if (free && asleep()) return void rest(); // у звичайних рівнях час перевіряє початок рівня
+      apples.push({ x: (apples.at(-1)?.x ?? road + 260) + 400 });
+    }
+    if (free) shade = Math.min((eaten / 10) | 0, shade + dt / 2);
     apples = apples.filter((a) => {
       const d = a.x - road;
       if (d < 130 && d > -130 && lift() > 70) {
         eaten++;
         tune([659, 988]);
         burst(driveX() + d * Z, groundY() - 290 * Z, 14, ['#ff6f5a', LEAF, AMBER]);
-        tell(tr(`Яблук: ${eaten} з ${NEED}`, `Apples: ${eaten} of ${NEED}`));
+        tell(free ? tr(`Яблук: ${eaten}`, `Apples: ${eaten}`) : tr(`Яблук: ${eaten} з ${NEED}`, `Apples: ${eaten} of ${NEED}`));
+        if (free && eaten % 10 == 0) {
+          tune([523, 659, 784, 1047]);
+          burst(W / 2, H * 0.25, 40, [AMBER, '#ff6f91', '#6fb6ff', LEAF]);
+          say(tr(...PLACES[(eaten / 10) % PLACES.length].text));
+        }
         return false;
       }
       return d > -500;
     });
-    if (eaten >= NEED) {
+    if (!free && eaten >= NEED) {
       mode = 'joy';
       tm = 0;
       hop = up = 0;
@@ -556,14 +1093,15 @@ function draw() {
   confettiDraw();
 }
 function buildDraw() {
-  const L = CARS[lv];
+  const L = CARS[lv],
+    whole = free && !parts.length; // поки обирають, машинка ціла
   room();
   E(CXX, FLOOR + 4 * Z, 180 * Z, 12 * Z, '#0002');
   if (W > H) at(W * 0.07, FLOOR, Z * 1.05, () => nutty(calm ? 0 : Math.sin(T * 3) * 0.15));
-  at(CXX, FLOOR, Z, () => car(L, color, (s) => parts.some((p) => p.slot == s && p != held)));
+  at(CXX, FLOOR, Z, () => car(L, color, (s) => whole || parts.some((p) => p.slot == s && p != held)));
   // порожні місця: тінь потрібної деталі
   for (const s of L.slots) {
-    if (parts.some((p) => p.slot == s)) continue;
+    if (whole || parts.some((p) => p.slot == s)) continue;
     const q = spotOf(s),
       hot = held?.k == s[0];
     g.save();
@@ -591,10 +1129,62 @@ function buildDraw() {
     at(p.hx + (q.x - p.hx) * k + 14, p.hy + (q.y - p.hy) * k + 20, Math.max(0.55, Z * 0.7), hand);
   }
 }
+// місця на дорозі; dots це зорі або сніжинки, а де їх нема, вони кольору неба
+const PLACES = [
+  {
+    sky: '#bfe6e0',
+    sun: '#ffdf7d',
+    cloud: '#eefaf6',
+    far: '#9fd3a4',
+    near: '#86c792',
+    grass: '#5fb56a',
+    dots: '#bfe6e0',
+    text: ['Знову ранок!', 'It’s morning again!'],
+  },
+  {
+    sky: '#ffc9a3',
+    sun: '#ff8a5c',
+    cloud: '#ffe6d2',
+    far: '#d9a08c',
+    near: '#b98a7c',
+    grass: '#7fa765',
+    dots: '#ffc9a3',
+    text: ['Сонечко сідає, уже вечір!', 'The sun is setting, it’s evening!'],
+  },
+  {
+    sky: '#33407a',
+    sun: '#fff3c4',
+    cloud: '#4a5896',
+    far: '#3f6b78',
+    near: '#37605f',
+    grass: '#3d7a57',
+    dots: '#fff3c4',
+    text: ['Засяяли зірки!', 'The stars are out!'],
+  },
+  {
+    sky: '#cfe4f7',
+    sun: '#fff1b8',
+    cloud: '#ffffff',
+    far: '#dcebf8',
+    near: '#c3daee',
+    grass: '#f2f8fd',
+    dots: '#ffffff',
+    text: ['Ого, скільки снігу!', 'Wow, so much snow!'],
+  },
+];
+const hex = (c, i) => parseInt(c.slice(1 + i * 2, 3 + i * 2), 16);
+// колір k між двома місцями, поки одне переходить в інше
+const hue = (k) => {
+  const a = PLACES[(shade | 0) % PLACES.length][k],
+    b = PLACES[((shade | 0) + 1) % PLACES.length][k],
+    t = shade % 1;
+  return t ? `rgb(${[0, 1, 2].map((i) => Math.round(hex(a, i) + (hex(b, i) - hex(a, i)) * t))})` : a;
+};
 function meadow(y, move) {
-  g.fillStyle = '#bfe6e0';
+  g.fillStyle = hue('sky');
   g.fillRect(0, 0, W, H);
-  E(W * 0.78, y * 0.3, C * 0.9, C * 0.9, '#ffdf7d');
+  E(W * 0.78, y * 0.3, C * 0.9, C * 0.9, hue('sun'));
+  if (shade) for (let i = 0; i < 24; i++) E((i * 0.381 * W) % W, (i * 0.217 * y) % (y * 0.75), 3 * U, 3 * U, hue('dots'));
   for (let i = 0; i < 4; i++) {
     const w = W + 260,
       x = ((((i * w) / 4 - move * 0.12) % w) + w) % w;
@@ -603,18 +1193,18 @@ function meadow(y, move) {
       [0, -0.1, 0.6],
       [0.7, 0.1, 0.42],
     ])
-      E(x - 130 + a * C, y * (0.2 + (i % 2) * 0.18) + b * C, r * C * 1.3, r * C * 0.8, '#eefaf6');
+      E(x - 130 + a * C, y * (0.2 + (i % 2) * 0.18) + b * C, r * C * 1.3, r * C * 0.8, hue('cloud'));
   }
   for (const [c, k, h, n] of [
-    ['#9fd3a4', 0.25, 2.2, 3],
-    ['#86c792', 0.45, 1.4, 4],
+    [hue('far'), 0.25, 2.2, 3],
+    [hue('near'), 0.45, 1.4, 4],
   ])
     for (let i = 0; i <= n + 1; i++) {
       const w = (W * (n + 2)) / n,
         x = ((((i * W) / n - move * k) % w) + w) % w;
       E(x - W / n, y, W / n, C * h, c);
     }
-  g.fillStyle = '#5fb56a';
+  g.fillStyle = hue('grass');
   g.fillRect(0, y - 6, W, H);
 }
 function driveDraw() {
@@ -654,7 +1244,16 @@ function driveDraw() {
     at(W + 80 - p * (W * 0.2 + 80), y - 8 * Z, Z * 1.25, () => nutty(calm ? 0 : Math.sin(T * 10) * 0.3), 0, -1);
   }
   const d = 40 * U;
-  for (let i = 0; i < NEED; i++) {
+  if (free) {
+    E(W / 2, 34 * U, 58 * U, 24 * U, '#fff8ea');
+    at(W / 2 - 24 * U, 38 * U, 0.8 * U, apple);
+    g.fillStyle = INK;
+    g.font = `800 ${26 * U}px 'Shantell Sans', sans-serif`;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText(eaten, W / 2 + 18 * U, 36 * U);
+  }
+  for (let i = 0; i < (free ? 0 : NEED); i++) {
     const X = W / 2 + (i - (NEED - 1) / 2) * d;
     E(X, 34 * U, 18 * U, 18 * U, i < eaten ? '#fff8ea' : '#fff8ea88');
     g.globalAlpha = i < eaten ? 1 : 0.35;
@@ -695,12 +1294,22 @@ function titleDraw() {
 const clear = () => {
   held = null;
   bits = [];
-  $('bar').hidden = true;
+  free = false;
+  shade = 0;
+  $('bar').hidden = $('cars').hidden = true;
 };
 function home() {
   mode = 'title';
   kind = '';
   lessonButtons(['abc', 'cnt', 'hue'], lesson);
+  {
+    const n = save.done.at(-1) ?? 0,
+      b = tile(n, save.colors[n] || CARS[n].paint);
+    b.className = 'road';
+    b.setAttribute('aria-label', tr(...ROAD));
+    b.onclick = freeRide;
+    $('learn').append(b);
+  }
   clear();
   hush();
   $('title').hidden = false;
@@ -721,6 +1330,11 @@ function rest() {
     () => at(150, 184, 1.4, () => nutty(0)),
   );
 }
+// перемішуємо щоразу однаково для рівня, щоб деталі не лежали в порядку місць
+function scatter(i) {
+  const q = rnd(17 + i);
+  return CARS[i].slots.map((s) => ({ k: s[0], o: q(), slot: null, x: 0, y: 0 })).sort((a, b) => a.o - b.o);
+}
 function begin(i) {
   if (asleep()) return rest();
   const L = CARS[i];
@@ -730,9 +1344,7 @@ function begin(i) {
   clear();
   color = L.paint;
   idle = 0;
-  // перемішуємо щоразу однаково для рівня, щоб деталі не лежали в порядку місць
-  const q = rnd(17 + i);
-  parts = L.slots.map((s) => ({ k: s[0], o: q(), slot: null, x: 0, y: 0 })).sort((a, b) => a.o - b.o);
+  parts = scatter(i);
   $('title').hidden = true;
   $('home').hidden = false;
   if (history.state != 'dig') history.pushState('dig', '');
@@ -749,6 +1361,68 @@ function begin(i) {
     leave,
     portrait(i, L.paint),
   );
+}
+/* ---------- безкінечна дорога: обери машинку й фарбу та їдь, скільки хочеш ---------- */
+const ROAD = ['Безкінечна дорога', 'The Endless Road'];
+function tile(i, c) {
+  const b = document.createElement('button'),
+    p = document.createElement('canvas'),
+    old = g;
+  p.width = 132;
+  p.height = 96;
+  g = p.getContext('2d');
+  at(66, 88, 0.36, () => car(CARS[i], c));
+  g = old;
+  b.append(p);
+  return b;
+}
+function freeRide() {
+  if (asleep()) return rest();
+  clear();
+  free = true;
+  kind = '';
+  mode = 'card';
+  lv = save.done.at(-1) ?? 0;
+  color = save.colors[lv] || CARS[lv].paint;
+  parts = [];
+  idle = 0;
+  $('title').hidden = true;
+  $('home').hidden = false;
+  if (history.state != 'dig') history.pushState('dig', '');
+  resize();
+  card(
+    tr(...ROAD),
+    tr(
+      'Обери машинку й фарбу, склади її та їдь, скільки хочеш! Торкайся екрана, щоб дістати яблуко.',
+      'Pick a car and a colour, put it together and drive as long as you like! Tap the screen to reach an apple.',
+    ),
+    tr('Обираю!', 'Let me pick!'),
+    choose,
+    tr('На початок', 'Home'),
+    leave,
+    portrait(lv, color),
+  );
+}
+function choose() {
+  mode = 'choose';
+  const all = CARS.map((L, i) => {
+    const b = tile(i, save.colors[i] || L.paint);
+    b.setAttribute('aria-label', tr(...L.name));
+    b.setAttribute('aria-pressed', i == lv);
+    b.onclick = () => {
+      lv = i;
+      color = save.colors[i] || L.paint;
+      all.forEach((o, j) => o.setAttribute('aria-pressed', j == i));
+      tone(420, 0.12, 'sine', 0.08, 640);
+      say(tr(...L.name) + '.');
+    };
+    return b;
+  });
+  $('cars').replaceChildren(...all);
+  $('cars').hidden = false;
+  cans();
+  $('ride').textContent = tr('До роботи!', 'To work!');
+  all[lv].scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 function finished() {
   mode = 'card';
@@ -808,12 +1482,13 @@ window.garage = {
   step,
   draw,
   begin,
+  freeRide,
   spotOf,
   jump,
   lesson: (k) => lesson(k),
   bed: () => bed(),
   get s() {
-    return { cargo, mode, lv, parts, color, eaten, held, W, H };
+    return { cargo, free, shade, apples, road, mode, lv, parts, color, eaten, held, W, H };
   },
 };
 run();

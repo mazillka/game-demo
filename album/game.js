@@ -109,9 +109,9 @@ nature snowflake
   .trim()
   .split('\n')
   .map((s) => [s.split(' ')[0], s.slice(s.indexOf(' ') + 1)]);
-// звичайні зібрано: далі ті самі друзі, але золоті, доки вистачить рівнів
+// звичайні зібрано: далі ті самі друзі золоті, а потім веселкові, доки вистачить рівнів
 const PLAIN = ORDER.length;
-ORDER.push(...ORDER.slice(0, STICKERS - PLAIN));
+for (let i = 0; ORDER.length < STICKERS; i++) ORDER.push(ORDER[i]);
 const have = earned(),
   seen = +read('veselka-seen') || 0;
 document.documentElement.lang = tr('uk', 'en');
@@ -132,16 +132,27 @@ ORDER.forEach(([set, name], i) => {
   c.width = c.height = 180;
   g = c.getContext('2d');
   g.lineCap = g.lineJoin = 'round';
-  const gold = i >= PLAIN;
+  const gold = i >= PLAIN,
+    bow = i >= PLAIN * 2;
   if (gold) {
-    for (let k = 0; k < 12; k++) at(90, 90, 1.5, () => P('M-9 0 L0 -58 L9 0Z', '#ffd23f'), (k * TAU) / 12);
-    E(90, 90, 66, 66, '#ffe88a');
+    for (let k = 0; k < 12; k++)
+      at(
+        90,
+        90,
+        1.5,
+        () => P('M-9 0 L0 -58 L9 0Z', bow ? ['#ff6f91', '#ffc62b', '#58b56c', '#6fb6ff'][k % 4] : '#ffd23f'),
+        (k * TAU) / 12,
+      );
+    E(90, 90, 66, 66, bow ? '#c9b3f5' : '#ffe88a');
     E(90, 90, 58, 58, '#fff6cf');
   }
   at(90, 90, gold ? 1.1 : 1.5, draw);
   b.append(c);
   if (i < have) {
-    b.setAttribute('aria-label', (gold ? tr('золота наліпка: ', 'golden sticker: ') : '') + word);
+    b.setAttribute(
+      'aria-label',
+      (bow ? tr('веселкова наліпка: ', 'rainbow sticker: ') : gold ? tr('золота наліпка: ', 'golden sticker: ') : '') + word,
+    );
     if (i >= seen) b.className = 'new';
     b.onclick = () => {
       if (!calm) c.animate([{ transform: 'none' }, { transform: 'scale(1.2) rotate(-6deg)' }, { transform: 'none' }], 350);
