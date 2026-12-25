@@ -11,7 +11,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 | Bosses | Witch | Witch and Gnome King |
 | Languages | Ukrainian | Ukrainian and English |
 | Works offline / installs as an app | No | Yes |
-| Game file | 175 KB | 220 KB |
+| Game file | 175 KB | 244 KB |
 
 ## New in the game
 
@@ -33,16 +33,23 @@ Everything that differs between the original `Киця Веселка v2.html` a
 - **Friend heroes:** play as any friend you've freed.
 - **Shots:** hearts (6 stars), little stars (13) and bubbles (20).
 - **Sticker album:** 31 stickers of friends, gnomes and places, each with a fact.
+- **Reading aloud:** the phone's own voice reads the story, hints and sticker facts, if it has one for the chosen language.
+- **Letters and numbers:** gnomes carry signs, and the child hits the one that is asked for. There is no way to lose.
+- **Certificate:** after the witch, a picture with the child's name and stars to save or share.
+- **Birthday:** cake, balloons and a greeting on the child's day.
+- **Moving progress:** a 16-character code adds stars and stickers to another phone, without erasing what is there.
 - **Friends' house:** freed friends move in. Eight decorations cost 28 of the 36 stars; buying them doesn't lock outfits or shots.
 
 ## Changed behaviour
 
 - **The witch** moved from level 10 to level 12, and friends now help against her.
 - **"Нова гра"** asks before restarting; it used to erase progress immediately.
-- **"Рівні" window:** has three tabs: levels, wardrobe and friends.
+- **"Меню" window** (was "Рівні"): has four picture tabs: levels, games, wardrobe and friends. Tapping outside a window closes it.
+- **Results:** won stars are big and pop in one by one.
+- **Pointers:** a red dot shows a new outfit or shot, the current level is highlighted, and stickers still to find show as shadows.
 - **Level map:** replay any level you've reached. Replaying an early one doesn't move "Продовжити" back.
 - **Sound:** the on/off choice is remembered.
-- **Settings:** a gear on the title screen opens easy mode, sound and language.
+- **Settings:** a gear on the title screen opens easy mode, sound, reading aloud, language, birthday and moving progress. The birthday and name stay on the phone.
 - **Hints:** levels 2, 4–7 and 9 have new or longer ones.
 - **Old saves** convert automatically.
 
@@ -65,7 +72,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
-- There are 64 automatic tests and a README. The site updates only when every test passes.
+- There are 88 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 

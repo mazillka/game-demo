@@ -15,9 +15,9 @@ async function open(save = {}, keepSave) {
   document.body.append(frame); await new Promise(r => frame.onload = r); await wait(150);
   const w = frame.contentWindow, $ = i => w.document.getElementById(i), G = w.game;
   const space = () => { w.dispatchEvent(new w.KeyboardEvent('keydown', { code: 'Space' })); w.dispatchEvent(new w.KeyboardEvent('keyup', { code: 'Space' })); };
-  const play = (shooting = true, limit = 6000, until = () => false) => { let i = 0; for (; i < limit && G.s.mode == 'play' && G.s.run && !until(); i++) { G.step(.05); if (i % 20 == 0) G.draw(); if (shooting && i % 7 == 0) space(); } return i; };
+  const play = (shooting = true, limit = 6000, until = () => false) => { let i = 0; for (; i < limit && /play|learn/.test(G.s.mode) && G.s.run && !until(); i++) { G.step(.05); if (i % 20 == 0) G.draw(); if (shooting && i % 7 == 0) space(); } return i; };
   const begin = lv => { G.start(lv); $('ok').click(); for (let i = 0; i < 24; i++) G.step(.05); };
-  const openLevels = () => { $('lv').click(); const r = [...$('lvls').children].map((b, i) => b.disabled ? 0 : i + 1).filter(Boolean).join(); $('map').close(); return r; };
+  const openLevels = () => { $('lv').click(); $('tabs').children[1].click(); const r = [...$('lvls').children, $('games').firstChild].map((b, i) => b.disabled ? 0 : i + 1).filter(Boolean).join(); $('map').close(); return r; };
   return { w, $, G, space, play, begin, openLevels };
 }
 
@@ -29,7 +29,7 @@ const saves = {
   'damaged stars': [{ veselka2: '3', 'veselka-top': '10', 'veselka-stars': '{oops' }, '1,2,3,4,5,6,7,8,9,10,12,13', 3],
 };
 
-async function run() {
+async function levels() {
   for (const [name, [save, levels, saved]] of Object.entries(saves))
     for (const again of [false, true]) { const t = await open(save, again); const got = [t.openLevels(), t.G.s.saved]; check(`save: ${name}${again ? ', opened again' : ''}`, got[0] == levels && got[1] == saved, got); }
 
@@ -41,6 +41,13 @@ async function run() {
   check('friends help against the witch', helpers.size > 2, [...helpers]);
   check('winning everything opens every level and endless', t.openLevels().split(',').length == last + 2, t.openLevels());
 
+  t = await open({ 'veselka-v': '2', veselka2: '2', 'veselka-top': '2', 'veselka-stars': '[3]' });
+  const dot = () => t.$('lv').hasAttribute('data-new'); check('a red dot points to a new outfit', dot());
+  t.$('lv').click(); check('the current level is marked', [...t.$('lvls').children].findIndex(b => b.hasAttribute('aria-current')) == 2);
+  t.$('tabs').children[2].click(); t.$('mx').click(); check('the dot goes away once seen', !dot()); t = await open({}, true); check('and stays away', !dot());
+  t.begin(0); t.play(); for (let i = 0; i < 90; i++) t.G.step(.05); check('won stars are shown big', t.$('stars').querySelectorAll('.on').length == t.G.s.stars[0] && !/★/.test(t.$('bp').textContent), t.$('stars').innerHTML);
+  t.G.start(1); check('stars are hidden in other messages', t.$('stars').hidden);
+
   t.begin(last); const seen = new Set(); // without shooting every friend gets a turn, unless the witch or gnomes finish first
   t.play(false, 6000, () => { if (t.G.s.shout) seen.add(t.G.s.shout); });
   check('friend powers run without errors', seen.size >= 5, [...seen]);
@@ -51,7 +58,7 @@ async function run() {
   t.play(false); check('endless mode saves the best score', t.G.s.record >= score && +localStorage.getItem('veselka-best') == t.G.s.record, t.G.s);
 
   t = await open({ 'veselka-v': '2', 'veselka-top': '5', 'veselka-stars': '[3,3,3]' });
-  t.$('lv').click(); t.$('tabs').children[1].click(); const wears = () => [...t.$('wears').children];
+  t.$('lv').click(); t.$('tabs').children[2].click(); const wears = () => [...t.$('wears').children];
   check('9 stars unlock two outfits', wears().filter(b => !b.disabled).length == 3, wears().map(b => b.disabled));
   wears()[2].click(); check('an outfit can be worn', t.G.s.wear == 'wreath', t.G.s.wear);
   t = await open({}, true); check('the outfit is remembered', t.G.s.wear == 'wreath', t.G.s.wear);
@@ -60,10 +67,14 @@ async function run() {
   t.$('gear').click(); check('the gear opens settings', t.$('set').open);
   t.$('easy').click(); t.$('snd2').click(); t.$('lang').click(); t.$('sx').click();
   t = await open({}, true); const set = ['easy', 'snd2', 'lang'].map(i => t.$(i).textContent).join();
-  check('settings are remembered', !t.$('set').open && set == 'Easy: on,Sound: off,Українська', set);
+  check('settings are remembered', !t.$('set').open && set == 'Easy mode: on,Sound: off,Українська', set);
   const on = ['2026-11-30', '2026-12-01', '2026-12-24', '2027-01-07', '2027-01-08', '2027-07-01'].map(d => +t.G.festive(new Date(d + 'T12:00'))).join('');
   check('snow and Santa hat only from 1 December to 7 January', on == '011100', on);
 
+}
+
+async function extras() {
+  let t = await open(); const last = t.G.s.last;
   // every special gnome appears and can be cheered up; tapping the right things works
   t = await open({ 'veselka-v': '2', 'veselka-top': '13', 'veselka-stars': '[3,3,3,3,3,3,3,3,3,3,3,3]' });
   const all = new Set(); t.begin(last + 1); t.play(true, 2500, () => { [...t.G.s.kinds].forEach(k => all.add(k)); return all.size == 7; });
@@ -82,11 +93,11 @@ async function run() {
   t.G.start(last + 1, true); t.$('ok').click(); for (let i = 0; i < 24; i++) t.G.step(.05); 
   const touch = (id, x) => t.$('c').dispatchEvent(new t.w.PointerEvent('pointerdown', { pointerId: id, clientX: x, clientY: 500, bubbles: true })); touch(1, 60); touch(2, 300);
   check('two fingers shoot at the same time', t.G.s.beams == 2, t.G.s.beams);
-  const pick = (row, i) => { t.$('lv').click(); t.$('tabs').children[1].click(); t.$(row).children[i].click(); t.$('map').close(); };
+  const pick = (row, i) => { t.$('lv').click(); t.$('tabs').children[2].click(); t.$(row).children[i].click(); t.$('map').close(); };
   for (let i = 1; i <= last; i++) { pick('heroes', i); t.begin(last + 1); t.G.combo = 5; t.play(true, 400, () => t.G.s.shout); check(`hero ${t.G.s.me} uses a power`, t.G.s.me != 'cat' && t.G.s.shout == t.G.s.me, t.G.s); }
   t.G.start(last - 1); check('a stone friend is not played on their own level', t.G.s.me == 'cat', t.G.s.me);
   for (const i of [1, 2, 3]) { pick('shots', i); t.begin(0); t.play(true, 60); t.G.draw(); }
-  t.$('lv').click(); t.$('tabs').children[2].click(); const stickers = [...t.$('album').children];
+  t.$('lv').click(); t.$('tabs').children[3].click(); const stickers = [...t.$('album').children];
   check('every sticker is collected', stickers.length == 31 && stickers.every(b => !b.disabled), stickers.map(b => +b.disabled).join(''));
   check('every sticker has a fact', stickers.every(b => { b.click(); return t.$('fact').textContent.length > 20 && !/undefined/.test(t.$('fact').textContent); }));
   const apart = [...t.$('tabs').children].every(b => { b.click(); const p = [...t.w.document.querySelectorAll('.tab')].find(p => !p.hidden); p.scrollTop = 9999; return p.getBoundingClientRect().bottom <= t.$('mx').getBoundingClientRect().top && p.scrollWidth <= p.clientWidth; });
@@ -98,7 +109,48 @@ async function run() {
   t = await open({ 'veselka-hero': 'frog', 'veselka-shot': 'star', 'veselka-house': '{oops' }); t.G.start(0); check('locked or damaged choices are ignored', t.G.s.me == 'cat' && t.G.s.shot == 'beam' && !t.G.s.items.length, t.G.s);
   t = await open({ 'veselka-lang': 'en', 'veselka-v': '2', 'veselka-top': '13', 'veselka-met': 'nbsultk' });
 
+
+}
+
+async function family() {
+  let t = await open(); const last = t.G.s.last;
+  // reading aloud, with a pretend voice
+  t = await open(); const said = [], fake = lang => { t.w.speechSynthesis.getVoices = () => [{ lang, localService: true }]; t.w.speechSynthesis.speak = u => said.push(u.text); t.w.SpeechSynthesisUtterance = class { constructor(x) { this.text = x; } }; };
+  fake('en-US'); t.G.start(0); check('Ukrainian is never read by a foreign voice', !said.length, said);
+  fake('uk_UA'); t.G.start(0); check('level hints are read aloud', said.length == 1 && /Густий ліс/.test(said[0]), said);
+  t.$('snd').click(); t.G.start(0); check('muting also stops reading', said.length == 1, said); t.$('snd').click();
+  t.$('gear').click(); t.$('aloud').click(); t.$('sx').click(); t.G.start(0); check('reading can be turned off', said.length == 1, said);
+
+  for (const kind of ['abc', 'num']) {
+    t.G.lesson(kind); t.$('ok').click(); t.play(false, 200); check(`${kind}: nothing is lost by waiting`, t.G.s.run && t.G.s.hp == 10 && t.G.s.want != '' && t.G.s.gn == 3, t.G.s);
+    const f = t.G.s.found, seen = new Set(); t.play(true, 3000, () => { seen.add(t.G.s.want); }); check(`${kind}: ten finds finish the lesson`, f == 0 && t.G.s.found == 10 && !t.G.s.run && !t.$('box').hidden && seen.size > 3, t.G.s);
+  }
+  t.G.start(0); check('a normal level follows a lesson', t.G.s.learn == '' && !t.$('hp').hidden, t.G.s);
+
+  const born = [['2026-05-07', '05-07'], ['2026-05-08', '05-07'], ['2027-02-28', '02-29'], ['2028-02-28', '02-29'], ['2028-02-29', '02-29'], ['2026-05-07', '']].map(([d, b]) => +t.G.isBirthday(new Date(d + 'T12:00'), b)).join('');
+  check('birthday comes once a year, leap days too', born == '101010', born);
+  const now = new Date(), md = [now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+  t = await open({ 'veselka-birthday': md }); t.G.draw(); check('the title screen celebrates today', t.G.s.party && +t.$('bd').value == now.getDate() && +t.$('bm').value == now.getMonth() + 1, t.G.s.party);
+  t.$('bm').value = 4; t.$('bd').value = 31; t.$('bd').onchange(); check('impossible dates are corrected', localStorage.getItem('veselka-birthday') == '04-30', localStorage.getItem('veselka-birthday'));
+
+  // moving progress between phones
+  const A = { 'veselka-v': '2', veselka2: '7', 'veselka-top': '7', 'veselka-stars': '[3,3,3,3,3,1,2]', 'veselka-met': 'nsu', 'veselka-house': '["rug","sofa"]', 'veselka-best': '321', 'veselka-wear': 'scarf', 'veselka-shot': 'star', 'veselka-hero': 'owl' };
+  t = await open(A); const cA = t.G.code(); check('the code is 16 characters', /^([0-9A-Z]{4}-){3}[0-9A-Z]{4}$/.test(cA), cA);
+  const enter = async c => { t.$('gear').click(); t.$('moveb').click(); t.$('codein').value = c; t.$('apply').click(); const ok = /Готово/.test(t.$('v3').textContent); t = await open({}, true); return ok; };
+  t = await open(); check('a code moves everything', await enter(cA.toLowerCase().replaceAll('-', ' ')) && t.G.code() == cA, [cA, t.G.code()]);
+  t = await open({ 'veselka-v': '2', veselka2: '1', 'veselka-top': '9', 'veselka-stars': '[1,1,1,1,1,3,3,3]', 'veselka-met': 'nk', 'veselka-house': '["pic"]', 'veselka-best': '500' }); await enter(cA);
+  check('a code never takes progress away', t.G.s.stars.join('') == '333333330000' && t.G.s.record == 500 && t.G.s.items.length == 3 && t.G.s.met.length == 4 && t.openLevels().split(',').length == 10, t.G.s);
+  const before = t.G.code(); let accepted = 0; for (let i = 0; i < 16; i++) { const p = i + (i >> 2), bad = cA.slice(0, p) + (cA[p] == '7' ? '8' : '7') + cA.slice(p + 1); t.$('codein').value = bad; t.$('apply').click(); if (/Готово/.test(t.$('v3').textContent)) accepted++; }
+  check('mistyped codes are refused and change nothing', !accepted && t.G.code() == before, accepted);
+
+  t = await open({ 'veselka-v': '2', 'veselka-top': '11' }); t.$('lv').click(); t.$('tabs').children[3].click(); check('no certificate before the witch', t.$('certb').disabled); t.$('map').close();
+  t = await open({ 'veselka-v': '2', 'veselka-top': '12', 'veselka-stars': '[3,3,3,3,3,3,3,3,3,3,3,3]' }); t.$('lv').click(); t.$('tabs').children[3].click(); t.$('certb').click();
+  const blank = t.$('paper').toDataURL(); t.$('name').value = 'Софія'; t.$('name').oninput(); check('the certificate shows the name', t.$('cert').open && t.$('paper').toDataURL() != blank);
+
+  t = await open({ 'veselka-lang': 'en', 'veselka-v': '2', 'veselka-top': '13', 'veselka-met': 'nbsultk' });
   let ukrainian = [];
+  for (const [b, d] of [['gear', 'set'], ['moveb', 'move']]) { t.$(b).click(); const s = t.$(d).innerText.replace('Українська', ''); if (/[а-яіїєґ]|undefined/i.test(s)) ukrainian.push(s); } t.$('move').close();
+  for (const k of ['abc', 'num']) { t.G.lesson(k); const s = t.$('box').innerText; if (/[а-яіїєґ]|undefined/i.test(s)) ukrainian.push(s); }
   t.$('lv').click(); for (const b of [...t.$('tabs').children]) { b.click(); [...t.$('album').children].forEach(b => { b.click(); if (/[а-яіїєґ]/i.test(t.$('fact').textContent)) ukrainian.push(t.$('fact').textContent); }); if (/[а-яіїєґ]|undefined/i.test(t.$('map').innerText)) ukrainian.push(t.$('map').innerText); } t.$('map').close();
   for (let lv = 0; lv <= last + 1; lv++) { t.G.start(lv); const s = ['bt', 'bp', 'ok', 'left'].map(i => t.$(i).textContent).join(' '); if (/[а-яіїєґ]|undefined/i.test(s)) ukrainian.push(s); }
   check('English is complete', !ukrainian.length, ukrainian);
@@ -106,7 +158,7 @@ async function run() {
 
 (async () => {
   if (!['localhost', '127.0.0.1'].includes(location.hostname)) return log.textContent = 'These tests clear saved progress, so they only run on a local server.';
-  try { await run(); } catch (e) { failed++; log.textContent += 'FAIL ' + e.stack + '\n'; }
+  try { await levels(); await extras(); await family(); } catch (e) { failed++; log.textContent += 'FAIL ' + e.stack + '\n'; }
   localStorage.clear(); frame?.remove();
   log.textContent += failed ? `RESULT: ${failed} FAILED` : 'RESULT: ALL PASSED';
 })();

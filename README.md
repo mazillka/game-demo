@@ -8,7 +8,7 @@ A free browser game for children, in Ukrainian and English. A unicorn cat shoots
 
 - `index.html`: the whole game, with no libraries and no build step. The numbers that set difficulty are at the top of the script, under `НАЛАШТУВАННЯ`.
 - `sw.js`: offline support. `manifest.webmanifest`: install settings.
-- `tests/`: plays every level and checks saves, heroes, outfits, stickers, the house, two-player and endless modes, and English.
+- `tests/`: plays every level and checks saves, heroes, outfits, stickers, the house, two-player, endless and learning modes, the progress code, the certificate, and English.
 
 ## Run it
 
