@@ -50,24 +50,24 @@ h1,h2{margin:0;font-weight:800;line-height:1.05}
 </div>
 
 <style>
-#title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(max(3vh,12px) + var(--st)) calc(16px + var(--sr)) calc(max(2.5vh,12px) + var(--sb)) calc(16px + var(--sl));text-align:center;pointer-events:none}
+#title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(max(calc(3*var(--vh,1vh)),12px) + var(--st)) calc(16px + var(--sr)) calc(max(calc(2.5*var(--vh,1vh)),12px) + var(--sb)) calc(16px + var(--sl));text-align:center;pointer-events:none}
 #title>*{pointer-events:auto}
-#title h1{font-size:clamp(38px,9vmin,64px);color:#fff;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill}
+#title h1{font-size:clamp(38px,calc(9*var(--vmin,1vmin)),64px);color:#fff;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill}
 #boss{position:fixed;top:calc(66px + var(--st));left:50%;transform:translateX(-50%);width:min(460px,calc(100% - 24px));display:flex;align-items:center;pointer-events:none}
 #boss canvas{width:52px;height:52px;border-radius:50%;background:#c9b3e8;border:3px solid var(--ink);z-index:1;flex:none}
 #bar{flex:1;height:26px;margin-left:-10px;border:3px solid var(--ink);border-radius:0 13px 13px 0;overflow:hidden;background:linear-gradient(90deg,#f0475f,#ff8f3a,#fbd02c,#6cc52f,#1f8fe8,#7a4fbd)}
 #power{height:100%;width:100%;background:#4b2a7a;border-right:3px solid var(--ink);transition:width .2s}
 #btns div{display:flex;gap:12px}
-#btns{display:flex;flex-direction:column;gap:12px;align-items:center;margin-bottom:3vh}
+#btns{display:flex;flex-direction:column;gap:12px;align-items:center;margin-bottom:calc(3*var(--vh,1vh))}
 @media(max-height:460px){#btns{flex-flow:row wrap;justify-content:center;margin:0}#title h1{font-size:34px}#boss{top:calc(8px + var(--st));left:calc(270px + var(--sl));right:calc(130px + var(--sr));width:auto;transform:none}#boss:not([hidden])~*{--x:0}body:has(#boss:not([hidden])) #left{visibility:hidden}}
 #box{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 32px));background:var(--paper);border:4px solid var(--ink);border-radius:24px;padding:20px 22px;text-align:center;box-shadow:0 8px 0 var(--ink)}
 #box.low{top:auto;bottom:calc(22px + var(--sb));transform:translateX(-50%);padding:12px 20px 16px}
 #box.high{top:41%}
-@media(max-height:460px){#box.low{left:auto;right:calc(12px + var(--sr));bottom:calc(14px + var(--sb));transform:none;width:232px;padding:10px 12px 12px;font-size:15px}#box.low .go{font-size:18px;padding:8px 20px}#box.low h2{font-size:21px}}
+@media(max-height:460px){#box.high{top:56%}#box.low{left:auto;right:calc(12px + var(--sr));bottom:calc(14px + var(--sb));transform:none;width:232px;padding:10px 12px 12px;font-size:15px}#box.low .go{font-size:18px;padding:8px 20px}#box.low h2{font-size:21px}}
 #skip{position:fixed;top:calc(10px + var(--st));right:calc(12px + var(--sr));font-size:16px}
-#cap{position:fixed;left:50%;bottom:calc(max(12px,1.5vh) + var(--sb));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);min-height:20px;background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:9px 18px;font-size:clamp(17px,2.6vmin,24px);text-align:center;text-wrap:balance}
+#cap{position:fixed;left:50%;bottom:calc(max(12px,calc(1.5*var(--vh,1vh))) + var(--sb));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);min-height:20px;background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:9px 18px;font-size:clamp(17px,calc(2.6*var(--vmin,1vmin)),24px);text-align:center;text-wrap:balance}
 #cap:empty{visibility:hidden}
-#cap.say{background:var(--pink);color:#fff;font-weight:800;font-size:clamp(22px,4vmin,34px)}
+#cap.say{background:var(--pink);color:#fff;font-weight:800;font-size:clamp(22px,calc(4*var(--vmin,1vmin)),34px)}
 #cap.say::before{content:"";position:absolute;left:50%;top:-17px;margin-left:-13px;border:13px solid transparent;border-top:0;border-bottom:16px solid var(--ink)}
 #map{width:min(620px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;touch-action:pan-y;background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:24px;padding:16px;text-align:center}
 #map::backdrop{background:#2b1b5e99}
@@ -75,7 +75,7 @@ h1,h2{margin:0;font-weight:800;line-height:1.05}
 #lvls button{padding:4px;font-size:15px;touch-action:pan-y}
 #lvls button:disabled{opacity:.45;cursor:default}
 #lvls canvas{width:72px;height:72px;margin:0 auto}
-#box h2{font-size:clamp(24px,6vmin,32px)}
+#box h2{font-size:clamp(24px,calc(6*var(--vmin,1vmin)),32px)}
 #box p{margin:8px 0 14px}
 #box div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 </style>
@@ -318,7 +318,10 @@ const FR=[['bear',-175,2],['hare',-124,8],['hog',-150,-44],['dog',124,8],['fox',
 const spread=()=>Math.min(1.7,W/S/400);
 
 function burst(x,y,n,sp=220,stone){if(calm)n=n>>2;for(let i=0;i<n;i++){const a=Math.random()*TAU,v=sp*S*(.3+Math.random());bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120*S,l:.7+Math.random()*.7,c:stone?STONE[i%3]:RB[i%6],r:(stone?9:5)*S*(.5+Math.random()),stone,a})}}
-function resize(){const d=Math.min(2,devicePixelRatio||1);if(d==DPR&&W==innerWidth&&H==innerHeight)return;DPR=d;W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;S=Math.min(W/400,H/620);HOR=H*.38;CX=W/2;CY=H*.94;cache={};paint(key());drawn=false;if(mode!='title')warmUp()}
+// планшети й режим «Версія для ПК» на телефоні: кнопки ростуть разом із грою, а vmin і vh ділимо, бо zoom множить і їх
+function zoomUI(){const z=matchMedia('(pointer:coarse)').matches?Math.max(1,Math.min(W/400,H/620)):1,r=document.documentElement.style;
+  r.setProperty('--vmin',Math.min(W,H)/100/z+'px');r.setProperty('--vh',H/100/z+'px');for(const i of['hud','boss','title','skip','cap','box','map'])$(i).style.zoom=z}
+function resize(){const d=Math.min(2,devicePixelRatio||1);if(d==DPR&&W==innerWidth&&H==innerHeight)return;DPR=d;W=innerWidth;H=innerHeight;zoomUI();cv.width=W*DPR;cv.height=H*DPR;S=Math.min(W/400,H/620);HOR=H*.38;CX=W/2;CY=H*.94;cache={};paint(key());drawn=false;if(mode!='title')warmUp()}
 // малюнки рівня готуються наперед, по одному за кадр, щоб гра не смикалась, коли хтось з'являється вперше
 let warm=[],drawn=false; // drawn: нерухомий кадр уже намальовано
 function warmUp(){const L=LV[lv],w=warm=[],add=(k,o)=>w.push(()=>beast(k,o,-999,-999,.01)),gn=o=>w.push(()=>spr('gn'+JSON.stringify(o),GB,-999,-999,.01,()=>gnome(o)));
