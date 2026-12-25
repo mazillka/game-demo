@@ -355,8 +355,7 @@ const NEED = 5,
   save.done = numbers(p?.done, CARS.length);
   for (const i of save.done) if (COLORS.includes(p?.colors?.[i])) save.colors[i] = p.colors[i];
 }
-const remember = () => keep('garage', JSON.stringify(save)),
-  tell = (t) => ($('live').textContent = t);
+const remember = () => keep('garage', JSON.stringify(save));
 function resize() {
   W = innerWidth;
   H = innerHeight;
@@ -590,10 +589,6 @@ function buildDraw() {
     at(p.hx + (q.x - p.hx) * k + 14, p.hy + (q.y - p.hy) * k + 20, Math.max(0.55, Z * 0.7), hand);
   }
 }
-const hand = () => (
-  P('M-10 -28 Q-2 -36 5 -28 L8 0 L28 6 Q36 12 32 32 L24 52 L-6 52 L-22 24 Q-24 12 -12 18 L-8 22Z', '#fff8ea', INK, 4),
-  E(-3, -22, 3, 4, '#ff9fb2')
-);
 function meadow(y, move) {
   g.fillStyle = '#bfe6e0';
   g.fillRect(0, 0, W, H);

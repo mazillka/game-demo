@@ -650,7 +650,6 @@ function water() {
       check();
     }
 }
-const tell = (t) => ($('live').textContent = t);
 
 function step(dt) {
   T += dt;
@@ -849,10 +848,6 @@ function draw() {
   }
 }
 const drop = () => (P('M0 -30 Q22 0 16 14 Q8 26 0 26 Q-8 26 -16 14 Q-22 0 0 -30Z', '#3f9fd8'), E(-6, 8, 4, 7, '#d6f1ff'));
-const hand = () => (
-  P('M-10 -28 Q-2 -36 5 -28 L8 0 L28 6 Q36 12 32 32 L24 52 L-6 52 L-22 24 Q-24 12 -12 18 L-8 22Z', '#fff8ea', INK, 4),
-  E(-3, -22, 3, 4, '#ff9fb2')
-);
 function things(s) {
   items.forEach((it, i) => {
     if (it.got) return;

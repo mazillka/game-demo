@@ -352,6 +352,41 @@ async function digger() {
 check('zoryk: leads to all games', new URL(t.$('hub').href).pathname == '/');
 }
 
+// six games with the shared level flow (shared/levels.js); each is played the way a child plays it
+async function six() {
+  const page = async (path, save = {}, keepSave) => {
+    if (!keepSave) { localStorage.clear(); for (const k in save) localStorage.setItem(k, save[k]); }
+    frame?.remove(); frame = document.createElement('iframe'); frame.style.cssText = 'width:360px;height:745px'; frame.src = '../' + path + '/index.html';
+    document.body.append(frame); await new Promise(r => frame.onload = r); await wait(150);
+    const w = frame.contentWindow, $ = i => w.document.getElementById(i), M = w.level, run = (n, until = () => false) => { for (let i = 0; i < n && !until(); i++) { M.step(.05); if (i % 15 == 0) M.draw(); } };
+    const at = (type, x, y) => $('c').dispatchEvent(new w.PointerEvent(type, { bubbles: true, pointerId: 7, clientX: x, clientY: y })), tap = (x, y) => { at('pointerdown', x, y); at('pointerup', x, y); };
+    const space = () => $('c').dispatchEvent(new w.KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true }));
+    return { w, $, M, run, at, tap, space, won: () => M.s.mode == 'joy' };
+  };
+  const PLAY = {
+    wash(t) { for (let k = 0; k < 3; k++) for (const p of t.M.s.spots) { const s = t.M.s, x = s.X + p.x * s.S, y = s.Y + p.y * s.S; t.at('pointerdown', x, y); t.run(12); t.at('pointerup', x, y); } },
+    choir(t) { for (let k = 0; k < 60 && !t.won(); k++) { t.run(300, () => t.M.s.phase == 'sing'); const s = t.M.s, f = s.frogs[s.song[s.pos]]; t.tap(f.x, f.y - 45 * s.S); } },
+    stars(t) { const s = t.M.s; let p = s.spot(0); t.at('pointerdown', p.x, p.y); for (let i = 1; i < s.total; i++) { p = s.spot(i); t.at('pointermove', p.x, p.y); } t.at('pointerup', p.x, p.y); },
+    umbrella(t) { t.at('pointerdown', 180, 600); t.run(3000, () => { const o = t.M.s.items.find(o => o.k == t.M.s.want); if (o) t.at('pointermove', o.x, 600); return t.won(); }); t.at('pointerup', 180, 600); },
+    paint(t) { for (let y = -140; y < 146; y += 9) for (let x = -146; x < 150; x += 9) { const s = t.M.s; if (s.fills.every(f => f != null)) break; const n = s.fills.filter(f => f != null).length % 8; if (s.color != n) t.tap(s.pots[n].x, s.pots[n].y); t.tap(s.X + x * s.S, s.Y + y * s.S); } t.run(60, t.won); },
+    order(t) { for (let k = 0; k < 6 && !t.won(); k++) { const s = t.M.s, p = s.tiles[s.cards.indexOf(s.put)]; if (p) t.tap(p.x, p.y); t.run(12, t.won); } },
+  };
+  for (const game in PLAY) {
+    let t = await page(game); const n = t.M.LEVELS.length; check(game + ': a new player sees only Play', t.$('pick').hidden && t.$('play').textContent == 'Грати' && /[а-яі]/.test(t.w.document.title));
+    const stuck = []; t.$('play').click();
+    for (let i = 0; i < n; i++) { const card = t.$('card').open; t.$('ok').click(); PLAY[game](t); const joy = t.won(); t.run(80); if (!card || !joy || !t.$('card').open) { stuck.push([i, card, joy, t.M.s.mode]); break; } t.$('ok').click(); if (i == n - 1) await wait(120); }
+    check(`${game}: all ${n} levels are played by finger`, !stuck.length && t.M.s.mode == 'title', stuck);
+    t = await page(game, {}, true); check(game + ': progress stays', t.M.save.done.length == n && t.$('pick').children.length == n && t.$('play').textContent == 'Грати ще', t.M.save);
+    t.M.begin(1); t.$('ok').click(); for (let i = 0; i < 400 && !t.won(); i++) { t.space(); t.run(12, t.won); } check(game + ': can be played with Space', t.won());
+    t = await page(game, { [game]: '{"done":[0,77,"x",null]}' }); check(game + ': damaged save is cleaned', t.M.save.done.join() == '0');
+    t = await page(game, { 'veselka-lang': 'en' }); const bad = []; for (let i = 0; i < n; i++) { t.M.begin(i); if (/[а-яіїєґ]|undefined/i.test(t.$('card').innerText)) bad.push(i); if (t.M.LEVELS[i].end.length != 2) bad.push(i); } check(game + ': English has no Ukrainian left', !bad.length && !/[а-яіїєґ]/i.test(t.w.document.title + t.$('play').textContent), bad);
+    t = await page(game, { 'veselka-limit': '15', 'veselka-played': JSON.stringify({ d: new Date().toDateString(), s: 900 }) }); t.$('play').click(); check(game + ': play time for today is over', t.M.s.mode == 'title' && t.$('card').open && /досить/.test(t.$('cp').textContent));
+  }
+  let t = await page('choir'); t.M.begin(0); t.$('ok').click();
+  for (let k = 0; k < 2; k++) { t.run(300, () => t.M.s.phase == 'sing'); const s = t.M.s, f = s.frogs[(s.song[0] + 1) % 3]; t.tap(f.x, f.y - 45 * s.S); } check('choir: a mistake only repeats the song', t.M.s.phase == 'listen' && t.M.s.misses == 2 && t.M.s.part == 1, t.M.s);
+  t = await page('stars'); t.M.begin(0); t.$('ok').click(); { const p = t.M.s.spot(2); t.tap(p.x, p.y); } check('stars: numbers go in order', t.M.s.n == 0);
+  t = await page('order'); t.M.begin(0); t.$('ok').click(); { const s = t.M.s, p = s.tiles[s.cards.indexOf(3)]; t.tap(p.x, p.y); } check('order: a wrong card stays', t.M.s.put == 0 && t.M.s.misses == 1);
+}
 // third game: the garage, and the page with all games
 async function garage() {
   const page = async (path, save = {}, keepSave) => {
@@ -406,8 +441,8 @@ async function garage() {
   t = await page('garage/index.html', { 'veselka-limit': '15', 'veselka-played': JSON.stringify({ d: new Date().toDateString(), s: 900 }) }); t.$('learn').children[0].click(); check('learning keeps to the play time', /спати/.test(t.$('ct').textContent));
 
   const cards = () => [...t.w.document.querySelectorAll('[data-game]')];
-  t = await page('index.html', { 'veselka-stars': '[3,2]', zoryk: '{"done":[0,1,2]}', garage: '{oops' }); check('all games: every game with its progress', cards().map(a => a.querySelector('i').textContent).join('|') == 'Пройдено 3 з 8|' && cards().every(a => a.querySelector('b').textContent), cards().map(a => a.innerText));
-  const dead = []; for (const a of cards()) { const r = await fetch(a.href); if (!r.ok || !/<canvas/.test(await r.text())) dead.push(a.href); } check('all games: every card opens a game', cards().length == 2 && !dead.length, dead);
+  t = await page('index.html', { 'veselka-stars': '[3,2]', zoryk: '{"done":[0,1,2]}', garage: '{oops' }); check('all games: every game with its progress', cards().map(a => a.querySelector('i').textContent).join('|') == 'Пройдено 3 з 8' + '|'.repeat(cards().length - 1) && cards().every(a => a.querySelector('b').textContent), cards().map(a => a.innerText));
+  const dead = []; for (const a of cards()) { const r = await fetch(a.href); if (!r.ok || !/<canvas/.test(await r.text())) dead.push(a.href); } check('all games: every card opens a game', cards().length == 8 && !dead.length, dead);
   t = await page('index.html', { 'veselka-lang': 'en' }); check('all games: English is complete', !/[а-яіїєґ]/i.test(t.w.document.body.innerText), t.w.document.body.innerText);
   // settings for parents on the main page
   t = await page('index.html', { 'veselka-learn': '{"num2":-1,"num3":2}', 'veselka-played': JSON.stringify({ d: new Date().toDateString(), s: 130 }) });
@@ -423,13 +458,13 @@ async function garage() {
   t = await page('garage/index.html', {}, true); check('parents: the games follow the settings', t.$('play').textContent == 'Play' && t.$('snd').getAttribute('aria-pressed') == 'false');
   t = await page('index.html');
   check('all games: the letters come with the game', (await t.w.document.fonts.load('16px "Shantell Sans"', 'Гg')).length > 0);
-  for (const p of ['', 'zoryk/', 'garage/', 'manifest.webmanifest']) { const s = await (await fetch('../' + p)).text(); check('hidden game is not shown on /' + p, !/href="[^"]*kitty|<title>Киця|"name": "Киця|kitty-192/.test(s)); }
+  for (const p of ['', 'zoryk/', 'garage/', 'wash/', 'choir/', 'stars/', 'umbrella/', 'paint/', 'order/', 'manifest.webmanifest']) { const s = await (await fetch('../' + p)).text(); check('hidden game is not shown on /' + p, !/href="[^"]*kitty|<title>Киця|"name": "Киця|kitty-192/.test(s)); }
   for (const p of ['kitty.html', 'garage/index.html']) { t = await page(p); check('all games: opens from ' + p, new URL(t.$('hub').href).pathname == '/'); }
 }
 
 (async () => {
   if (!['localhost', '127.0.0.1'].includes(location.hostname)) return log.textContent = 'These tests clear saved progress, so they only run on a local server.';
-  try { await levels(); await extras(); await family(); await walk(); await second(); await digger(); await garage(); } catch (e) { failed++; log.textContent += 'FAIL ' + e.stack + '\n'; }
+  try { for (const [i, part] of [[levels, extras], [family, walk, second, digger, garage, six]].entries()) if (!location.hash || location.hash == '#' + (i + 1)) for (const f of part) await f(); } catch (e) { failed++; log.textContent += 'FAIL ' + e.stack + '\n'; }
   localStorage.clear(); frame?.remove();
   log.textContent += failed ? `RESULT: ${failed} FAILED` : 'RESULT: ALL PASSED';
 })();

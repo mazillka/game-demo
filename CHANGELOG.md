@@ -11,7 +11,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 | Bosses | Witch | Witch and Gnome King |
 | Languages | Ukrainian | Ukrainian and English |
 | Works offline / installs as an app | No | Yes |
-| Games | 1 | 3, with a page to choose from |
+| Games | 1 | 9 (one is hidden), with a page to choose from |
 | Game file | 175 KB | 336 KB, and under 70 KB for each new game |
 
 ## New games
@@ -20,10 +20,16 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 
 - **Zoryk the Digger:** a star-nosed mole digs tunnels, finds lost things for friends and leads water to flowers. 8 levels, a hidden treasure in each.
 - **Nutty's Garage:** a hedgehog mechanic builds 6 cars out of vegetables and fruit. Drag the parts, pick a paint, then drive and hop for apples.
-- **Learning in both:** letters and colours in both games, numbers with Zoryk, counting apples with Nutty. Difficulty and what the child knows are shared with Kitty and appear on her page for parents. Recordings of your own voice work too.
+- **Bubbles' Bathhouse:** soap, rinse and dry 7 muddy animals.
+- **Frog Choir:** listen to the frogs and repeat the song. It grows by one note at a time. 8 levels.
+- **Star Firefly:** join the stars from 1 up to 11 and the picture comes alive. 8 levels.
+- **The Wonder Umbrella:** a hamster flies, sails and shelters from the rain; catch what the friends ask for. 7 levels.
+- **The Forest Painter:** choose a paint and colour 7 pictures. No colour is wrong.
+- **What Comes Next?:** put pictures in order, from egg to bird or from wheat to bread. 8 levels.
+- **Learning with Zoryk and Nutty:** letters and colours with both, numbers with Zoryk, counting apples with Nutty. Difficulty and what the child knows are shared with Kitty and appear on her page for parents. Recordings of your own voice work too.
 - **Settings for parents** are on the main page behind a gear held for 3 seconds: the child's progress and difficulty, daily play time, sound, language, reading aloud, and recording your own voice.
 - **"Desktop site" mode on a phone:** buttons and text grow to a normal size on every page.
-- You cannot lose in either. Language, sound and the daily play limit are shared.
+- You cannot lose in any of them. Language, sound and the daily play limit are shared.
 
 ## New in the game
 
@@ -103,7 +109,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
 - The code is split into readable files under `js/`; GitHub joins them into one page for players.
-- There are 263 automatic tests and a README. The site updates only when every test passes.
+- There are 314 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 

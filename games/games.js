@@ -14,6 +14,32 @@ const GAMES = {
     tr('Склади машинку, пофарбуй і поїхали!', 'Build a car, paint it and off you go!'),
     done('garage', 6),
   ],
+  wash: [
+    tr('Лазня Бульки', 'Bubbles’ Bathhouse'),
+    tr('Намиль, сполосни й витри замурзаних звірят', 'Soap, rinse and dry the muddy animals'),
+    done('wash', 7),
+  ],
+  choir: [
+    tr('Жаб’ячий хор', 'Frog Choir'),
+    tr('Послухай пісеньку й повтори за жабками', 'Listen to the song and repeat it with the frogs'),
+    done('choir', 8),
+  ],
+  stars: [
+    tr('Зоряний світлячок', 'Star Firefly'),
+    tr('З’єднуй зірки за числами й оживляй малюнки', 'Join the stars by numbers and wake up the pictures'),
+    done('stars', 8),
+  ],
+  umbrella: [
+    tr('Дивопарасолька', 'The Wonder Umbrella'),
+    tr('Лети, пливи й лови все потрібне', 'Fly, sail and catch what you need'),
+    done('umbrella', 7),
+  ],
+  paint: [
+    tr('Лісовий маляр', 'The Forest Painter'),
+    tr('Вибирай фарбу й розмальовуй друзів', 'Choose a colour and paint your friends'),
+    done('paint', 7),
+  ],
+  order: [tr('Що за чим?', 'What Comes Next?'), tr('Склади картинки по порядку', 'Put the pictures in order'), done('order', 8)],
 };
 document.documentElement.lang = tr('uk', 'en');
 document.title = document.querySelector('h1').textContent = tr('Усі ігри', 'All games');

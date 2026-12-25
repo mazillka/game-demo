@@ -15,9 +15,13 @@ For one more level, car or letter use `add-to-game` instead.
 
 ## 2. Files
 
-Make a folder with `index.html`, `game.js` and `icon.svg`. Copy the page from `garage/index.html`: it has the canvas, title, card and buttons that the shared scripts expect.
+Make a folder with `index.html`, `game.js` and `icon.svg`.
 
-`game.js` must define `home()`, `step(dt)`, `draw()` and `resize()`, and call `run()` last. Take the rest from `shared/base.js`:
+**A small game with levels** (the usual case): copy `order/`. `shared/levels.js` does the title, request, joy, thank-you card, saving and play time. `game.js` gives it `REST`, `LEVELS` (`name`, `ask`, `end`, each in Ukrainian and English), `start(i)`, `place()`, `play(dt)`, `scene()`, `portrait(i, done)`, `look()` (what tests can see), calls `win()`, and ends with `keys(...)`, `titled(...)`, `levels('folder')`. Add how a finger plays it to `PLAY` in `six()` in `tests/test.html`.
+
+**Something bigger:** copy the page from `garage/index.html`: it has the canvas, title, card and buttons that the shared scripts expect.
+
+In that case `game.js` must define `home()`, `step(dt)`, `draw()` and `resize()`, and call `run()` last. Take the rest from `shared/base.js`:
 
 - `P(path, fill, line, width)`, `E(x, y, rx, ry, fill)`, `at(x, y, scale, draw)`: paper cut-out drawing.
 - `card(...)`, `picker(...)`, `titled(uk, en)`, `burst(...)`: windows, level buttons, name, confetti.

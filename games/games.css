@@ -5,7 +5,8 @@ body {
 }
 #all {
   display: grid;
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
   width: min(460px, 100%);
   min-height: 100%;
   margin: auto;
@@ -14,10 +15,10 @@ body {
 }
 #all a {
   display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: 16px;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 14px;
   align-items: center;
-  padding: 14px;
+  padding: 10px 12px;
   border-radius: 26px;
   background: var(--paper);
   color: var(--ink);
@@ -30,13 +31,13 @@ body {
 }
 #all img {
   grid-row: 1 / 4;
-  width: 104px;
-  height: 104px;
+  width: 84px;
+  height: 84px;
   border-radius: 24px;
 }
 #all b {
   align-self: end;
-  font-size: 25px;
+  font-size: min(22px, 6vw);
   line-height: 1.1;
 }
 #all span {

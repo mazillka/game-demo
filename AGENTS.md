@@ -7,7 +7,7 @@ Free browser games for young children (about 3 to 8), played mostly on phones. L
 - **Ukrainian is the main language.** Every page opens in Ukrainian, whatever the phone's language. English is second: every text needs both, `tr('українською', 'in English')`.
 - **Original work only.** Heroes, stories, drawings and sounds are our own. Do not copy characters or plots from cartoons, books or other games.
 - **A child cannot lose** in Zoryk, the garage or the lessons. A mistake only repeats the question.
-- **Saves must survive.** Never rename a storage key (`veselka-…`, `zoryk`, `garage`) or reorder levels or cars: saves keep their numbers. Read every save as if it were damaged.
+- **Saves must survive.** Never rename a storage key (`veselka-…`, `zoryk`, `garage`, and each small game's folder name) or reorder levels or cars: saves keep their numbers. Read every save as if it were damaged.
 - **Nothing leaves the phone.** No ads, trackers, accounts, outside addresses or libraries. Voice recordings stay in the phone's own storage.
 - **Speech is off by default.** Settings for grown-ups sit behind a button held for 3 seconds.
 - **`kitty.html` is hidden** on the owner's request: do not link to it, name it on other pages or delete it.
@@ -18,9 +18,11 @@ Free browser games for young children (about 3 to 8), played mostly on phones. L
 |---|---|
 | `index.html`, `games/` | main page: choose a game, settings for parents |
 | `zoryk/`, `garage/` | the games: `game.js` is the game, `lesson.js` its learning mode |
+| `wash/`, `choir/`, `stars/`, `umbrella/`, `paint/`, `order/` | small games on `shared/levels.js`: `game.js` holds levels, input and drawing |
 | `shared/common.js` | saving, language, sound, voice, play time, button size |
 | `shared/learn.js` | letters, numbers, colours, difficulty steps, recordings; every page uses it |
 | `shared/base.js` | canvas drawing, cards, title screen, main loop |
+| `shared/levels.js` | title → request → play → thank you, saving, keys; used by the small games |
 | `shared/lesson.js` | questions of the learning modes |
 | `shared/parents.js`, `parents.css` | progress, play time, reading aloud, recording |
 | `kitty.html`, `js/`, `style.css` | the hidden game |
@@ -38,7 +40,7 @@ There is no build step for local work: `python -m http.server 8123`.
 
 ## Before you finish
 
-1. `bash tests/run.sh` must end with `RESULT: ALL PASSED` (about 35 seconds; one copy at a time). New behaviour needs a check in `tests/test.html`.
+1. `bash tests/run.sh` must end with `RESULT: ALL PASSED` (under a minute; one copy at a time). New behaviour needs a check in `tests/test.html`.
 2. Look at the changed screen at 360×745, 320×568, 780×340 and 980×2123.
 3. Update `CHANGELOG.md` in plain words.
 4. Pushing to `main` publishes the site, so push only when asked.
