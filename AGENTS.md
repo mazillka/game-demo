@@ -1,6 +1,6 @@
 # Instructions for AI agents
 
-Free browser games for young children (about 3 to 8), played mostly on phones. Live: https://mazillka.github.io/game-demo/
+Free browser games for young children (about 3 to 8), played mostly on phones. Live: https://mazillka.github.io/kids-games/
 
 ## The essentials
 

@@ -5,7 +5,7 @@ description: Publish the game to its live page and confirm that players really g
 
 # Publish the game
 
-Pushing to `main` publishes to https://mazillka.github.io/game-demo/, so push only when the user asked to publish.
+Pushing to `main` publishes to https://mazillka.github.io/kids-games/, so push only when the user asked to publish.
 
 1. Use the `check-game` skill. Do not go on if a test fails.
 2. Update `CHANGELOG.md`: the feature in plain words, and the number of tests (`grep -c '^ok'` on the test output).
@@ -20,7 +20,7 @@ Pushing to `main` publishes to https://mazillka.github.io/game-demo/, so push on
 5. Compare the live page with the source. No output means they match:
 
    ```
-   curl -s "https://mazillka.github.io/game-demo/?c=$RANDOM" | tr -d '\r' | cmp - <(python inline.py | tr -d '\r')
+   curl -s "https://mazillka.github.io/kids-games/?c=$RANDOM" | tr -d '\r' | cmp - <(python inline.py | tr -d '\r')
    ```
    Do the same for `kitty.html` and every game folder: `…/zoryk/` against `python inline.py zoryk/index.html`. `sw.js` on the site ends with the commit id: that line makes phones refresh the offline copy.
 6. Open the live page in a fresh browser profile, start a level, and check for errors. A browser that has visited before may show the previous version once, because the game works offline.

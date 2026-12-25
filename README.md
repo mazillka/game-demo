@@ -1,4 +1,4 @@
-<p align="center"><a href="https://mazillka.github.io/game-demo/"><img src="shots/cover.jpg" alt="Ігри для малят: зайчик, лисеня, кротик Зорик, єнот і ведмедик на галявині під веселкою" width="820"></a></p>
+<p align="center"><a href="https://mazillka.github.io/kids-games/"><img src="shots/cover.jpg" alt="Ігри для малят: зайчик, лисеня, кротик Зорик, єнот і ведмедик на галявині під веселкою" width="820"></a></p>
 
 <h1 align="center">Ігри для малят</h1>
 
@@ -7,7 +7,7 @@
 <i>19 free browser games for children aged 3 to 8, in Ukrainian and English. No ads, and nobody loses.</i>
 </p>
 
-<p align="center"><a href="https://mazillka.github.io/game-demo/"><b>▶ Грати · Play</b></a></p>
+<p align="center"><a href="https://mazillka.github.io/kids-games/"><b>▶ Грати · Play</b></a></p>
 
 <p align="center">
 <img src="shots/1.webp" width="24%" alt="Головна сторінка: ігри плитками">
@@ -33,25 +33,25 @@
 
 | | Гра | Що робить дитина |
 |---|---|---|
-| <img src="zoryk/icon.svg" width="44" alt=""> | [Зорик-копач](https://mazillka.github.io/game-demo/zoryk/) | Копай ходи, шукай загублене, поливай квіти |
-| <img src="garage/icon.svg" width="44" alt=""> | [Гараж Гайки](https://mazillka.github.io/game-demo/garage/) | Склади машинку, пофарбуй і поїхали |
-| <img src="rainbow/icon.svg" width="44" alt=""> | [Веселкові рятівники](https://mazillka.github.io/game-demo/rainbow/) | Розвеселяй хмаринки веселкою й рятуй друзів |
-| <img src="tales/icon.svg" width="44" alt=""> | [Казки Зорика](https://mazillka.github.io/game-demo/tales/) | Шість історій із малюнками |
-| <img src="cards/icon.svg" width="44" alt=""> | [Картки](https://mazillka.github.io/game-demo/cards/) | Тварини, комахи, речі, кольори, цифри й фігури |
-| <img src="puzzle/icon.svg" width="44" alt=""> | [Пазл](https://mazillka.github.io/game-demo/puzzle/) | Склади картинку зі шматочків |
-| <img src="tidy/icon.svg" width="44" alt=""> | [Чиста кімната](https://mazillka.github.io/game-demo/tidy/) | Розклади речі по місцях і витри плями |
-| <img src="dress/icon.svg" width="44" alt=""> | [Одягни звірят](https://mazillka.github.io/game-demo/dress/) | Добери одяг до снігу, дощу, моря і свята |
-| <img src="wash/icon.svg" width="44" alt=""> | [Лазня Бульки](https://mazillka.github.io/game-demo/wash/) | Намиль, сполосни й витри замурзаних звірят |
-| <img src="choir/icon.svg" width="44" alt=""> | [Жаб’ячий хор](https://mazillka.github.io/game-demo/choir/) | Послухай пісеньку й повтори за жабками |
-| <img src="stars/icon.svg" width="44" alt=""> | [Зоряний світлячок](https://mazillka.github.io/game-demo/stars/) | З’єднуй зірки за числами й оживляй малюнки |
-| <img src="umbrella/icon.svg" width="44" alt=""> | [Дивопарасолька](https://mazillka.github.io/game-demo/umbrella/) | Лети, пливи й лови все потрібне |
-| <img src="paint/icon.svg" width="44" alt=""> | [Лісовий маляр](https://mazillka.github.io/game-demo/paint/) | Вибирай фарбу й розмальовуй друзів |
-| <img src="order/icon.svg" width="44" alt=""> | [Що за чим?](https://mazillka.github.io/game-demo/order/) | Склади картинки по порядку |
-| <img src="hide/icon.svg" width="44" alt=""> | [Хованки](https://mazillka.github.io/game-demo/hide/) | Знайди друзів, що поховалися |
-| <img src="nanny/icon.svg" width="44" alt=""> | [Няня для пташеняти](https://mazillka.github.io/game-demo/nanny/) | Годуй, грій і навчи пташеня літати |
-| <img src="flower/icon.svg" width="44" alt=""> | [Ліки для мишки](https://mazillka.github.io/game-demo/flower/) | Знайди таку саму квітку, як на малюнку |
-| <img src="rocket/icon.svg" width="44" alt=""> | [Ракета на старт](https://mazillka.github.io/game-demo/rocket/) | Порахуй зірочки й запусти ракету |
-| <img src="garland/icon.svg" width="44" alt=""> | [Святкова гірлянда](https://mazillka.github.io/game-demo/garland/) | Продовж візерунок і засвіти ялинку |
+| <img src="zoryk/icon.svg" width="44" alt=""> | [Зорик-копач](https://mazillka.github.io/kids-games/zoryk/) | Копай ходи, шукай загублене, поливай квіти |
+| <img src="garage/icon.svg" width="44" alt=""> | [Гараж Гайки](https://mazillka.github.io/kids-games/garage/) | Склади машинку, пофарбуй і поїхали |
+| <img src="rainbow/icon.svg" width="44" alt=""> | [Веселкові рятівники](https://mazillka.github.io/kids-games/rainbow/) | Розвеселяй хмаринки веселкою й рятуй друзів |
+| <img src="tales/icon.svg" width="44" alt=""> | [Казки Зорика](https://mazillka.github.io/kids-games/tales/) | Шість історій із малюнками |
+| <img src="cards/icon.svg" width="44" alt=""> | [Картки](https://mazillka.github.io/kids-games/cards/) | Тварини, комахи, речі, кольори, цифри й фігури |
+| <img src="puzzle/icon.svg" width="44" alt=""> | [Пазл](https://mazillka.github.io/kids-games/puzzle/) | Склади картинку зі шматочків |
+| <img src="tidy/icon.svg" width="44" alt=""> | [Чиста кімната](https://mazillka.github.io/kids-games/tidy/) | Розклади речі по місцях і витри плями |
+| <img src="dress/icon.svg" width="44" alt=""> | [Одягни звірят](https://mazillka.github.io/kids-games/dress/) | Добери одяг до снігу, дощу, моря і свята |
+| <img src="wash/icon.svg" width="44" alt=""> | [Лазня Бульки](https://mazillka.github.io/kids-games/wash/) | Намиль, сполосни й витри замурзаних звірят |
+| <img src="choir/icon.svg" width="44" alt=""> | [Жаб’ячий хор](https://mazillka.github.io/kids-games/choir/) | Послухай пісеньку й повтори за жабками |
+| <img src="stars/icon.svg" width="44" alt=""> | [Зоряний світлячок](https://mazillka.github.io/kids-games/stars/) | З’єднуй зірки за числами й оживляй малюнки |
+| <img src="umbrella/icon.svg" width="44" alt=""> | [Дивопарасолька](https://mazillka.github.io/kids-games/umbrella/) | Лети, пливи й лови все потрібне |
+| <img src="paint/icon.svg" width="44" alt=""> | [Лісовий маляр](https://mazillka.github.io/kids-games/paint/) | Вибирай фарбу й розмальовуй друзів |
+| <img src="order/icon.svg" width="44" alt=""> | [Що за чим?](https://mazillka.github.io/kids-games/order/) | Склади картинки по порядку |
+| <img src="hide/icon.svg" width="44" alt=""> | [Хованки](https://mazillka.github.io/kids-games/hide/) | Знайди друзів, що поховалися |
+| <img src="nanny/icon.svg" width="44" alt=""> | [Няня для пташеняти](https://mazillka.github.io/kids-games/nanny/) | Годуй, грій і навчи пташеня літати |
+| <img src="flower/icon.svg" width="44" alt=""> | [Ліки для мишки](https://mazillka.github.io/kids-games/flower/) | Знайди таку саму квітку, як на малюнку |
+| <img src="rocket/icon.svg" width="44" alt=""> | [Ракета на старт](https://mazillka.github.io/kids-games/rocket/) | Порахуй зірочки й запусти ракету |
+| <img src="garland/icon.svg" width="44" alt=""> | [Святкова гірлянда](https://mazillka.github.io/kids-games/garland/) | Продовж візерунок і засвіти ялинку |
 
 ## For developers
 
