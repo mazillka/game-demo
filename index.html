@@ -646,7 +646,7 @@ function story(){mode='story';tm=0;run=true;bits=[];beams=[];gn=[];$('title').hi
 const CROWD=FR.map(([k],i)=>({k,x:i<5?(i-2)*72:(i-7.5)*61,y:i<5?0:1}));
 const crowdY=r=>H*(r?.6:.5);
 function storyStep(o){const on=t=>o<t&&tm>=t;
-  STORY.forEach(([t,x,say,en])=>{if(o<=t&&tm>t){$('cap').textContent=tr(x,en);say(tr(x,en));$('cap').className=say?'say':''}});
+  STORY.forEach(([t,x,cat,en])=>{if(o<=t&&tm>t){$('cap').textContent=tr(x,en);say(tr(x,en));$('cap').className=cat?'say':''}});
   for(const t of[.5,1.2,1.9,2.6])if(on(t))tune([523,659],.08);
   if(on(3.7))tune([392,330,262],.13);
   if(on(6.2)){tone(900,.7,'sawtooth',.09,90);CROWD.forEach(c=>burst(CX+c.x*S,crowdY(c.y)-40*S,7,170,1))}

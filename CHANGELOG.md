@@ -72,7 +72,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
-- There are 92 automatic tests and a README. The site updates only when every test passes.
+- There are 93 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 
