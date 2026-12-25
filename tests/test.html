@@ -89,6 +89,8 @@ async function run() {
   t.$('lv').click(); t.$('tabs').children[2].click(); const stickers = [...t.$('album').children];
   check('every sticker is collected', stickers.length == 31 && stickers.every(b => !b.disabled), stickers.map(b => +b.disabled).join(''));
   check('every sticker has a fact', stickers.every(b => { b.click(); return t.$('fact').textContent.length > 20 && !/undefined/.test(t.$('fact').textContent); }));
+  const apart = [...t.$('tabs').children].every(b => { b.click(); const p = [...t.w.document.querySelectorAll('.tab')].find(p => !p.hidden); p.scrollTop = 9999; return p.getBoundingClientRect().bottom <= t.$('mx').getBoundingClientRect().top && p.scrollWidth <= p.clientWidth; });
+  check('the Close button never covers a menu', apart);
   t.$('house').click(); t.$('deco').click(); for (let i = 0; i < 8; i++) t.$('goods').children[i].click(); t.$('px').click(); t.G.step(.05); t.G.draw();
   check('the house can be fully decorated with 36 stars', t.G.s.items.length == 8 && t.$('purse').textContent == '★ 8', t.$('purse').textContent);
   t.$('out').click();

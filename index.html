@@ -79,13 +79,20 @@ dialog::backdrop{background:#2b1b5e99}
 .grid button{padding:4px 1px;font-size:14px;touch-action:pan-y}
 .grid .wide{grid-column:1/-1;padding:10px}
 .grid button[aria-pressed=true]{background:#ffe9a8}
-#mx,#px{position:sticky;bottom:0}
-#tabs{display:flex;gap:6px;margin-bottom:12px}
+/* гортається лише вміст, а вкладки й «Закрити» завжди на місці й нічого не затуляють */
+#map[open],#shop[open]{display:flex;flex-direction:column;overflow:hidden}
+#map{outline:0}
+.tab,#goods{overflow:auto;min-height:0;margin:0 -6px;padding:6px;touch-action:pan-y;scrollbar-width:thin}
+.tab .grid:first-child{margin-top:0}
+#mx,#px{flex:none;align-self:center;margin-top:12px}
+.grid button{position:relative}
+[data-n]::before{content:attr(data-n);position:absolute;top:5px;left:8px}
+#tabs{display:flex;gap:6px;margin-bottom:6px}
 #tabs button{flex:1;padding:6px 2px;font-size:16px}
 #tabs [aria-pressed=true]{background:var(--ink);color:var(--paper)}
-#duo{width:100%;margin-bottom:12px}
+#duo{width:100%}
 #house{margin-bottom:18px}
-#fact{margin:8px 0;min-height:3.9em;text-wrap:balance}
+#fact{position:sticky;top:-7px;z-index:1;background:var(--paper);margin:0 -6px;padding:9px 6px 8px;min-height:3.9em;text-wrap:balance}
 #room{position:fixed;inset:calc(10px + var(--st)) calc(12px + var(--sr)) auto calc(12px + var(--sl));display:flex;gap:8px;align-items:center;pointer-events:none}
 #room *{pointer-events:auto;font-size:16px;padding:6px 12px}
 #purse{background:var(--paper);border:3px solid var(--ink);border-radius:12px;font-weight:800;margin-right:auto;color:#b86e00;white-space:nowrap}
@@ -102,8 +109,8 @@ dialog::backdrop{background:#2b1b5e99}
   <div id="btns"><button class="go" id="cont" hidden>Продовжити</button><button class="go" id="play">Нова гра</button><button id="lv">Рівні</button></div>
   <button id="gear"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2L7 7M17 17l2.8 2.8M19.8 4.2L17 7M7 17l-2.8 2.8"/></svg></button>
 </div>
-<dialog id="map" aria-labelledby="mt"><div id="tabs"><button></button><button></button><button></button></div>
-  <div class="tab"><h2 id="mt">Обери рівень</h2><div id="lvls" class="grid"></div><button id="duo"></button></div>
+<dialog id="map" tabindex="-1"><div id="tabs"><button></button><button></button><button></button></div>
+  <div class="tab"><div id="lvls" class="grid"></div><button id="duo"></button></div>
   <div class="tab" hidden><h2 id="ht"></h2><div id="heroes" class="grid"></div><h2 id="wt"></h2><div id="wears" class="grid"></div><h2 id="sht"></h2><div id="shots" class="grid"></div></div>
   <div class="tab" hidden><button class="go" id="house"></button><h2 id="at"></h2><p id="fact" role="status"></p><div id="album" class="grid"></div></div>
   <button id="mx">Закрити</button></dialog>
@@ -440,7 +447,7 @@ const wave=()=>{$('wave').style.display=mute?'none':'';$('snd2').textContent=tr(
 $('snd').onclick=()=>{mute=!mute;keep('veselka-mute',+mute);wave()};
 const easyText=()=>$('easy').textContent=tr(`Легко: ${easy?'так':'ні'}`,`Easy: ${easy?'on':'off'}`);
 function texts(){document.documentElement.lang=tr('uk','en');document.title=document.querySelector('h1').textContent=tr('Киця Веселка','Rainbow Kitty');
-  $('cont').textContent=`${tr('Продовжити: рівень','Continue: level')}\u00a0${saved+1}`;$('play').textContent=tr('Нова гра','New game');$('lv').textContent=tr('Рівні','Levels');$('mt').textContent=tr('Обери рівень','Choose a level');$('mx').textContent=tr('Закрити','Close');$('skip').textContent=tr('Пропустити','Skip');
+  $('cont').textContent=`${tr('Продовжити: рівень','Continue: level')}\u00a0${saved+1}`;$('play').textContent=tr('Нова гра','New game');$('lv').textContent=tr('Рівні','Levels');$('map').setAttribute('aria-label',tr('Рівні','Levels'));$('mx').textContent=tr('Закрити','Close');$('skip').textContent=tr('Пропустити','Skip');
   $('lang').textContent=tr('English','Українська');$('st').textContent=tr('Налаштування','Settings');$('sx').textContent=tr('Готово','Done');wave();$('deco').textContent=tr('Прикрасити','Decorate');$('out').textContent=$('px').textContent=tr('Закрити','Close');$('pt').textContent=tr('Прикрась дім','Decorate the house');for(const[i,uk,en]of[['gear','Налаштування','Settings'],['snd','Звук','Sound'],['pause','Пауза','Pause'],['c','Поле гри','Game field']])$(i).setAttribute('aria-label',tr(uk,en));easyText()}
 $('snd2').onclick=()=>$('snd').click();$('gear').onclick=()=>$('set').showModal();$('sx').onclick=()=>$('set').close();
 $('lang').onclick=()=>{eng=!eng;keep('veselka-lang',eng?'en':'uk');texts()};
@@ -455,10 +462,10 @@ function wardrobe(){const n=total(),need=w=>n<w[1];
   picker('wears',WEAR,wear,k=>drawCat(72,138,.85,0,{wear:k}),need,k=>{wear=k;keep('veselka-wear',k)});
   picker('shots',SHOTS,shot,k=>{if(k=='beam')rainbowArc(72,104,60,8,1);else[[40,96],[72,52],[104,96]].forEach(([x,y],i)=>bead(k,x,y,22,RB[i*2]))},need,k=>{shot=k;keep('veselka-shot',k)})}
 function levels(){
-  const endless=document.createElement('button'),open=won(LAST)||top>LAST;endless.className='wide';endless.textContent=`∞ ${tx(LV[LAST+1],'name')} · `+(open?`${tr('Рекорд','Best')}: ${record}`:tr('спершу переможи відьму','beat the witch first'));
+  const endless=document.createElement('button'),open=won(LAST)||top>LAST;endless.className='wide';endless.textContent=`∞ ${tx(LV[LAST+1],'name')} · `+(open?`${tr('Рекорд','Best')}: ${record}`:tr('після відьми','after the witch'));
   endless.disabled=!open;endless.onclick=()=>{$('map').close();$('box').hidden=true;start(LAST+1)};
-  $('lvls').replaceChildren(...LV.slice(0,LAST+1).map((L,i)=>{const n=stars[i]||0,b=card(()=>at(72,136,.8,()=>i==LAST?witch(won(i)?{good:1}:{}):animal(L.k,won(i)?{happy:1}:{stone:1})),`${i+1}. ${L.name?tx(L,'name'):tr('Відьма','Witch')}`,starText(n),i>top&&!won(i),()=>{$('map').close();$('box').hidden=true;start(i)});
-    b.lastChild.setAttribute('aria-label',tr(`зірочок: ${n} з 3`,`${n} of 3 stars`));b.lastChild.setAttribute('role','img');return b}),endless)}
+  $('lvls').replaceChildren(...LV.slice(0,LAST+1).map((L,i)=>{const n=stars[i]||0,b=card(()=>at(i==LAST?62:72,136,i==LAST?.75:.8,()=>i==LAST?witch(won(i)?{good:1}:{}):animal(L.k,won(i)?{happy:1}:{stone:1})),L.name?tx(L,'name'):tr('Відьма','Witch'),starText(n),i>top&&!won(i),()=>{$('map').close();$('box').hidden=true;start(i)});
+    b.lastChild.setAttribute('aria-label',tr(`зірочок: ${n} з 3`,`${n} of 3 stars`));b.lastChild.setAttribute('role','img');b.dataset.n=i+1;return b}),endless)}
 $('duo').onclick=()=>{$('map').close();$('box').hidden=true;start(LAST+1,true)};
 
 /* ---------- альбом наліпок: [вид, назва, факт, name, fact] ---------- */
@@ -485,11 +492,11 @@ const GNOMES={n:['Гномик','Gnome','Сердився, бо думав, що
 const PLACES=[['Дерева виробляють кисень, яким ми дихаємо.','Trees make the oxygen we breathe.'],['Бджоли збирають тут нектар і роблять із нього мед.','Bees collect nectar here and turn it into honey.'],['Розріж яблуко впоперек, і побачиш усередині зірочку.','Cut an apple across the middle and you will see a star inside.'],['Сіно – це сушена трава. Нею годують тварин узимку.','Hay is dried grass. Animals eat it in winter.'],['Жовтий колір ховається в листі все літо, а восени з’являється.','Yellow hides in the leaves all summer and shows up in autumn.'],['Місяць сам не світиться. Він відбиває світло Сонця.','The Moon does not glow by itself. It reflects sunlight.'],['Більша частина айсберга захована під водою.','Most of an iceberg is hidden under water.'],['У джунглях часто йде дощ, тому там так зелено.','It rains a lot in the jungle, and that is why it is so green.'],['Коли в нас зима, в Австралії літо.','When it is winter in Ukraine, it is summer in Australia.'],['У савані дві пори року: дощова й суха.','The savanna has two seasons: rainy and dry.'],['Латаття росте з дна, а його листя плаває на воді.','Water lilies grow from the bottom, and their leaves float on top.'],['Кажуть, у замку є окрема кімната для капелюхів.','They say the castle has a whole room just for hats.']];
 // маленька картинка місця: на мить підміняємо розміри екрана
 function postcard(k){const o=[W,H,S,HOR,CX,CY,DPR,spots,toys],c=document.createElement('canvas');W=H=360;S=.7;HOR=150;CX=180;CY=340;DPR=.4;scene(k,c,144,144);[W,H,S,HOR,CX,CY,DPR,spots,toys]=o;g.save();g.beginPath();g.arc(72,72,66,0,TAU);g.clip();g.drawImage(c,0,0);g.restore();g.lineWidth=5;g.strokeStyle=INK;g.beginPath();g.arc(72,72,66,0,TAU);g.stroke()}
-function album(){const A=[...LV.slice(0,LAST+1).map((L,i)=>[won(i),L.name?tx(L,'name'):tr('Відьма','Witch'),tr(...FACTS[L.k]),()=>at(72,136,.8,()=>i==LAST?witch({good:1}):animal(L.k,{happy:1}))]),
+function album(){const A=[...LV.slice(0,LAST+1).map((L,i)=>[won(i),L.name?tx(L,'name'):tr('Відьма','Witch'),tr(...FACTS[L.k]),()=>at(i==LAST?62:72,136,i==LAST?.75:.8,()=>i==LAST?witch({good:1}):animal(L.k,{happy:1}))]),
     ...Object.entries(GNOMES).map(([k,[uk,en,f,fe]])=>[met.includes(k),tr(uk,en),tr(f,fe),()=>at(72,132,1.05,()=>gnome({k,fr:0}))]),
     ...LV.slice(0,LAST+1).map((L,i)=>[won(i),tx(L,'place'),tr(...PLACES[i]),()=>postcard(L.k)])],n=A.filter(a=>a[0]).length;
   $('house').textContent=tr('Дім друзів','Friends’ house');$('at').textContent=`${tr('Альбом','Stickers')} · ${n} ${tr('з','of')} ${A.length}`;$('fact').textContent=n?tr('Торкнися наліпки, і дізнаєшся щось цікаве.','Tap a sticker to learn something fun.'):tr('Звільняй друзів і проганяй гномиків, щоб збирати наліпки.','Free friends and chase gnomes away to collect stickers.');
-  $('album').replaceChildren(...A.map(([ok,name,fact,draw])=>card(ok?draw:()=>{},ok?name:'?','',!ok,()=>{$('fact').textContent=`${name}. ${fact}`;$('fact').scrollIntoView({block:'nearest'});tune([784,1047],.07)})))}
+  $('album').replaceChildren(...A.map(([ok,name,fact,draw])=>card(ok?draw:()=>{},ok?name:'?','',!ok,()=>{$('fact').textContent=`${name}. ${fact}`;tune([784,1047],.07)})))}
 
 /* ---------- дім друзів: речі купують за зірочки, місця для них сталі ---------- */
 const FLOOR=()=>H*.5;
@@ -519,11 +526,11 @@ function houseDraw(){const L=lodgers();for(const{k,x,y}of L){const l=(hops[k]||0
   for(const{k,x,y}of L)if(hops[k]>T)bubble(Math.max(50*S,Math.min(W-50*S,x)),y-116*S,k=='cat'?tr('Мур-р!','Purr!'):k=='witch'?tr('Хі-хі!','Hee-hee!'):tr(POWER[k][1],POWER[k][2]),0);
   if(L.length<2)bubble(CX,FLOOR()+130*S,tr('Звільни друзів, і вони прийдуть!','Free your friends to fill the house!'),0);bitsDraw()}
 function shop(){const n=purse();$('goods').replaceChildren(...ITEMS.map(([k,c,uk,en,,,z,dy,draw],i)=>{const own=items.includes(k);return card(()=>at(72,72+dy,z,draw),tr(uk,en),own?'✓':`★ ${c}`,own||n<c,()=>{if(purse()<c)return;items.push(k);keep('veselka-house',JSON.stringify(items));tune([523,659,784,1047],.08);paint('house');purseText();shop();$('px').focus()})}))}
-$('house').onclick=openHouse;$('out').onclick=home;$('deco').onclick=()=>{shop();$('shop').showModal();$('shop').scrollTop=0};$('px').onclick=()=>$('shop').close();
+$('house').onclick=openHouse;$('out').onclick=home;$('deco').onclick=()=>{shop();$('shop').showModal()};$('px').onclick=()=>$('shop').close();
 
 const TABS=[levels,wardrobe,album];
-function tab(n){const names=[tr('Рівні','Levels'),tr('Гардероб','Wardrobe'),tr('Друзі','Friends')];[...$('tabs').children].forEach((b,i)=>{b.textContent=names[i];b.setAttribute('aria-pressed',i==n);b.onclick=()=>tab(i)});document.querySelectorAll('.tab').forEach((p,i)=>p.hidden=i!=n);$('duo').textContent=tr('Грати вдвох','Two players');TABS[n]();$('map').scrollTop=0}
-$('lv').onclick=()=>{tab(0);$('map').showModal();$('map').scrollTop=0};
+function tab(n){const names=[tr('Рівні','Levels'),tr('Гардероб','Wardrobe'),tr('Друзі','Friends')];[...$('tabs').children].forEach((b,i)=>{b.textContent=names[i];b.setAttribute('aria-pressed',i==n);b.onclick=()=>tab(i)});document.querySelectorAll('.tab').forEach((p,i)=>p.hidden=i!=n);$('duo').textContent=tr('Грати вдвох','Two players');TABS[n]()}
+$('lv').onclick=()=>{tab(0);$('map').showModal();$('map').focus()};
 $('mx').onclick=()=>$('map').close();
 function pause(){if(!run||!/play|intro|pop/.test(mode))return;run=false;ptrs.clear();box(tr('Пауза','Paused'),tr('Веселка чекає на тебе.','Rainbow Kitty is waiting for you.'),tr('Грати далі','Keep playing'),()=>run=true,tr('На початок','Home'),home)}
 $('pause').onclick=pause;document.addEventListener('visibilitychange',()=>document.hidden&&pause());
