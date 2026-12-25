@@ -179,6 +179,15 @@ body {
   background: #b3261e;
   color: #fff;
 }
+#qr {
+  text-align: center;
+}
+#qr img {
+  display: block;
+  width: min(240px, 100%, 60vh);
+  margin: 8px auto;
+  border-radius: 12px;
+}
 #vs {
   margin: 6px 0 0;
   font-size: 15px;

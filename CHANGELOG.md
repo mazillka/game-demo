@@ -59,6 +59,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **Difficulty that follows the child:** two levels without mistakes add a choice, many mistakes remove one and bring the hint sooner. Works in cards, the garland, medicine, the nanny, hide and seek, the tidy room, dressing up, letters and paths.
 - **Several children on one phone:** a grown-up sets how many children play (up to 4) and each picks an animal. Stickers, progress and play time are separate.
 - **Start over:** grown-ups can erase the progress of one game or of all of them, for the child who is playing now. It asks twice and shows what will be gone.
+- **QR code in the settings:** point another phone’s camera at it to open the games there.
 - **Golden stickers:** the album now has a sticker for every level, 197 in all. After the first 104 the same friends come in gold.
 - **Reading aloud from the start:** tasks and praise are read without any settings, and names on cards are always spoken. Only the sound button silences them. A game first loads only its own part of the voice (about 1 to 2 MB), the rest comes quietly later; settings show how much is ready for playing without the internet. A speaker button on every task repeats it.
 - **The long-press menu of the browser** is off on every page, so the gear for parents opens reliably.
@@ -143,7 +144,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
 - The code is split into readable files under `js/`; GitHub joins them into one page for players.
-- There are 549 automatic tests and a README. The site updates only when every test passes.
+- There are 550 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 

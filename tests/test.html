@@ -512,6 +512,8 @@ async function garage() {
     check('offline: no page needs a file that is not kept on the phone', !out.length, out);
     const ev = new t.w.Event('beforeinstallprompt', { cancelable: true }); let asked = 0; ev.prompt = async () => { asked++; }; const hid = t.$('app').hidden; t.w.dispatchEvent(ev); const seen = !t.$('app').hidden; t.$('app').click(); await wait(30); check('app: install button works once and only after an offer', hid && ev.defaultPrevented && seen && asked == 1 && t.$('app').hidden, [hid, seen, asked]); }
   const dead = []; for (const a of cards()) { const r = await fetch(a.href); if (!r.ok || !/<canvas/.test(await r.text())) dead.push(a.href); } check('all games: every card opens a game', cards().length == 25 && !dead.length, dead);
+  // QR-код сайту в налаштуваннях
+  { t = await page('index.html'); t.$('qrb').click(); await wait(100); const i = t.$('qr').querySelector('img'); check('settings: the QR code opens and closes', t.$('qr').open && i.naturalWidth > 0 && i.width >= 200 && (t.$('qrx').click(), !t.$('qr').open), i.width); }
   // почати спочатку: лише обрана гра, після другого дотику
   { t = await page('index.html', { ark: '{"done":[0,1]}', piano: '{"done":[2]}', 'veselka-steps': '{"abc":2}', 'veselka-seen': '3', 'veselka-limit': '15', '1/ark': '{"done":[4]}' }); const rows = () => [...t.$('agl').children], row = r => rows().find(b => r.test(b.textContent)); t.$('againb').click(); const n = rows().length; row(/ковчег/).click(); const asked = localStorage.ark; row(/ковчег/).click();
     check('start over: one game, after asking', n == 3 && !!asked && localStorage.ark == null && localStorage.piano != null && localStorage['1/ark'] != null && localStorage['veselka-seen'] == '1', [n, asked, { ...localStorage }]);

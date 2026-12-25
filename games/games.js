@@ -133,6 +133,14 @@ $('kidsb').onclick = () => {
   keep('veselka-kids', (kidCount() % KIDS.length) + 1);
   kidText();
 };
+/* ---------- QR-код сайту: відкрити ігри на іншому телефоні ---------- */
+$('qrb').textContent = tr('QR-код гри', 'QR code');
+$('qrt').textContent = tr('Ігри на іншому телефоні', 'Play on another phone');
+$('qrp').textContent = tr('Наведи камеру іншого телефона на цей код.', 'Point the other phone’s camera at this code.');
+$('qrx').textContent = tr('Готово', 'Done');
+$('qrb').onclick = () => $('qr').showModal();
+$('qrx').onclick = () => $('qr').close();
+
 /* ---------- почати спочатку: одна гра або всі, лише для дитини, яка зараз грає; кнопка перепитує ---------- */
 let wiped = false;
 function wipe(keys) {
