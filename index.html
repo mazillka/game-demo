@@ -7,8 +7,16 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;800&display=swap">
+<meta name="description" content="Чарівна киця-єдиноріг рятує звірят веселкою. Безкоштовна гра для дітей.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Киця Веселка">
+<meta property="og:description" content="Чарівна киця-єдиноріг рятує звірят веселкою. Безкоштовна гра для дітей.">
+<meta property="og:url" content="https://mazillka.github.io/game-demo/">
+<meta property="og:image" content="https://mazillka.github.io/game-demo/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
+@font-face{font-family:"Shantell Sans";font-weight:500 800;font-display:swap;src:url(font-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Shantell Sans";font-weight:500 800;font-display:swap;src:url(font-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
 :root{color-scheme:light;--ink:#3a1d5c;--pink:#ff4f93;--paper:#fffaf0}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -48,8 +56,9 @@ h1,h2{margin:0;font-weight:800;line-height:1.05}
 #boss canvas{width:52px;height:52px;border-radius:50%;background:#c9b3e8;border:3px solid var(--ink);z-index:1;flex:none}
 #bar{flex:1;height:26px;margin-left:-10px;border:3px solid var(--ink);border-radius:0 13px 13px 0;overflow:hidden;background:linear-gradient(90deg,#f0475f,#ff8f3a,#fbd02c,#6cc52f,#1f8fe8,#7a4fbd)}
 #power{height:100%;width:100%;background:#4b2a7a;border-right:3px solid var(--ink);transition:width .2s}
+#btns div{display:flex;gap:12px}
 #btns{display:flex;flex-direction:column;gap:12px;align-items:center;margin-bottom:3vh}
-@media(max-height:460px){#btns{flex-direction:row;margin:0}#title h1{font-size:34px}#boss{top:8px;left:270px;right:130px;width:auto;transform:none}#boss:not([hidden])~*{--x:0}body:has(#boss:not([hidden])) #left{visibility:hidden}}
+@media(max-height:460px){#btns{flex-flow:row wrap;justify-content:center;margin:0}#title h1{font-size:34px}#boss{top:8px;left:270px;right:130px;width:auto;transform:none}#boss:not([hidden])~*{--x:0}body:has(#boss:not([hidden])) #left{visibility:hidden}}
 #box{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 32px));background:var(--paper);border:4px solid var(--ink);border-radius:24px;padding:20px 22px;text-align:center;box-shadow:0 8px 0 var(--ink)}
 #box.low{top:auto;bottom:22px;transform:translateX(-50%);padding:12px 20px 16px}
 #box.high{top:41%}
@@ -59,14 +68,21 @@ h1,h2{margin:0;font-weight:800;line-height:1.05}
 #cap:empty{visibility:hidden}
 #cap.say{background:var(--pink);color:#fff;font-weight:800;font-size:clamp(22px,4vmin,34px)}
 #cap.say::before{content:"";position:absolute;left:50%;top:-17px;margin-left:-13px;border:13px solid transparent;border-top:0;border-bottom:16px solid var(--ink)}
+#map{width:min(620px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;touch-action:pan-y;background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:24px;padding:16px;text-align:center}
+#map::backdrop{background:#2b1b5e99}
+#lvls{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:8px;margin:12px 0}
+#lvls button{padding:4px;font-size:15px;touch-action:pan-y}
+#lvls button:disabled{opacity:.45;cursor:default}
+#lvls canvas{width:72px;height:72px;margin:0 auto}
 #box h2{font-size:clamp(24px,6vmin,32px)}
 #box p{margin:8px 0 14px}
 #box div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 </style>
 <div id="boss" role="img" hidden><canvas id="hag"></canvas><div id="bar"><div id="power"></div></div></div>
 <div id="title"><h1>Киця Веселка</h1>
-  <div id="btns"><button class="go" id="cont" hidden>Продовжити</button><button class="go" id="play">Нова гра</button></div>
+  <div id="btns"><button class="go" id="cont" hidden>Продовжити</button><button class="go" id="play">Нова гра</button><div><button id="lv">Рівні</button><button id="easy"></button></div></div>
 </div>
+<dialog id="map" aria-labelledby="mt"><h2 id="mt">Обери рівень</h2><div id="lvls"></div><button id="mx">Закрити</button></dialog>
 <button id="skip" hidden>Пропустити</button><div id="cap" aria-live="polite" hidden></div>
 <div id="box" role="dialog" aria-labelledby="bt" hidden><h2 id="bt"></h2><p id="bp"></p><div><button class="go" id="ok"></button><button id="alt"></button></div></div>
 
@@ -81,6 +97,7 @@ const RB=['#ff4d5e','#ff9a3c','#ffe04a','#4fd06b','#3fa9ff','#9a5cff'],INK='#463
 
 /* ===== НАЛАШТУВАННЯ: ці числа можна сміливо змінювати ===== */
 const HEALTH=10;          // скільки поділок здоров'я в киці
+const EASY={health:15,slow:1.4}; // легкий режим: більше здоров'я, гномики в стільки разів повільніші й рідші
 const WITCH=45;           // скільки разів треба влучити у відьму
 const KIND={              // size: розмір, speed: швидкість, hits: скільки влучань
  n:{size:1,speed:1,hits:1},        // звичайний
@@ -290,8 +307,11 @@ function burstRays(x,y,s,a=1){if(a<=0)return;g.save();g.globalAlpha=Math.min(1,a
 /* ---------- стан гри ---------- */
 const LAST=LV.length-1;
 let mode='title',lv=0,hp=HEALTH,T=0,tm=0,gn=[],beams=[],bits=[],made=0,done=0,next=0,cool=0,wh=WITCH,hurt=0,tilt=0,ptr=null,saved=0,run=false,wx=0,wy=0,wp=0,wflash=0,rage=0;
-const store=v=>{saved=v;try{localStorage.setItem('veselka2',v)}catch{}};
-try{const v=localStorage.getItem('veselka2');saved=v===null?[0,1,2,4,5,5,0][+localStorage.getItem('veselka')||0]:+v;if(!(saved>0&&saved<=LAST))saved=0}catch{}
+let easy=false,maxHp=HEALTH,top=0; // top: найдальший відкритий рівень, більший за LAST після перемоги над відьмою
+const keep=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const store=v=>{saved=v;keep('veselka2',v)};
+try{const v=localStorage.getItem('veselka2');saved=v===null?[0,1,2,4,5,5,0][+localStorage.getItem('veselka')||0]:+v;if(!(saved>0&&saved<=LAST))saved=0;
+  top=Math.max(saved,Math.min(LAST+1,+localStorage.getItem('veselka-top')||0));mute=localStorage.getItem('veselka-mute')=='1';easy=localStorage.getItem('veselka-easy')=='1'}catch{}
 const pos=q=>{const e=q.t*q.t*.55+q.t*.45,z=q.k=='s'?Math.sin(q.a*5)*34*S*(1-e):0;return{x:q.x0+(CX-q.x0)*e+z,y:HOR+30*S+(CY-HOR-30*S)*e,s:S*(.5+.55*e)*KIND[q.k].size}};
 const FR=[['bear',-175,2],['hare',-124,8],['hog',-150,-44],['dog',124,8],['fox',175,2],['owl',-103,-46],['pen',150,-44],['tiger',-180,-86],['roo',180,-86]];
 const spread=()=>Math.min(1.7,W/S/400);
@@ -300,8 +320,8 @@ function burst(x,y,n,sp=220,stone){if(calm)n=n>>2;for(let i=0;i<n;i++){const a=M
 function resize(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;S=Math.min(W/400,H/620);HOR=H*.38;CX=W/2;CY=H*.94;cache={};paint(key())}
 const paint=k=>{scene(k);crayon(bg.getContext('2d'),bg.width,bg.height,/owl|witch|pen/.test(k)?.1:.24)};
 const key=()=>mode=='title'||mode=='story'?'hare':mode=='end'?'picnic':LV[lv].k;
-const HP=$('hp');HP.innerHTML='<i></i>'.repeat(HEALTH);
-function hud(){[...HP.children].forEach((e,i)=>e.style.background=i<hp?(hp>6?'#4fd06b':hp>3?'#ffb03c':'#ff4d5e'):'');HP.setAttribute('aria-label',`Здоров'я ${hp} з ${HEALTH}`);
+const HP=$('hp');
+function hud(){[...HP.children].forEach((e,i)=>e.style.background=i<hp?(hp>6?'#4fd06b':hp>3?'#ffb03c':'#ff4d5e'):'');HP.setAttribute('aria-label',`Здоров'я ${hp} з ${maxHp}`);
   const w=lv==LAST;$('left').textContent=w?'Відьма':`Гномиків: ${LV[lv].gnomes-done}`;$('boss').hidden=!w;
   if(w){const p=Math.max(0,wh/WITCH);$('power').style.width=p*100+'%';$('boss').setAttribute('aria-label',`Сила відьми ${Math.round(p*100)} відсотків`)}}
 function face0(){const c=$('hag');c.width=c.height=96;const x=c.getContext('2d'),old=g;g=x;at(46,150,.98,()=>witch({sit:1}));g=old}
@@ -309,11 +329,21 @@ let onOk,onAlt;
 function box(t,p,ok,f,alt,fa,cls=''){$('bt').textContent=t;$('bp').textContent=p;$('ok').textContent=ok;onOk=f;$('alt').hidden=!alt;$('alt').textContent=alt||'';onAlt=fa;$('box').className=cls;$('box').hidden=false;$('ok').focus({preventScroll:true})}
 $('ok').onclick=()=>{$('box').hidden=true;onOk()};$('alt').onclick=()=>{$('box').hidden=true;onAlt()};
 function home(){mode='title';run=true;gn=[];beams=[];bits=[];$('hud').hidden=$('boss').hidden=true;$('title').hidden=false;$('cont').hidden=!saved;$('cont').textContent=`Продовжити: рівень ${saved+1}`;$('play').className=saved?'':'go';paint('hare')}
-function start(i){$('skip').hidden=$('cap').hidden=true;lv=i;mode='ready';run=false;hp=HEALTH;gn=[];beams=[];bits=[];made=done=0;next=.4;wh=WITCH;rage=0;wp=0;tm=0;ptr=null;hurt=0;tilt=0;$('title').hidden=true;$('hud').hidden=false;paint(LV[i].k);hud();
+function start(i){$('skip').hidden=$('cap').hidden=true;lv=i;mode='ready';run=false;hp=maxHp=easy?EASY.health:HEALTH;HP.innerHTML='<i></i>'.repeat(maxHp);mt=0;gn=[];beams=[];bits=[];made=done=0;next=.4;wh=WITCH;rage=0;wp=0;tm=0;ptr=null;hurt=0;tilt=0;$('title').hidden=true;$('hud').hidden=false;paint(LV[i].k);hud();
   const L=LV[i],go=()=>{mode='intro';tm=0;run=true;tune([523,784],.12)};
   box(`Рівень ${i+1}. ${L.place}`,i==LAST?'У всіх друзів тепер є веселкова суперсила! Влучайте разом у відьму, щоб вона стала доброю.':`Відьма перетворила ${L.who} на камінь. ${L.hint||'Прожени злих гномиків!'}`,'Уперед!',go,'',null,'high')}
-$('play').onclick=()=>{store(0);story()};$('skip').onclick=()=>start(0);$('cont').onclick=()=>start(saved);
-$('snd').onclick=()=>{mute=!mute;$('wave').style.display=mute?'none':''};
+const fresh=()=>{store(0);story()};
+$('play').onclick=()=>saved?box('Почати спочатку?','Історія почнеться з першого рівня. Відкриті рівні залишаться.','Ні, назад',()=>{},'Так, нова гра',fresh):fresh();$('skip').onclick=()=>start(0);$('cont').onclick=()=>start(saved);
+const wave=()=>$('wave').style.display=mute?'none':'';wave();
+$('snd').onclick=()=>{mute=!mute;keep('veselka-mute',+mute);wave()};
+const easyText=()=>$('easy').textContent=`Легко: ${easy?'так':'ні'}`;easyText();
+$('easy').onclick=()=>{easy=!easy;keep('veselka-easy',+easy);easyText()};
+$('lv').onclick=()=>{
+  $('lvls').replaceChildren(...LV.map((L,i)=>{const b=document.createElement('button'),c=document.createElement('canvas'),old=g,won=i<top;
+    c.width=c.height=144;g=c.getContext('2d');at(72,136,.8,()=>i==LAST?witch(won?{good:1}:{}):animal(L.k,won?{happy:1}:{stone:1}));g=old;
+    b.append(c,`${i+1}. ${L.name||'Відьма'}`);b.disabled=i>top;b.onclick=()=>{$('map').close();$('box').hidden=true;start(i)};return b}));
+  $('map').showModal()};
+$('mx').onclick=()=>$('map').close();
 function pause(){if(!run||mode!='play'&&mode!='intro')return;run=false;ptr=null;box('Пауза','Веселка чекає на тебе.','Грати далі',()=>run=true,'На початок',home)}
 $('pause').onclick=pause;document.addEventListener('visibilitychange',()=>document.hidden&&pause());
 
@@ -354,6 +384,13 @@ const PARTY=[523,659,784,659,880,784,659,587,523,659,784,1047,988,784,880,784];
 function firework(x,y){burst(x,y,calm?16:46,370);tone(260,.28,'triangle',.08,1500);tune([1047,1319,1568],.06)}
 function confetti(){const n=calm?16:90;for(let i=0;i<n;i++){const v=(46+i*37%50)*S,y=(T*v+i*89)%(H+40)-20,x=(i*137.5)%W+Math.sin(T*1.6+i)*18*S;g.save();g.translate(x,y);g.rotate(T*(1+i%3)+i);g.scale(1,Math.cos(T*4+i));g.fillStyle=RB[i%6];if(i%4)g.fillRect(-5*S,-3*S,10*S,6*S);else{g.beginPath();g.arc(0,0,4.4*S,0,TAU);g.fill()}g.restore()}}
 
+/* ---------- музика під час рівня: 0 це пауза, бас грає раз на 8 кроків ---------- */
+const SONG=[[523,0,659,0,784,0,659,0,587,0,698,0,880,0,698,0,659,0,784,0,1047,0,784,0,698,587,494,587,523,0,0,0],[131,147,131,98]],
+ SPOOKY=[[440,0,523,0,659,0,523,0,494,0,415,0,494,0,415,0,440,0,523,0,659,0,880,0,831,659,494,415,440,0,0,0],[110,82,110,82]];
+let mt=0;
+function music(dt){const o=Math.floor(mt/.21),n=Math.floor((mt+=dt)/.21);if(n==o)return;const [a,b]=lv==LAST?SPOOKY:SONG,i=n%32;
+  if(a[i])tone(a[i],.3,'triangle',.03);if(i%8==0)tone(b[i/8],1.2,'sine',.07)}
+
 /* ---------- постріл веселкою ---------- */
 const hornTip=()=>({x0:CX+Math.sin(tilt)*150*S,y0:CY-150*S*Math.cos(tilt)});
 const friends=()=>FR.map(([k,x,y])=>({k,x:CX+x*S*spread(),y:CY+y*S}));
@@ -372,10 +409,10 @@ function shoot(x,y){
     if(wh<=0)win();else if(wh<=WITCH*(2-rage)/3){rage++;tune([330,262,196],.12);for(let i=0;i<3+rage;i++)spawn(i%2?'s':'n')}}
 }
 function turnGood(q,p){q.good=1;q.gx=p.x;q.gy=p.y;q.gs=p.s}
-function spawn(k){const side=Math.random()*2-1,K=KIND[k];made++;gn.push({t:0,a:Math.random()*3,k,x0:CX+side*Math.min(W/2-24*S,430*S),hp:K.hits,c:made%6,dir:side<0?-1:1,sp:K.speed/LV[lv].run*(.92+Math.random()*.16)})}
+function spawn(k){const side=Math.random()*2-1,K=KIND[k];made++;gn.push({t:0,a:Math.random()*3,k,x0:CX+side*Math.min(W/2-24*S,430*S),hp:K.hits,c:made%6,dir:side<0?-1:1,sp:K.speed/LV[lv].run/(easy?EASY.slow:1)*(.92+Math.random()*.16)})}
 function auto(){let b=null;for(const q of gn)if(!q.good&&!q.off&&(!b||q.t>b.t))b=q;
   if(lv==LAST&&(!b||b.t<.5))shoot(wx,wy-60*S);else if(b){const p=pos(b),m=b.k=='s'&&Math.random()<.4?90*S:0;shoot(p.x+m,p.y-45*p.s)}}
-function win(){mode='free';tm=0;ptr=null;gn.forEach(q=>{if(!q.good&&!q.off)turnGood(q,pos(q))});store(lv<LAST?lv+1:0)}
+function win(){mode='free';tm=0;ptr=null;gn.forEach(q=>{if(!q.good&&!q.off)turnGood(q,pos(q))});top=Math.max(top,lv+1);keep('veselka-top',top);store(lv<LAST?Math.max(saved,lv+1):0)}
 cv.addEventListener('pointerdown',e=>{if(mode=='end')return firework(e.clientX,e.clientY);ptr={x:e.clientX,y:e.clientY};shoot(ptr.x,ptr.y)});
 addEventListener('pointermove',e=>{if(ptr)ptr={x:e.clientX,y:e.clientY}});
 for(const n of['pointerup','pointercancel','blur'])addEventListener(n,()=>ptr=null);
@@ -391,6 +428,7 @@ function step(dt){
   if(mode!='free')wp+=dt*(1+rage*.45);
   wx=W/2+Math.sin(wp*.8)*Math.min(W*.31,330*S);wy=HOR+12*S+Math.sin(T*2.1)*12*S;
   if(!run)return;
+  if(mode=='play'||mode=='intro')music(dt);
   for(const q of gn){q.a+=dt;q.hit-=dt;if(q.good)q.gx+=q.dir*dt*190*S;else if(q.off)q.ga+=dt}
   gn=gn.filter(q=>q.good?q.gx>-60*S&&q.gx<W+60*S:!(q.off&&q.ga>.6));
   if(mode=='story'){const o=tm;tm+=dt;storyStep(o)}
@@ -399,7 +437,7 @@ function step(dt){
     const L=LV[lv];
     if(ptr)shoot(ptr.x,ptr.y);else if(keys.s&&cool<-.35)auto();
     if(mode!='play')return;
-    if(made<L.gnomes&&(next-=dt)<=0){const r=Math.random();next=L.every*(.7+Math.random()*.6);spawn(r<L.small?'s':r<L.small+L.big?'b':'n')}
+    if(made<L.gnomes&&(next-=dt)<=0){const r=Math.random();next=L.every*(easy?EASY.slow:1)*(.7+Math.random()*.6);spawn(r<L.small?'s':r<L.small+L.big?'b':'n')}
     for(const q of gn)if(!q.good&&!q.off){q.t+=q.sp*dt;if(q.t>=.93){q.off=1;q.ga=0;done++;hp--;hurt=.45;tone(240,.3,'sawtooth',.1,90);hud();
       if(hp<=0){run=false;ptr=null;box('Ой, гномики втомили кицю!','Нічого, Веселка відпочила й готова спробувати ще раз.','Ще раз',()=>start(lv),'На початок',home);return}}}
     if(lv<LAST&&done>=L.gnomes)win();
@@ -463,4 +501,4 @@ if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot();
 requestAnimationFrame(loop);
 }
 </script>
-<script>navigator.serviceWorker?.register('sw.js')</script></body></html>
+<script>navigator.serviceWorker?.register('sw.js').catch(()=>{})</script></body></html>

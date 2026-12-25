@@ -3,7 +3,7 @@ const CACHE = 'veselka';
 
 self.addEventListener('install', e => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'])));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'manifest.webmanifest', 'font-cyrillic.woff2', 'font-latin.woff2', 'icon-192.png', 'icon-512.png'])));
 });
 
 self.addEventListener('activate', e => e.waitUntil(clients.claim()));
@@ -16,6 +16,5 @@ self.addEventListener('fetch', e => {
     return r;
   });
   e.waitUntil(fresh.catch(() => {}));
-  // ignoreSearch only for pages: font URLs differ by their query
   e.respondWith(caches.match(e.request, { ignoreSearch: e.request.mode === 'navigate' }).then(hit => hit || fresh));
 });
