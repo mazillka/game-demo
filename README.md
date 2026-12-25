@@ -26,7 +26,7 @@ bash tests/run.sh
 
 This needs Chrome and Python. The same tests run on GitHub after every push.
 
-Pushing to `main` publishes the site straight away, even if the tests fail, so run them first.
+Pushing to `main` updates the site only if every test passes. If one fails, players keep the previous version.
 
 ## Changing levels
 
