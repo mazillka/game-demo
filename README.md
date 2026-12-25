@@ -1,39 +1,84 @@
-# Ігри для дітей (Games for children)
+<p align="center"><a href="https://mazillka.github.io/game-demo/"><img src="shots/cover.jpg" alt="Ігри для малят: зайчик, лисеня, кротик Зорик, єнот і ведмедик на галявині під веселкою" width="820"></a></p>
 
-Безкоштовні ігри українською (є й англійська): «Зорик-копач», «Гараж Гайки», «Лазня Бульки», «Жаб’ячий хор», «Зоряний світлячок», «Дивопарасолька», «Лісовий маляр», «Що за чим?». Без реклами, програти не можна.
+<h1 align="center">Ігри для малят</h1>
 
-Free browser games in Ukrainian and English: digging, building cars, washing animals, singing, joining stars, flying with an umbrella, painting, putting pictures in order, hide-and-seek, looking after a chick, finding flowers, launching a rocket and making a garland. No ads, and you cannot lose.
+<p align="center">
+19 безкоштовних ігор для дітей 3–8 років. Українською, без реклами, програти не можна.<br>
+<i>19 free browser games for children aged 3 to 8, in Ukrainian and English. No ads, and nobody loses.</i>
+</p>
 
-**Play:** https://mazillka.github.io/game-demo/ (it can be installed on a phone and works offline)
+<p align="center"><a href="https://mazillka.github.io/game-demo/"><b>▶ Грати · Play</b></a></p>
 
-## Files
+<p align="center">
+<img src="shots/1.webp" width="24%" alt="Головна сторінка: ігри плитками">
+<img src="shots/9.webp" width="24%" alt="Веселкові рятівники: лисеня розвеселяє хмаринки">
+<img src="shots/5.webp" width="24%" alt="Казки Зорика: зірки під землею">
+<img src="shots/6.webp" width="24%" alt="Одягни звірят: поросятко в дощовику">
+</p>
+<p align="center">
+<img src="shots/2.webp" width="24%" alt="Картки: вікторина з чотирма комахами">
+<img src="shots/7.webp" width="24%" alt="Пазл: ракета зі шматочків">
+<img src="shots/8.webp" width="24%" alt="Чиста кімната: речі треба розкласти по місцях">
+<img src="shots/3.webp" width="24%" alt="Гараж Гайки">
+</p>
 
-- `index.html`: the page where a player picks a game, with `games/`. `zoryk/`: Zoryk the Digger. `garage/`: Nutty's Garage. `wash/`, `choir/`, `stars/`, `umbrella/`, `paint/`, `order/`, `hide/`, `nanny/`, `flower/`, `rocket/`, `garland/`: eleven small games built on `shared/levels.js`.
-- `kitty.html`, `style.css`, `js/`: an older game, hidden for now: nothing links to it. Its files share their names and load in the order listed in `kitty.html`. Difficulty numbers are in `js/settings.js`, under `НАЛАШТУВАННЯ`.
-- `shared/`: what the pages have in common: `common.js` (saving, language, sound, play time), `learn.js` (letters, numbers, colours, difficulty), `parents.js` (settings for parents), `base.js` (drawing, windows, title), `lesson.js` (learning modes), `levels.js` (level flow of the six small games).
-- `AGENTS.md`, `CLAUDE.md`, `.claude/skills/`: instructions for AI agents.
-- `inline.py`: joins everything into one page. GitHub runs it before publishing, so a phone never mixes files of two versions. You do not need it to run the game.
-- `sw.js`: offline support. `manifest.webmanifest`: install settings.
-- `tests/`: plays every level and checks saves, heroes, outfits, stickers, the house, two-player, endless and learning modes, the progress code, the certificate, English, all the other games and the main page. `speed.js` measures how heavy each screen is; run it in the page.
+## Чому це зручно батькам
 
-## Run it
+- **Без реклами, покупок і реєстрації.** Нічого не надсилається з телефона.
+- **Працює без інтернету** після першого відкриття. Можна встановити на телефон, як застосунок.
+- **Помилка нічого не псує:** запитання просто повторюється.
+- **Для дорослих** (шестірню треба тримати 3 секунди): час гри на день, успіхи дитини, читання вголос, запис вашого голосу, українська чи англійська.
+
+## Ігри
+
+| | Гра | Що робить дитина |
+|---|---|---|
+| <img src="zoryk/icon.svg" width="44" alt=""> | [Зорик-копач](https://mazillka.github.io/game-demo/zoryk/) | Копай ходи, шукай загублене, поливай квіти |
+| <img src="garage/icon.svg" width="44" alt=""> | [Гараж Гайки](https://mazillka.github.io/game-demo/garage/) | Склади машинку, пофарбуй і поїхали |
+| <img src="rainbow/icon.svg" width="44" alt=""> | [Веселкові рятівники](https://mazillka.github.io/game-demo/rainbow/) | Розвеселяй хмаринки веселкою й рятуй друзів |
+| <img src="tales/icon.svg" width="44" alt=""> | [Казки Зорика](https://mazillka.github.io/game-demo/tales/) | Шість історій із малюнками |
+| <img src="cards/icon.svg" width="44" alt=""> | [Картки](https://mazillka.github.io/game-demo/cards/) | Тварини, комахи, речі, кольори, цифри й фігури |
+| <img src="puzzle/icon.svg" width="44" alt=""> | [Пазл](https://mazillka.github.io/game-demo/puzzle/) | Склади картинку зі шматочків |
+| <img src="tidy/icon.svg" width="44" alt=""> | [Чиста кімната](https://mazillka.github.io/game-demo/tidy/) | Розклади речі по місцях і витри плями |
+| <img src="dress/icon.svg" width="44" alt=""> | [Одягни звірят](https://mazillka.github.io/game-demo/dress/) | Добери одяг до снігу, дощу, моря і свята |
+| <img src="wash/icon.svg" width="44" alt=""> | [Лазня Бульки](https://mazillka.github.io/game-demo/wash/) | Намиль, сполосни й витри замурзаних звірят |
+| <img src="choir/icon.svg" width="44" alt=""> | [Жаб’ячий хор](https://mazillka.github.io/game-demo/choir/) | Послухай пісеньку й повтори за жабками |
+| <img src="stars/icon.svg" width="44" alt=""> | [Зоряний світлячок](https://mazillka.github.io/game-demo/stars/) | З’єднуй зірки за числами й оживляй малюнки |
+| <img src="umbrella/icon.svg" width="44" alt=""> | [Дивопарасолька](https://mazillka.github.io/game-demo/umbrella/) | Лети, пливи й лови все потрібне |
+| <img src="paint/icon.svg" width="44" alt=""> | [Лісовий маляр](https://mazillka.github.io/game-demo/paint/) | Вибирай фарбу й розмальовуй друзів |
+| <img src="order/icon.svg" width="44" alt=""> | [Що за чим?](https://mazillka.github.io/game-demo/order/) | Склади картинки по порядку |
+| <img src="hide/icon.svg" width="44" alt=""> | [Хованки](https://mazillka.github.io/game-demo/hide/) | Знайди друзів, що поховалися |
+| <img src="nanny/icon.svg" width="44" alt=""> | [Няня для пташеняти](https://mazillka.github.io/game-demo/nanny/) | Годуй, грій і навчи пташеня літати |
+| <img src="flower/icon.svg" width="44" alt=""> | [Ліки для мишки](https://mazillka.github.io/game-demo/flower/) | Знайди таку саму квітку, як на малюнку |
+| <img src="rocket/icon.svg" width="44" alt=""> | [Ракета на старт](https://mazillka.github.io/game-demo/rocket/) | Порахуй зірочки й запусти ракету |
+| <img src="garland/icon.svg" width="44" alt=""> | [Святкова гірлянда](https://mazillka.github.io/game-demo/garland/) | Продовж візерунок і засвіти ялинку |
+
+## For developers
+
+Plain HTML, CSS and JavaScript on canvas: no libraries, no build step. All heroes, stories, drawings and sounds are our own.
 
 ```
 python -m http.server 8123
 ```
 
-Then open http://localhost:8123.
-
-## Test it
+Then open http://localhost:8123. To test (needs Chrome and Python; GitHub runs the same tests after every push):
 
 ```
 bash tests/run.sh
 ```
 
-This needs Chrome and Python. The same tests run on GitHub after every push.
-
 Pushing to `main` updates the site only if every test passes. If one fails, players keep the previous version.
 
-## Changing levels
+| Path | What |
+|---|---|
+| `index.html`, `games/` | the main page and the settings for parents |
+| `zoryk/`, `garage/` | the two big games with learning modes |
+| the other game folders | seventeen small games on `shared/levels.js` |
+| `shared/` | drawing, animals, pictures, saving, sound, language, speech |
+| `sw.js`, `manifest.webmanifest` | offline copy and installing |
+| `inline.py` | joins each page into one file, so a phone never mixes two versions |
+| `kitty.html`, `style.css`, `js/` | an older game, hidden for now |
+| `tests/` | plays every level of every game; `speed.js` measures how heavy each screen is |
+| `AGENTS.md`, `.claude/skills/` | instructions for AI agents |
 
-Saved progress stores level numbers. If you add, remove or reorder levels, convert old saves too: see `veselka-v` in `js/`.
+Saved progress stores level numbers, so do not reorder levels. What has changed: [CHANGELOG.md](CHANGELOG.md).
