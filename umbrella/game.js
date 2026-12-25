@@ -332,11 +332,11 @@ function scene() {
   at(px, y, S, () => hero(way), tilt);
   // скільки вже спіймано
   const u = Math.min(1, W / 380) * U,
-    w = 34 * u;
+    w = Math.min(34 * u, (W - 190 * U) / L.n); // між кнопками «додому» і «звук»
   P(`M${W / 2 - (L.n * w) / 2 - 8 * u} ${34 * u} L${W / 2 + (L.n * w) / 2 + 8 * u} ${34 * u}`, null, '#fff8ea', 44 * u);
   for (let i = 0; i < L.n; i++) {
     g.globalAlpha = i < got ? 1 : 0.25;
-    at(W / 2 + (i - (L.n - 1) / 2) * w, 34 * u, 0.5 * u, THING[L.want]);
+    at(W / 2 + (i - (L.n - 1) / 2) * w, 34 * u, Math.min(0.5 * u, w / 62), THING[L.want]);
   }
   g.globalAlpha = 1;
   if (mode == 'play' && !finger && (!used || idle > 6))

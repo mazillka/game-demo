@@ -252,11 +252,12 @@ function scene() {
   }
   const L = lvl(),
     joy = mode == 'joy',
-    u = Math.min(1, W / 360) * U;
+    gap = Math.min(54 * U, (W - 136 * U) / L.who.length), // між кнопками «додому» і «звук»
+    u = Math.min(1, W / 360, gap / 50 / U) * U;
   land(L.bg);
   // кого шукаємо
   L.who.forEach((k, i) => {
-    const x = W / 2 + (i - (L.who.length - 1) / 2) * 54 * u,
+    const x = W / 2 + (i - (L.who.length - 1) / 2) * gap,
       seen = spots.some((s) => s.found && s.who == k);
     E(x, 40 * u, 25 * u, 25 * u, seen ? '#ffe9a0' : '#fff8ea');
     g.globalAlpha = seen ? 1 : 0.55;
