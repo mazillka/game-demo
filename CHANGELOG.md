@@ -67,6 +67,8 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **“Without End”** in Runaway Letters, the Sorter, Picture Cards, the Jigsaw, Add and Take Away and Fishing: tasks follow one another without stopping. It gives no stickers, and daily play time still applies.
 - **A livelier Endless Road:** puddles splash, friends wave, and the road runs over bridges and through tunnels.
 - **Moving progress to another phone:** grown-ups save levels, stickers and recordings to one file and add it on the other phone. Finished levels from both phones add up.
+- **Livelier heroes:** animals, Zoryk, his friends and Nutty breathe and blink, windows pop in, the Play button calls the child, and touching a title scatters confetti. A phone set to reduce motion keeps still.
+- **Fairer counting:** in Add and Take Away the right answer can be on any button, and in “Without End” mistakes in one task no longer make all later ones easier.
 - **Settings in four groups:** child, sound and voice, phone and TV, about the games.
 - **Cars instead of level numbers** in the garage, so a child finds a favourite by its picture.
 - **TV mode:** settings explain how to show the phone on a TV through Chromecast or AirPlay. In this mode every game goes sideways on the full screen after the first touch, and the screen stays lit.
@@ -155,8 +157,9 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
+- Pages of all games share one template, and picture styles are described in one table. The main page became 40% smaller.
 - The code is split into readable files under `js/`; GitHub joins them into one page for players.
-- There are 621 automatic tests and a README. The site updates only when every test passes.
+- There are 625 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 

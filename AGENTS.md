@@ -24,7 +24,9 @@ Free browser games for young children (about 3 to 8), played mostly on phones. L
 | `wash/`, `choir/`, `stars/`, `umbrella/`, `paint/`, `order/`, `hide/`, `nanny/`, `flower/`, `rocket/`, `garland/`, `cards/`, `puzzle/`, `tidy/`, `dress/`, `tales/`, `rainbow/`, `ark/`, `bible/`, `piano/`, `sorter/`, `words/`, `trace/`, `sums/`, `fishing/` | small games on `shared/levels.js`: `game.js` holds levels, input and drawing |
 | `shared/common.js` | saving, language, sound, voice, play time, button size |
 | `shared/learn.js` | letters, numbers, colours, difficulty steps, recordings; every page uses it |
+| `shared/page.js` | the page template of every game: canvas, buttons, title, windows; a game adds only its own parts to its `index.html` |
 | `shared/base.js` | canvas drawing, cards, title screen, main loop |
+| `shared/looks.js` | the picture styles chosen in the settings |
 | `shared/levels.js` | title → request → play → thank you, saving, keys; used by the small games |
 | `shared/pics.js` | 132 named pictures by topic (`SETS`): cards, jigsaw, tidy room |
 | `shared/mole.js` | Zoryk and his friends, for the digging game and the tales |
@@ -48,7 +50,9 @@ There is no build step for local work: `python -m http.server 8123`.
 - Comments are in Ukrainian and say why, not what.
 - Format changed files: `npx prettier --write --print-width 130 --single-quote <files>`. Leave `tests/test.html` as it is.
 - Animals are stickers: wrap a new one in `sticker(draw, line)` from `shared/base.js`; it adds the white edge and the dark outline. The same wrapper draws the other fifteen styles (`veselka-look`), so draw only with `E` and `P` inside it.
-- A new flat style is a tile and a line in `FLAT` (`shared/base.js`), a name in `LOOKS` (`games/games.js`), a button in `index.html` and a sample in `games/look/`.
+- A new flat style is a row in `FLAT` (`shared/looks.js`), a name in `LOOKS` (`games/games.js` and `sw.js`) and a sample in `games/look/`.
+- Wrap a hero in `living(seed, draw)` so it breathes and blinks. Every animation must stop when `calm` is true (or in CSS under `prefers-reduced-motion: no-preference`).
+- Keep code simple: repeated markup goes into a template, repeated functions into a table of data.
 - `LEVELS.endless(n)` gives a game on `shared/levels.js` its endless mode; it must return a level like the others.
 - Sizes on the canvas come from the screen (`C`, `Z`); fixed ones are multiplied by `U`, so "Desktop site" mode stays readable.
 

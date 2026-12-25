@@ -14,7 +14,7 @@ One commit is one thing a parent or a developer could name: a new game, a fix, a
 ## 2. Group and order
 
 1. Shared code that others need (`shared/`), with its tests.
-2. Each new game alone, with everything that connects it: its folder, `index.html`, `games/games.js`, `sw.js`, `tests/run.sh`, `tests/test.html`, `.github/workflows/test.yml`, `README.md`, `AGENTS.md`, `CHANGELOG.md`. A game missing from one of these lists breaks the tests or does not work offline.
+2. Each new game alone, with everything that connects it: its folder, `index.html`, `games/games.js`, `sw.js`, `tests/test.html`, `README.md`, `AGENTS.md`, `CHANGELOG.md`. A game missing from one of these lists breaks the tests or does not work offline.
 3. Fixes: one problem per commit, with its test.
 4. Skills and notes for agents.
 

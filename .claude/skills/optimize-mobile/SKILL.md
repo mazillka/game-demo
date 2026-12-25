@@ -51,7 +51,7 @@ Follow `check-game`. Also:
 
 - `python inline.py <page> | wc -c`: Kitty is about 336 KB, the others under 70 KB each. Explain any jump.
 - Pictures are `.webp` or `.svg`. No libraries, no outside addresses.
-- A new page goes into `PAGES` in `sw.js`, `tests/run.sh` and `.github/workflows/test.yml`, or it will not work offline.
+- A new page goes into `PAGES` in `sw.js`, or it will not work offline.
 
 ## 5. Finish
 

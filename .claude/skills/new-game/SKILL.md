@@ -19,7 +19,7 @@ Make a folder with `index.html`, `game.js` and `icon.svg`.
 
 **A small game with levels** (the usual case): copy `order/`. `shared/levels.js` does the title, request, joy, thank-you card, saving and play time. `game.js` gives it `REST`, `LEVELS` (`name`, `ask`, `end`, each in Ukrainian and English), `start(i)`, `place()`, `play(dt)`, `scene()`, `portrait(i, done)`, `look()` (what tests can see), calls `win()`, and ends with `keys(...)`, `titled(...)`, `levels('folder')`. Add how a finger plays it to `PLAY` in `six()` in `tests/test.html`.
 
-**Something bigger:** copy the page from `garage/index.html`: it has the canvas, title, card and buttons that the shared scripts expect.
+**Something bigger:** copy the page from `fishing/index.html`: `shared/page.js` adds the canvas, title, card and buttons. Tests and publishing find every folder with a `game.js` by themselves.
 
 In that case `game.js` must define `home()`, `step(dt)`, `draw()` and `resize()`, and call `run()` last. Take the rest from `shared/base.js`:
 
@@ -37,7 +37,6 @@ A learning mode is a `lesson.js` like `garage/lesson.js`, on top of `shared/less
 - the `og:` lines in its page and a picture 1200×630 in `shots/og/`
 - recorded voices: the tests list the sentences missing from `voice/*.bin`; tell the user if they cannot be recorded
 - `PAGES` in `sw.js`
-- the lists in `tests/run.sh` and `.github/workflows/test.yml`
 - `README.md`, `AGENTS.md`, `CHANGELOG.md`
 
 Take a picture for the README and the install window at 540×1170 if the game is worth showing (`shots/`), and add a row to the table of games in `README.md`.

@@ -47,5 +47,5 @@ Add a check to `tests/test.html`, then use the `check-game` skill. Publish with 
 - **Zoryk** (`zoryk/game.js`): a level is one entry in `LEVELS`. Add it at the end, because the save `zoryk` stores level numbers.
 - **Garage** (`garage/game.js`): a car is one entry in `CARS`, also at the end. A new kind of part needs a drawing in `PART` and a name in `PARTS`.
 - **Letters, numbers, colours** for all games: `shared/learn.js`. Lessons of the two new games: `shared/lesson.js`.
-- **A whole new game**: its own folder with `index.html`, `game.js`, `icon.svg`, using `shared/base.css` and `shared/base.js`. Then a card in `index.html`, a line in `games/games.js`, and the page in `sw.js`, `tests/run.sh` and `.github/workflows/test.yml`. If the number of levels or cars changes, change it in `STAGES` in `shared/common.js` too. Changed sentences need a new recording in `voice/`; the tests name them.
+- **A whole new game**: its own folder with `index.html`, `game.js`, `icon.svg`, using `shared/base.css` and `shared/base.js`. Then a card in `index.html`, a line in `games/games.js`, and the page in `sw.js`. If the number of levels or cars changes, change it in `STAGES` in `shared/common.js` too. Changed sentences need a new recording in `voice/`; the tests name them.
 - Heroes, stories and drawings are our own. Do not copy characters or plots from cartoons.
