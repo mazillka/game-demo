@@ -18,11 +18,13 @@ Free browser games for young children (about 3 to 8), played mostly on phones. L
 |---|---|
 | `index.html`, `games/` | main page: choose a game, settings for parents |
 | `zoryk/`, `garage/` | the games: `game.js` is the game, `lesson.js` its learning mode |
-| `wash/`, `choir/`, `stars/`, `umbrella/`, `paint/`, `order/`, `hide/`, `nanny/`, `flower/`, `rocket/`, `garland/` | small games on `shared/levels.js`: `game.js` holds levels, input and drawing |
+| `wash/`, `choir/`, `stars/`, `umbrella/`, `paint/`, `order/`, `hide/`, `nanny/`, `flower/`, `rocket/`, `garland/`, `cards/`, `puzzle/`, `tidy/`, `dress/`, `tales/`, `rainbow/` | small games on `shared/levels.js`: `game.js` holds levels, input and drawing |
 | `shared/common.js` | saving, language, sound, voice, play time, button size |
 | `shared/learn.js` | letters, numbers, colours, difficulty steps, recordings; every page uses it |
 | `shared/base.js` | canvas drawing, cards, title screen, main loop |
 | `shared/levels.js` | title → request → play → thank you, saving, keys; used by the small games |
+| `shared/pics.js` | 132 named pictures by topic (`SETS`): cards, jigsaw, tidy room |
+| `shared/mole.js` | Zoryk and his friends, for the digging game and the tales |
 | `shared/pets.js` | animals shared by several games: `beast('fox', joy, bow)` |
 | `shared/lesson.js` | questions of the learning modes |
 | `shared/parents.js`, `parents.css` | progress, play time, reading aloud, recording |
@@ -47,4 +49,4 @@ There is no build step for local work: `python -m http.server 8123`.
 3. Update `CHANGELOG.md` in plain words.
 4. Pushing to `main` publishes the site, so push only when asked.
 
-Skills with the details are in `.claude/skills/`: `check-game`, `publish-game`, `add-to-game`, `new-game`, `phone-screenshot`, `hide-or-show-game`, `optimize-mobile`.
+Skills with the details are in `.claude/skills/`: `check-game`, `publish-game`, `add-to-game`, `new-game`, `phone-screenshot`, `hide-or-show-game`, `optimize-mobile`, `separate-commits`.

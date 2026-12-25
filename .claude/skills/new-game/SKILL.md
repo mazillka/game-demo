@@ -38,6 +38,8 @@ A learning mode is a `lesson.js` like `garage/lesson.js`, on top of `shared/less
 - the lists in `tests/run.sh` and `.github/workflows/test.yml`
 - `README.md`, `AGENTS.md`, `CHANGELOG.md`
 
+Take a picture for the README and the install window at 540×1170 if the game is worth showing (`shots/`), and add a row to the table of games in `README.md`.
+
 ## 4. Check it
 
 Put a small object on `window` (like `window.garage`) so tests can play. Test every level with real pointer events, a damaged save, keyboard play and English. Then follow `check-game` and `optimize-mobile`. A pause of 5 seconds or more should show the child a hint.

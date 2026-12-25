@@ -22,7 +22,7 @@ Pushing to `main` publishes to https://mazillka.github.io/game-demo/, so push on
    ```
    curl -s "https://mazillka.github.io/game-demo/?c=$RANDOM" | tr -d '\r' | cmp - <(python inline.py | tr -d '\r')
    ```
-   Do the same for `kitty.html`, `zoryk/` and `garage/`: `…/zoryk/` against `python inline.py zoryk/index.html`.
+   Do the same for `kitty.html` and every game folder: `…/zoryk/` against `python inline.py zoryk/index.html`. `sw.js` on the site ends with the commit id: that line makes phones refresh the offline copy.
 6. Open the live page in a fresh browser profile, start a level, and check for errors. A browser that has visited before may show the previous version once, because the game works offline.
 
 Tell the user what was not checked. The tests do not cover a real phone, a real microphone or an iPhone.
