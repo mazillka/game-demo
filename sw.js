@@ -2,18 +2,19 @@
 // Everything else comes from the cache and is refreshed in the background.
 const CACHE = 'veselka';
 const HOME = new URL('./', location).pathname;
+const PAGES = [HOME, ...['games/', 'zoryk/', 'garage/'].map(p => HOME + p)];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'manifest.webmanifest', 'font-cyrillic.woff2', 'font-latin.woff2', 'icon-192.png', 'icon-512.png'])));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll([...PAGES, 'manifest.webmanifest', 'font-cyrillic.woff2', 'font-latin.woff2', 'icon-192.png', 'icon-512.png'])));
 });
 
 self.addEventListener('activate', e => e.waitUntil(clients.claim()));
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || !e.request.url.startsWith('http')) return;
-  const page = e.request.mode === 'navigate' && [HOME, HOME + 'index.html'].includes(new URL(e.request.url).pathname);
-  const key = page ? HOME : e.request;
+  const page = e.request.mode === 'navigate' && PAGES.find(p => [p, p + 'index.html'].includes(new URL(e.request.url).pathname));
+  const key = page || e.request;
   const fresh = fetch(e.request, page ? { cache: 'no-cache' } : {}).then(async r => {
     if (r.ok) await (await caches.open(CACHE)).put(key, r.clone());
     return r;

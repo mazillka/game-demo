@@ -1106,3 +1106,17 @@ dialog::backdrop {
 #fs:empty {
   display: none;
 }
+#hub {
+  position: fixed;
+  top: calc(76px + var(--st));
+  left: calc(12px + var(--sl));
+  padding: 6px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: var(--paper);
+}
+#hub svg {
+  display: block;
+  width: 36px;
+  height: 36px;
+}

@@ -494,6 +494,7 @@ function texts() {
   $('pt').textContent = tr('Прикрась дім', 'Decorate the house');
   for (const [i, uk, en] of [
     ['gear', 'Налаштування', 'Settings'],
+    ['hub', 'Усі ігри', 'All games'],
     ['snd', 'Звук', 'Sound'],
     ['pause', 'Пауза', 'Pause'],
     ['c', 'Поле гри', 'Game field'],

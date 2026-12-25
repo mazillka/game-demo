@@ -1,38 +1,4 @@
 /* ---------- вчимося: знайди гномика з потрібною літерою чи числом; програти не можна, поспішати не треба ---------- */
-const HUES = {
-  '#e8283c': ['червоний', 'red'],
-  '#ffdd1f': ['жовтий', 'yellow'],
-  '#2257e0': ['синій', 'blue'],
-  '#35b44a': ['зелений', 'green'],
-  '#ff8c1a': ['оранжевий', 'orange'],
-  '#8a3fd1': ['фіолетовий', 'purple'],
-  '#ff8fc4': ['рожевий', 'pink'],
-  '#8a5230': ['коричневий', 'brown'],
-  '#26222b': ['чорний', 'black'],
-  '#ffffff': ['білий', 'white'],
-};
-const named = (s) => (HUES[s] ? tr(...HUES[s]) : s);
-// від найлегших до найважчих; на кожній із 6 сходинок відкрито стільки перших, скільки каже SIZES
-const LETTERS = () => [...(eng ? 'AOMTSIPNCDEHLRBGUFWKYVJXZQ' : 'АОМУТНІСКИЛРВДПБЕЗГЧЙХЖШЯЮЄЇЦЩФҐ')],
-  TENS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
-const SIZES = {
-    abc: [5, 9, 14, 20, 26, 99],
-    num: [3, 5, 6, 8, 9, 10],
-    cnt: [3, 5, 6, 8, 9, 10],
-    sum: [4, 5, 6, 8, 9, 10],
-    hue: [3, 4, 5, 7, 8, 10],
-    first: [4, 5, 6, 8, 9, 11],
-  },
-  STEPS = 6;
-let steps = {};
-try {
-  steps = JSON.parse(localStorage.getItem('veselka-steps')) || {};
-} catch {}
-const stepOf = (k) => Math.max(0, Math.min(STEPS - 1, steps[k] | 0)),
-  setStep = (k, n) => {
-    steps[k] = Math.max(0, Math.min(STEPS - 1, n));
-    keep('veselka-steps', JSON.stringify(steps));
-  };
 const everything = (k) =>
     k == 'hue' ? Object.keys(HUES) : k == 'first' ? HERO.slice(1) : /num|cnt|sum/.test(k) ? TENS : LETTERS(),
   opened = (k) => everything(k).slice(0, SIZES[k][stepOf(k)]);
@@ -69,11 +35,7 @@ const word = (k) =>
 let task = '',
   plus = 0,
   slipped = false,
-  clean = 0,
-  known = {};
-try {
-  known = JSON.parse(localStorage.getItem('veselka-learn')) || {};
-} catch {}
+  clean = 0;
 // те, в чому дитина помиляється, випадає частіше (до 8 разів), а добре знайоме рідше (до 4 разів)
 const level = (k) => Math.max(-2, Math.min(3, +known[learn + k] || 0)),
   grade = (n) => {

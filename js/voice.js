@@ -21,21 +21,6 @@ const VOICES = [
   () => HERO.slice(1).map((k) => ['word' + k, word(k), word(k)]),
 ];
 let group = 0;
-const clipStore = (m, f) =>
-  new Promise((ok, no) => {
-    const r = indexedDB.open('veselka', 1);
-    r.onupgradeneeded = () => r.result.createObjectStore('clips');
-    r.onerror = no;
-    r.onsuccess = () => {
-      const t = r.result.transaction('clips', m),
-        q = f(t.objectStore('clips'));
-      t.oncomplete = () => {
-        r.result.close();
-        ok(q.result);
-      };
-      t.onerror = t.onabort = no;
-    };
-  });
 // записи у файл і назад: { veselka: 1, clips: { ключ: data-адреса } }
 const fileText = () => {
   $('fsave').textContent = tr('Зберегти записи у файл', 'Save recordings to a file');

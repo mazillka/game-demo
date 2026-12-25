@@ -11,7 +11,17 @@ Everything that differs between the original `Киця Веселка v2.html` a
 | Bosses | Witch | Witch and Gnome King |
 | Languages | Ukrainian | Ukrainian and English |
 | Works offline / installs as an app | No | Yes |
-| Game file | 175 KB | 335 KB |
+| Games | 1 | 3, with a page to choose from |
+| Game file | 175 KB | 336 KB, and under 70 KB for each new game |
+
+## New games
+
+All open from one page, `games/`, which also shows progress. Heroes, stories and drawings are original.
+
+- **Zoryk the Digger:** a star-nosed mole digs tunnels, finds lost things for friends and leads water to flowers. 8 levels, a hidden treasure in each.
+- **Nutty's Garage:** a hedgehog mechanic builds 6 cars out of vegetables and fruit. Drag the parts, pick a paint, then drive and hop for apples.
+- **Learning in both:** letters and colours in both games, numbers with Zoryk, counting apples with Nutty. Difficulty and what the child knows are shared with Kitty and appear on her page for parents. Recordings of your own voice work too.
+- You cannot lose in either. Language, sound and the daily play limit are shared.
 
 ## New in the game
 
@@ -91,7 +101,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
 - The code is split into readable files under `js/`; GitHub joins them into one page for players.
-- There are 187 automatic tests and a README. The site updates only when every test passes.
+- There are 249 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 
