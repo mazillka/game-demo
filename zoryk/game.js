@@ -234,42 +234,6 @@ let OX, OY, back, safeTop; // C це розмір клітинки
 const cx = (x) => OX + (x + 0.5) * C,
   cy = (r) => OY + (r + 0.5) * C;
 
-// Зорик: зірчастий ніс, каска з ліхтариком, шарф у цятку, великі лапи; дивиться праворуч
-function zoryk(t = 0, dig = 0) {
-  const w = calm ? 0 : Math.sin(t * 16) * dig;
-  E(-42, 12, 10, 5, '#ff9fb2', -0.5);
-  E(-20, 36, 13, 7, '#f7c08a');
-  E(-4, 8, 41, 31, '#5f66b3');
-  E(4, 18, 27, 18, '#a7abdf');
-  E(20, -9, 26, 24, '#737ac6');
-  P('M-2 8 Q18 24 40 10 L42 18 Q18 34 -5 18Z', '#ff8a3d');
-  P('M0 12 L-14 34 L0 32Z', '#ff8a3d');
-  for (const x of [8, 20, 32]) E(x, 18, 2.6, 2.6, '#fff8ea');
-  E(40, -3, 12, 9, '#8d93d8');
-  for (let i = 0; i < 8; i++) {
-    const a = (i * TAU) / 8 + (calm ? 0 : Math.sin(t * 5) * 0.12);
-    E(52 + Math.cos(a) * 7, -4 + Math.sin(a) * 8, 5, 2.8, '#ff6f91', a);
-  }
-  E(52, -4, 4.5, 4.5, '#ffd0da');
-  eye(29, -11, 4.6);
-  E(18, 2, 5, 3.4, '#ff9fb299');
-  P('M-6 -18 Q-4 -46 20 -46 Q44 -44 46 -20Z', '#ffd23f');
-  P('M-10 -18 L52 -20', null, '#f0a91b', 6);
-  E(40, -31, 9, 9, '#f0a91b');
-  E(42, -31, 6, 6, '#fffbe0');
-  at(
-    24,
-    27 + w * 5,
-    1,
-    () => {
-      E(0, 0, 15, 10, '#f7c08a');
-      for (const y of [-6, 0, 6]) E(16, y, 6, 2.6, '#fff8ea');
-    },
-    w * 0.5,
-  );
-}
-zoryk = sticker(zoryk, 3);
-
 // друзі стоять на траві: ноги в точці 0,0
 const petals = (y, c, mid, up) => {
   P(`M0 0 Q${up ? 0 : 16} ${y / 2} ${up ? 0 : 26} ${y}`, null, '#3f9b57', 8);
@@ -305,75 +269,6 @@ const PLANT = {
     ['#6fb6ff', '#fff0c9'],
   ],
 };
-const FRIEND = {
-  ladybug(ok) {
-    for (const x of [-26, 0, 26]) P(`M${x} -8 L${x - 4} 0`, null, INK, 6);
-    P('M-46 -8 Q-44 -62 0 -64 Q44 -62 46 -8Z', '#ef4b45');
-    P('M0 -64 L0 -8', null, '#b8322f', 4);
-    E(50, -24, 19, 18, INK);
-    E(56, -27, 6, 7, '#fff');
-    E(58, -26, 3, 4, INK);
-    P('M54 -40 Q60 -56 70 -54 M46 -42 Q46 -58 54 -62', null, INK, 4);
-    if (ok)
-      for (const [x, y] of [
-        [-24, -30],
-        [-8, -48],
-        [18, -34],
-        [24, -16],
-        [-10, -18],
-      ])
-        E(x, y, 7, 7, INK);
-  },
-  snail(ok) {
-    P('M-48 0 Q-50 -16 -20 -16 L30 -16 Q38 -52 52 -50 Q66 -46 58 -20 Q54 0 34 0Z', '#f3cf8e');
-    E(-8, -40, 34, 32, '#5aa9a0');
-    P('M-8 -40 Q4 -50 10 -36 Q10 -18 -10 -18 Q-32 -22 -28 -46 Q-20 -62 0 -60', null, '#d8f1e6', 5);
-    P('M50 -50 L46 -66 M58 -48 L64 -64', null, '#f3cf8e', 5);
-    eye(46, -67, 5);
-    eye(65, -65, 5);
-    P('M50 -30 Q55 -25 60 -31', null, INK, 3);
-    if (ok) {
-      at(55, -72, 0.6, () => THING.hat());
-      at(24, -8, 0.55, () => THING.boot());
-      at(-14, -96, 1, () => THING.umbrella());
-    }
-  },
-  cricket(ok) {
-    P('M-30 -26 L-52 -62 L-60 0 M-8 -20 L-14 0 M20 -20 L24 0', null, '#3f8f4c', 7);
-    E(-4, -30, 40, 17, '#6cc268', -0.1);
-    E(-14, -36, 32, 9, '#a7e08f', -0.1);
-    E(38, -46, 19, 18, '#6cc268');
-    eye(44, -49, 5.5);
-    P('M40 -36 Q46 -31 52 -37 M34 -62 Q30 -90 10 -92 M44 -63 Q52 -90 72 -88', null, '#2f6b3b', 3.5);
-    if (ok)
-      for (const [i, c] of ['#ffd23f', '#ff8a3d', '#ff6f91', '#7ec8ff'].entries())
-        at(-52 + i * 26, -92 + (i % 2) * 12, 0.5, () => THING.bell(i, c));
-  },
-  moth(ok) {
-    for (const s of [-1, 1]) {
-      E(s * 32, -60, 30, 24, '#b9a7e6', s * -0.5);
-      E(s * 24, -30, 20, 16, '#d8ccf5', s * 0.4);
-      E(s * 34, -62, 11, 10, '#7f6bc4');
-    }
-    E(0, -42, 13, 30, '#f5ead2');
-    E(0, -72, 16, 15, '#fff6e2');
-    eye(-6, -73, 4.5);
-    eye(6, -73, 4.5);
-    P(`M-6 -86 Q-12 -102 -24 -102 M6 -86 Q12 -102 24 -102 ${ok ? 'M-5 -64 Q0 -59 5 -64' : 'M-4 -62 Q0 -66 4 -62'}`, null, INK, 3);
-    if (ok) for (let i = 0; i < 5; i++) at(Math.cos(i * 1.25 + T) * 62, -56 + Math.sin(i * 1.25 + T) * 48, 0.6, THING.fly);
-  },
-  party(ok) {
-    at(-34, 0, 0.72, () => FRIEND.ladybug(true));
-    at(38, 0, 0.72, () => FRIEND.snail(false));
-    if (ok) {
-      P('M-86 -96 Q0 -66 86 -96', null, INK, 3);
-      for (let i = 0; i < 6; i++)
-        P(`M${-70 + i * 25} ${-88 + Math.sin((i + 0.5) / 2) * 9} l18 3 l-10 20Z`, ['#ff6f91', '#ffd23f', '#6fb6ff'][i % 3]);
-      at(4, -18, 0.6, () => THING.cake());
-    }
-  },
-};
-for (const k in FRIEND) FRIEND[k] = sticker(FRIEND[k], 3.4);
 // речі: центр у точці 0,0
 const THING = {
   spot: () => (E(0, 0, 20, 20, INK), E(-6, -7, 5, 4, '#7a74a0')),
@@ -839,7 +734,7 @@ function draw() {
     things(s);
   }
   const hop = mode == 'joy' && !calm ? Math.abs(Math.sin(T * 8)) * C * 0.3 : 0;
-  at(X, Y - hop, s * 1.05, () => zoryk(T, k < 1 ? 1 : 0), me.t < 1 || me.r ? me.ang * me.face : 0, me.face);
+  at(X, Y - hop, s * 1.05, () => zoryk(T, k < 1 ? 1 : 0), me.t < 1 || me.r ? me.ang * me.face * 0.25 : 0, me.face);
   confettiDraw();
   if (kind) lessonDraw(s);
   else goals(s);
@@ -884,7 +779,7 @@ function titleDraw() {
     [215, 252].forEach((x, i) => at(W / 2 + x * s, y + 8 * s, s * 0.9, () => petals(-92 + i * 24, ...PLANT.flowers[i], true)));
   for (const [n, x, dy, z, f, flip] of who) if (save.done.includes(n)) at(W / 2 + x * s, y + dy * s, s * z * 1.2, f, 0, flip);
   const up = calm ? 0 : Math.sin(T * 2) * 5;
-  at(W / 2 - 8 * s, y - (54 + up) * s, s * 2.3, () => zoryk(T, 0));
+  at(W / 2 - 8 * s, y - (78 + up) * s, s * 2.3, () => zoryk(T, 0));
   at(W / 2, y + 26 * s, s, () => {
     P('M-140 34 Q-110 -30 -60 -22 Q0 -52 62 -22 Q112 -30 140 34Z', '#8a5636');
     P('M-112 34 Q-70 -8 -30 2 Q10 -18 50 2 Q88 -6 112 34Z', '#a86f45');
