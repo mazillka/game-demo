@@ -6,7 +6,10 @@ PY=$(command -v python3 >/dev/null && python3 -c '' 2>/dev/null && echo python3 
 site=$(mktemp -d)
 cp -r ./*.* js shared games shots voice zoryk garage wash choir stars umbrella paint order hide nanny flower rocket garland cards puzzle tidy dress tales rainbow album ark bible piano sorter tests "$site" && "$PY" inline.py > "$site/index.html" && "$PY" inline.py kitty.html > "$site/kitty.html" || exit 1
 for f in zoryk garage wash choir stars umbrella paint order hide nanny flower rocket garland cards puzzle tidy dress tales rainbow album ark bible piano sorter; do "$PY" inline.py $f/index.html > "$site/$f/index.html" || exit 1; done
-"$PY" -m http.server 8124 --bind 127.0.0.1 --directory "$site" >/dev/null 2>&1 & server=$!
+# the usual "python -m http.server" keeps only 5 connections waiting: four browsers at once got refused
+"$PY" -c 'import sys, functools, http.server as h
+h.ThreadingHTTPServer.request_queue_size = 128
+h.ThreadingHTTPServer(("127.0.0.1", 8124), functools.partial(h.SimpleHTTPRequestHandler, directory=sys.argv[1])).serve_forever()' "$site" >/dev/null 2>&1 & server=$!
 profile=$(mktemp -d)
 trap 'kill $server; rm -rf "$profile" "$site"' EXIT
 curl -s --retry 20 --retry-connrefused --retry-delay 1 -o /dev/null http://127.0.0.1:8124/
