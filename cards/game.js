@@ -155,14 +155,14 @@ let phase = 'learn', // learn: гортаємо картки, quiz: шукаєм
   spots = [],
   book = { x: 0, y: 0, w: 0, h: 0 },
   ear = { x: 0, y: 0, r: 0 },
-  hears = false,
+  hears = false, // чи є чим вимовити назву
   said = -1, // чи вже назвали першу картку
   S = 1;
 // зайві картинки беремо з теми самої відповіді: червона пляма поруч із яблуком збила б із пантелику
 const pool = () => Object.values(SETS).find((s) => s.includes(deck[n])),
   right = () => four.indexOf(deck[n]);
-const tellCard = (c) => (tell(big(word(c))), say(big(word(c))));
-// назву повторює лише ця кнопка, навіть коли читання вголос вимкнене: дитина сама її попросила
+// назви карток звучать завжди, навіть коли читання вголос вимкнене: у цьому й гра
+const tellCard = (c) => (tell(big(word(c))), say(big(word(c)), true));
 const aloudNow = () => say(phase == 'quiz' ? question() : big(word(deck[n])), true);
 // «цифра п’ять», «the bear», а кольори й цифри англійською без артикля
 const full = (c) => tr((c[4] || '') + c[0], (c[3] ? c[5] || '' : 'the ') + c[1]);
@@ -174,7 +174,6 @@ function start(i) {
   turn = 1;
   shake = null;
   said = -1;
-  hears = reads();
   if (phase == 'quiz') deal();
 }
 function deal() {
@@ -232,7 +231,7 @@ function flip(d) {
   deal();
   asks();
 }
-const asks = () => (tell(question()), say(question()));
+const asks = () => (tell(question()), say(question(), true));
 function choose(i) {
   if (i < 0 || hit || gone.includes(i)) return;
   idle = 0;
@@ -244,7 +243,7 @@ function choose(i) {
     // помилка теж учить: називаємо, що на картці
     const t = tr(`Це ${full(four[i])}. ${question()}`, `This is ${full(four[i])}. ${question()}`);
     tell(t);
-    return say(t);
+    return say(t, true);
   }
   hit = 0.001;
   tune([659, 880], 0.1);
@@ -252,6 +251,7 @@ function choose(i) {
   tellCard(deck[n]);
 }
 function play(dt) {
+  hears = reads();
   turn = Math.min(1, turn + dt * 4);
   if (said != lv) ((said = lv), phase == 'learn' ? tellCard(deck[n]) : asks());
   if (shake && (shake.t -= dt) < 0) shake = null;

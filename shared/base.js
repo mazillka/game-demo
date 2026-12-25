@@ -112,6 +112,15 @@ const tell = (t) => ($('live').textContent = t); // для екранного ч
 /* ---------- вікна й кнопки ---------- */
 let onOk = null,
   onAlt = null;
+// «послухати завдання»: малюк ще не читає, тож може торкнутися динаміка на картці
+let cardText = '';
+const hear = document.createElement('button');
+hear.id = 'hear';
+hear.innerHTML =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path d="M16 9q2 3 0 6M19 6q4 6 0 12"/></svg>';
+hear.setAttribute('aria-label', tr('Послухати завдання', 'Listen to the task'));
+hear.onclick = () => say(cardText, true);
+$('card').append(hear);
 function card(title, text, ok, f, alt, fa, pic) {
   $('ct').textContent = title;
   $('cp').textContent = text;
@@ -126,7 +135,10 @@ function card(title, text, ok, f, alt, fa, pic) {
   g = old;
   if (!$('card').open) $('card').showModal();
   $('ok').focus();
-  say(`${title}. ${text}`);
+  tone(520, 0.12, 'sine', 0.05, 700); // поява картки чутна завжди
+  cardText = `${title}. ${text}`;
+  hear.hidden = !reads();
+  say(cardText);
 }
 const close = (f) => {
   hush();
@@ -204,7 +216,6 @@ function titled(uk, en) {
   ])
     $(i)?.setAttribute('aria-label', tr(uk, en));
 }
-addEventListener('contextmenu', (e) => e.preventDefault());
 document.addEventListener('visibilitychange', () => document.hidden && hush());
 function run() {
   let last = 0;

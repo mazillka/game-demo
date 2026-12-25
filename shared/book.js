@@ -76,7 +76,8 @@ function scene() {
   if (slide) {
     at(-dir * (1 - slide) * 360, 0, 1, pages()[sheet - dir][2]);
     at(dir * slide * 360, 0, 1, pages()[sheet][2]);
-  } else pages()[sheet][2]();
+  } else if (LEVELS.frozen) still(lv + '-' + sheet, 0, 0, 360, 300, pages()[sheet][2], B.s);
+  else pages()[sheet][2]();
   g.restore();
 }
 const portrait = (i, done) => {

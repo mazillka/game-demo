@@ -1,5 +1,7 @@
 /* Спільне для головної сторінки й нових ігор: збереження, мова, звук, голос, час гри, розмір кнопок */
 const $ = (i) => document.getElementById(i);
+// довге натискання на плитку чи картинку не відкриває меню браузера, а плитку не тягнуть мишкою
+for (const type of ['contextmenu', 'dragstart']) addEventListener(type, (e) => e.preventDefault());
 const read = (k) => {
   try {
     return localStorage.getItem(k);
@@ -23,7 +25,7 @@ const json = (k) => {
 /* ---------- з «Кицею Веселкою» спільні: мова, звук, читання вголос, час гри на день ---------- */
 const eng = read('veselka-lang') == 'en',
   tr = (uk, en) => (eng ? en : uk);
-let aloud = read('veselka-aloud') == '1',
+let aloud = read('veselka-aloud') != '0', // малюк ще не читає, тож усе читаємо вголос, доки дорослі не вимкнуть
   limit = +read('veselka-limit') || 0,
   mute = read('veselka-mute') == '1',
   AC;
@@ -53,6 +55,7 @@ function tone(f, t = 0.14, type = 'triangle', v = 0.1, to = f, when = 0) {
 }
 const tune = (a, d = 0.12) => a.forEach((f, i) => tone(f, 0.3, 'sine', 0.13, f, i * d));
 const hush = () => {
+  sayNo++;
   window.speechSynthesis?.cancel();
   if (talk) talk.onended = talk.onerror = null;
   talk?.pause();
@@ -73,34 +76,58 @@ const voice = () =>
     ?.getVoices()
     .filter((v) => v.localService && (eng ? /^en/i : /^uk/i).test(v.lang))
     .sort((a, b) => lively(b) - lively(a))[0];
-/* Записані голоси: voice/<ім'я>.bin має всі українські речення ігор. Файл завантажується лише тоді, коли голос вибрали
-   в налаштуваннях, і лежить у телефоні. На початку файлу чотири байти довжини, далі { речення: [звідки, скільки] } і самі mp3. */
-const VOICE = '?1'; // після перезапису голосів збільшити
+/* Записані голоси: voice/<ім'я>/<частина>.bin. Кожна гра має свою частину; shared — спільні фрази, names — назви карток. Гра
+   одразу бере лише свої частини, решта завантажується тихо, щоб усе звучало й без інтернету. На початку файлу чотири байти
+   довжини, далі { речення: [звідки, скільки] } і самі mp3. */
+const VOICE = '?2'; // після перезапису голосів збільшити
 let who = read('veselka-voice') || 'siren', // siren, boyd або phone: голос самого телефона
-  pack = null,
+  pack = null, // { речення: звук }
+  loading = null,
+  sayNo = 0,
   talk = null;
-const reads = () => !!pack || !!voice();
-async function loadPack(download) {
-  pack = null;
-  if (eng || who == 'phone') return;
-  const name = who,
-    url = new URL(`voice/${name}.bin`, document.querySelector('[rel=manifest]').href).href,
-    box = await caches.open('veselka-voice');
-  let r = (await box.match(url + VOICE)) || (!download && (await box.match(url, { ignoreSearch: true })));
-  if (!r && download) {
-    r = await fetch(url + VOICE);
-    if (!r.ok) throw Error(r.status);
-    await box.delete(url, { ignoreSearch: true });
-    await box.put(url + VOICE, r);
-    r = await box.match(url + VOICE);
-  }
-  if (!r) return;
-  const all = await r.blob(),
-    n = new DataView(await all.slice(0, 4).arrayBuffer()).getUint32(0),
-    list = JSON.parse(await all.slice(4, 4 + n).text());
-  if (name == who) pack = { list, sound: all.slice(4 + n) };
+const reads = () => !eng || !!voice();
+const recorded = () => (who == 'boyd' ? 'boyd' : 'siren');
+async function voicePart(name) {
+  const url = new URL(`voice/${recorded()}/${name}.bin`, document.querySelector('[rel=manifest]').href).href,
+    box = await self.caches?.open('veselka-voice').catch(() => null);
+  let r = await box?.match(url + VOICE);
+  if (r) return r;
+  r = await fetch(url + VOICE);
+  if (!r.ok) throw Error(r.status);
+  await box?.put(url + VOICE, r.clone()).catch(() => {}); // немає місця: звучатиме й так, лише не без інтернету
+  return r;
 }
-loadPack().catch(() => {});
+async function loadPack() {
+  if (eng) return;
+  const from = recorded(),
+    here = location.pathname.split('/').at(-2),
+    got = {};
+  await Promise.all(
+    ['shared', STAGES[here] && here, /cards|ark|album|sorter/.test(here) && 'names', /zoryk|garage/.test(here) && 'learn']
+      .filter(Boolean)
+      .map(async (name) => {
+        const all = await (await voicePart(name)).blob(),
+          n = new DataView(await all.slice(0, 4).arrayBuffer()).getUint32(0),
+          list = JSON.parse(await all.slice(4, 4 + n).text());
+        for (const s in list) got[s] = all.slice(4 + n + list[s][0], 4 + n + list[s][0] + list[s][1], 'audio/mpeg');
+      }),
+  );
+  if (from == recorded()) pack = got;
+}
+function startVoice() {
+  pack = null;
+  return (loading = loadPack()
+    .catch(() => {})
+    .then(() => (loading = null)));
+}
+// решта частин: не за мобільний інтернет і не тоді, коли телефон заощаджує трафік
+async function restOfVoice() {
+  const net = navigator.connection;
+  if (eng || parent != self || net?.saveData || net?.type == 'cellular') return;
+  const box = await caches.open('veselka-voice');
+  for (const r of await box.keys()) if (!r.url.endsWith(VOICE)) await box.delete(r);
+  for (const name of ['shared', 'names', 'learn', ...Object.keys(STAGES)]) await voicePart(name);
+}
 // речення тексту в тому вигляді, в якому вони записані в голосі
 const sentences = (text) =>
   (String(text).match(/[^.!?…]+[.!?…]*[»”")]*/g) || [])
@@ -115,13 +142,18 @@ const sentences = (text) =>
 function say(text, asked) {
   hush();
   if (!(aloud || asked) || mute) return;
+  const no = sayNo;
+  if (loading && !(who == 'phone' && voice())) loading.then(() => no == sayNo && readOut(text));
+  else readOut(text);
+}
+function readOut(text) {
   const all = sentences(text),
     v = voice();
-  if (pack && (!v || all.every((s) => pack.list[s]))) {
+  if (pack && !(v && who == 'phone') && (!v || all.every((s) => pack[s]))) {
     const next = () => {
-      const p = pack?.list[all.shift()];
+      const p = pack?.[all.shift()];
       if (!p) return all.length ? next() : (talk = null);
-      const u = URL.createObjectURL(pack.sound.slice(p[0], p[0] + p[1], 'audio/mpeg'));
+      const u = URL.createObjectURL(p);
       talk = new Audio(u);
       talk.onended = talk.onerror = () => {
         URL.revokeObjectURL(u);
@@ -177,6 +209,7 @@ const STAGES = {
   ark: 8,
   bible: 8,
   piano: 8,
+  sorter: 8,
 };
 const passed = (k) => new Set([].concat(json(k)?.done ?? []).filter((i) => Number.isInteger(i) && i >= 0 && i < STAGES[k])).size,
   STICKERS = 104,
@@ -278,3 +311,5 @@ if (!/^(localhost|127\.)/.test(location.hostname))
   navigator.serviceWorker?.register(new URL('sw.js', document.querySelector('[rel=manifest]').href)).catch(() => {});
 // у встановлених іграх просимо телефон не стирати збережене, коли бракує місця
 if (installed()) navigator.storage?.persist?.().catch(() => {});
+startVoice();
+addEventListener('load', () => setTimeout(() => restOfVoice().catch(() => {}), 6000));

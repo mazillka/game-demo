@@ -125,10 +125,11 @@ function pick(d) {
   d.up = true;
   d.turn = 0;
   tell(word(d.k));
+  say(word(d.k), true); // назва звучить завжди, навіть коли читання вголос вимкнене
   if (!first) {
     first = d;
     tone(440, 0.1, 'sine', 0.07, 560);
-    return say(word(d.k));
+    return;
   }
   const a = first;
   first = null;
@@ -137,7 +138,7 @@ function pick(d) {
     tune([523, 659, 784], 0.09);
     burst(d.x, d.y, 10, ['#ffd23f', '#58b56c', '#6fb6ff']);
     tell(tr(`Пара! Лишилося ${left()}.`, `A pair! ${left()} left.`));
-    return left() ? say(word(d.k)) : win();
+    return left() || win();
   }
   tone(300, 0.16, 'sine', 0.05, 250);
   wrong = [a, d];
@@ -157,7 +158,7 @@ function sea(x, w, y, h) {
   const calmSea = T * (calm ? 0 : 30);
   P(`M${x} ${y} H${x + w} V${y + h} H${x}Z`, '#5fb4dd');
   for (let i = 0; i < w / 40 + 1; i++)
-    P(`M${x + ((i * 40 + calmSea) % (w + 40)) - 20} ${y + 9 + (i % 2) * 14} q10 -9 20 0`, null, '#ffffffaa', 3);
+    at(x + ((i * 40 + calmSea) % (w + 40)) - 20, y + 9 + (i % 2) * 14, 1, () => P('M0 0 q10 -9 20 0', null, '#ffffffaa', 3));
 }
 function stage() {
   const wide = W > H,
@@ -189,7 +190,7 @@ function stage() {
   });
   sea(0, w, y - 8 * s, H - y + 8 * s);
   if (rain && !calm)
-    for (let i = 0; i < 26; i++) P(`M${(i * 53) % w} ${((i * 71 + T * 260) % h) | 0} l-3 10`, null, '#4d86b8', 3);
+    for (let i = 0; i < 26; i++) at((i * 53) % w, (i * 71 + T * 260) % h, 1, () => P('M0 0 l-3 10', null, '#4d86b8', 3));
   g.fillStyle = '#fff0c9';
   if (wide) g.fillRect(w, 0, W - w, H);
   else g.fillRect(0, top0 - 6, W, H);

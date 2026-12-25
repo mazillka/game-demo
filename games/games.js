@@ -16,6 +16,7 @@ const GAMES = {
     tr('Розвеселяй хмаринки веселкою й рятуй друзів', 'Cheer up the clouds with a rainbow and save your friends'),
     done('rainbow'),
   ],
+  sorter: [tr('Сортер', 'The Sorter'), tr('Клади фігурки у свої отвори', 'Put every shape where it belongs'), done('sorter')],
   piano: [tr('Піаніно', 'The Piano'), tr('Грай на кольорових клавішах', 'Play the coloured keys'), done('piano')],
   ark: [
     tr('Ноїв ковчег', 'Noah’s Ark'),

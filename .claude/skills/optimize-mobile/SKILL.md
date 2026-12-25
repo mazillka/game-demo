@@ -21,13 +21,15 @@ Results on 25 December 2026, 6x slower processor, `js` in ms:
 | Kitty | title 3, level 1: 5, level 12: 8 |
 | Zoryk | title 7 to 8, digging 8, lesson 5 |
 | Garage | title 5, building 5, driving 8, lesson 4 |
+| Small games | mostly 1 to 4; heaviest is Noah’s Ark, 5 |
 
 Investigate a screen above 10 ms or below 50 fps.
 
 ## 2. What has worked
 
 - **Draw once, copy later.** Anything that changes rarely goes to its own canvas: `back` and `digMap()` in `zoryk/game.js`, sprites in Kitty. Rebuild it only when its contents or the screen size change.
-- **Cache outlines.** `shape(d)` in `shared/learn.js` parses each outline text once. Do not build outline texts from the clock.
+- **`still(key, x, y, w, h, f)`** in `shared/levels.js` does this for a picture that does not move: the title fan, a page of the Bible stories (18 ms became under 1).
+- **Cache outlines.** `shape(d)` in `shared/learn.js` parses each outline text once. Do not build outline texts from the clock: move a fixed outline with `at()` instead.
 - **No page measuring while drawing.** Read `getComputedStyle` and element sizes in `resize()`.
 - **Limit pixels.** The canvas uses at most 2 pixels per point (`DPR`), and `{ alpha: false }`.
 - **Rest when hidden.** The loop draws nothing while `document.hidden`.

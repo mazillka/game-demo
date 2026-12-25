@@ -125,6 +125,7 @@ body {
   }
 }
 #gear {
+  touch-action: none; /* палець трохи зсунувся за три секунди, а натискання триває */
   position: fixed;
   top: calc(10px + var(--st));
   right: calc(10px + var(--sr));

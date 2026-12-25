@@ -122,19 +122,40 @@ const shuffled = (a) =>
     .map((v) => [Math.random(), v])
     .sort((a, b) => a[0] - b[0])
     .map((v) => v[1]);
+// нерухомий малюнок: малюємо один раз, далі копіюємо, доки не зміниться ключ або розмір
+let stillKey, stillPic;
+function still(key, x, y, w, h, f, zoom = 1) {
+  const q = DPR * zoom, // zoom: у скільки разів збільшене поле, у якому малюємо
+    k = [key, x, y, w, h, q].join();
+  if (k != stillKey) {
+    const screen = g;
+    stillPic ??= document.createElement('canvas');
+    stillPic.width = Math.ceil(w * q);
+    stillPic.height = Math.ceil(h * q);
+    g = stillPic.getContext('2d');
+    g.setTransform(q, 0, 0, q, -x * q, -y * q);
+    g.lineCap = g.lineJoin = 'round';
+    f();
+    g = screen;
+    stillKey = k;
+  }
+  g.drawImage(stillPic, x, y, stillPic.width / q, stillPic.height / q);
+}
 // титул гри, де теми вибирають картинками: малюнки віялом між назвою і кнопками, якщо є місце
 function fan(list) {
   const y = document.querySelector('h1').getBoundingClientRect().bottom,
     h = $('low').getBoundingClientRect().top - y;
   if (W > H || h < 110 * U) return;
   const s = Math.min(h / 240, W / 330);
-  list.forEach((i, j) =>
-    at(
-      W / 2 + (j - (list.length - 1) / 2) * 62 * s,
-      y + h / 2,
-      s * (list.length > 1 ? 0.8 : 1),
-      () => at(-150, -100, 1, () => portrait(i, true)),
-      (j - (list.length - 1) / 2) * 0.16,
+  still('fan', 0, y, W, h, () =>
+    list.forEach((i, j) =>
+      at(
+        W / 2 + (j - (list.length - 1) / 2) * 62 * s,
+        y + h / 2,
+        s * (list.length > 1 ? 0.8 : 1),
+        () => at(-150, -100, 1, () => portrait(i, true)),
+        (j - (list.length - 1) / 2) * 0.16,
+      ),
     ),
   );
 }

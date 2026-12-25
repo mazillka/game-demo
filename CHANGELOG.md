@@ -11,7 +11,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 | Bosses | Witch | Witch and Gnome King |
 | Languages | Ukrainian | Ukrainian and English |
 | Works offline / installs as an app | No | Yes |
-| Games | 1 | 23 (one is hidden), with a page to choose from |
+| Games | 1 | 24 (one is hidden), with a page to choose from |
 | Game file | 175 KB | 336 KB, and under 70 KB for each new game |
 
 ## New games
@@ -49,9 +49,13 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **Learning with Zoryk and Nutty:** letters and colours with both, numbers with Zoryk, counting apples with Nutty. Difficulty and what the child knows are shared with Kitty and appear on her page for parents. Recordings of your own voice work too.
 - **Works as an app:** after the first visit to any page all games open without the internet, and each update refreshes them all. Grown-ups can install the games from the settings; saves of an installed app are protected from being cleared.
 - **A more natural voice:** the phone's best installed voice is chosen, sentences have pauses, and letters are read by their names (“бе”, “ел”). Questions sound the way people speak: “Поклади 3 яблука”.
-- **Recorded voices:** a grown-up can choose a woman’s or a man’s voice that sounds the same on every phone, or the phone’s own voice. The recording is downloaded once, when reading aloud is turned on, and then works offline.
+- **Recorded voices:** a grown-up can choose a woman’s or a man’s voice that sounds the same on every phone, or the phone’s own voice. It works offline once downloaded.
 - **Settings for parents** are on the main page behind a gear held for 3 seconds: the child's progress and difficulty, daily play time, sound, language, reading aloud, and recording your own voice.
 - **"Desktop site" mode on a phone:** buttons and text grow to a normal size on every page.
+- **The Sorter:** put shapes into their windows, things into baskets by colour, bears by size, animals and vehicles onto their shadows. 8 levels. A wrong place only sends the piece back.
+- **Reading aloud from the start:** tasks and praise are read without any settings, and names on cards are always spoken. Only the sound button silences them. A game first loads only its own part of the voice (about 1 to 3 MB), the rest comes quietly later. A speaker button on every task repeats it.
+- **The long-press menu of the browser** is off on every page, so the gear for parents opens reliably.
+- **Faster drawing:** still pictures in the Bible stories, tales, cards and jigsaw are drawn once and then copied, and the rain in Noah’s Ark no longer slows the game.
 - You cannot lose in any of them. Language, sound and the daily play limit are shared.
 
 ## New in the game
@@ -118,11 +122,11 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - Buttons grow with the game on touch screens and stay clear of notches.
 - The level intro no longer covers the top bar when the phone is sideways.
 - The phone buzzes when a gnome reaches the cat (Android only).
-- The long-press menu, tap flash and pull-to-refresh are turned off.
+- On every page the long-press menu, tap flash and pull-to-refresh are turned off.
 
 ## App and website
 
-- It has an app icon, installs as an app, opens full screen and plays offline. Opening any page once saves all the games on the phone (about 1.5 MB).
+- It has an app icon, installs as an app, opens full screen and plays offline. Opening any page once saves all the games on the phone (about 4 MB).
 - Updates show on the first launch when online.
 - The font is included, so the game no longer contacts Google.
 - Shared links have a picture and description, and every game has its own.
@@ -132,7 +136,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
 - The code is split into readable files under `js/`; GitHub joins them into one page for players.
-- There are 501 automatic tests and a README. The site updates only when every test passes.
+- There are 518 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 
