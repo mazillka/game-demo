@@ -6,7 +6,9 @@ A free browser game for children, in Ukrainian and English. A unicorn cat shoots
 
 ## Files
 
-- `index.html`: the whole game, with no libraries and no build step. The numbers that set difficulty are at the top of the script, under `НАЛАШТУВАННЯ`.
+- `index.html`: the page. `style.css`: how it looks. `cat-front.webp`, `cat-back.webp`: the kitty.
+- `js/`: the game, with no libraries. The files share their names and load in the order listed in `index.html`. Difficulty numbers are in `js/settings.js`, under `НАЛАШТУВАННЯ`.
+- `inline.py`: joins everything into one page. GitHub runs it before publishing, so a phone never mixes files of two versions. You do not need it to run the game.
 - `sw.js`: offline support. `manifest.webmanifest`: install settings.
 - `tests/`: plays every level and checks saves, heroes, outfits, stickers, the house, two-player, endless and learning modes, the progress code, the certificate, and English.
 

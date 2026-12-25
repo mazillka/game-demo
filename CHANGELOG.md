@@ -11,7 +11,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 | Bosses | Witch | Witch and Gnome King |
 | Languages | Ukrainian | Ukrainian and English |
 | Works offline / installs as an app | No | Yes |
-| Game file | 175 KB | 288 KB |
+| Game file | 175 KB | 335 KB |
 
 ## New in the game
 
@@ -90,6 +90,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
+- The code is split into readable files under `js/`; GitHub joins them into one page for players.
 - There are 187 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
