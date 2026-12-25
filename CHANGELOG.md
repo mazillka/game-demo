@@ -11,7 +11,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 | Bosses | Witch | Witch and Gnome King |
 | Languages | Ukrainian | Ukrainian and English |
 | Works offline / installs as an app | No | Yes |
-| Game file | 175 KB | 246 KB |
+| Game file | 175 KB | 249 KB |
 
 ## New in the game
 
@@ -45,6 +45,10 @@ Everything that differs between the original `Киця Веселка v2.html` a
 - **The witch** moved from level 10 to level 12, and friends now help against her.
 - **"Нова гра"** asks before restarting; it used to erase progress immediately.
 - **"Меню" window** (was "Рівні"): has four picture tabs: levels, games, wardrobe and friends. "Звичайна гра" is the first card under games. Tapping outside a window closes it.
+- **Phone Back button:** closes the open window or pauses the game instead of leaving it.
+- **Ways out:** a level's intro can be left, and pause can restart the level.
+- **First steps:** a finger shows what to tap until the first hit on level 1, in the balloon round and in the learning games.
+- **Unlocking:** locked friends and the certificate say what opens them. Buying for the house takes two taps.
 - **Results:** won stars are big and pop in one by one.
 - **Pointers:** a red dot shows a new outfit or shot, the current level is highlighted, and stickers still to find show as shadows.
 - **Level map:** replay any level you've reached. Replaying an early one doesn't move "Продовжити" back.
@@ -72,7 +76,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
-- There are 93 automatic tests and a README. The site updates only when every test passes.
+- There are 105 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 
