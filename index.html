@@ -501,6 +501,7 @@ function draw(){
 function bitsDraw(){for(const b of bits){g.globalAlpha=Math.min(1,b.l*2);g.fillStyle=b.c;g.beginPath();if(b.stone)g.rect(b.x-b.r,b.y-b.r*.7,b.r*2,b.r*1.4);else for(let i=0;i<10;i++){const a=b.a+b.l*4+i*TAU/10,r=i%2?b.r*.7:b.r*1.7;g.lineTo(b.x+Math.cos(a)*r,b.y+Math.sin(a)*r)}g.fill()}g.globalAlpha=1}
 
 addEventListener('resize',resize);
+addEventListener('contextmenu',e=>e.preventDefault());
 let last=0;const loop=n=>{const dt=Math.min(.05,(n-last)/1000||0);last=n;step(dt);warm.shift()?.();
   // на паузі кадр не змінюється: не малюємо, щоб берегти батарею
   const still=!run&&/play|intro/.test(mode)&&hurt<=0&&!beams.length&&!bits.length||$('map').open;if(!still||!drawn)draw();drawn=still;requestAnimationFrame(loop)};
