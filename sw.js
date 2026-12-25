@@ -37,6 +37,8 @@ const PAGES = [
   ].map((p) => HOME + p),
 ];
 
+const LOOKS = 'sticker fur clay crayon water paper knit wood glass balloon felt mosaic stitch comic bricks rainbow'.split(' ');
+
 self.addEventListener('install', (e) => {
   self.skipWaiting();
   e.waitUntil(
@@ -52,6 +54,7 @@ self.addEventListener('install', (e) => {
             'icon-192.png',
             'icon-512.png',
             ...PAGES.slice(1).map((p) => p + 'icon.svg'),
+            ...LOOKS.map((k) => `games/look/${k}.webp`),
           ].map((u) => new Request(u, { cache: 'reload' })),
         ),
       ),

@@ -55,7 +55,7 @@ function beast(k, glad = 0, bow = false) {
   }
   if (x == 'muzzle') E(0, -188, 38, 30, b);
   for (const s of [-1, 1]) {
-    if (!fairy && (art != 'fur' || glue != 3)) E(s * 32, -224, 13, 14, '#fff'); // справжні очі майже без білка
+    if (!fairy && !shut && (art != 'fur' || glue != 3)) E(s * 32, -224, 13, 14, '#fff'); // справжні очі майже без білка
     if (glad) P(`M${s * 32 - 9} -222 q9 -11 18 0`, null, INK, 5);
     else if (fairy)
       at(s * 32, -224, 1, () =>
@@ -87,10 +87,11 @@ function beast(k, glad = 0, bow = false) {
         for (let i = -1; i < 2; i++)
           P(`M${s * 22} ${-190 + i * 5} Q${s * 50} ${-196 + i * 9} ${s * 78} ${-190 + i * 14}`, null, '#fff', 1.6);
     }, 6);
-  beast = (k, glad = 0, bow = false) => {
-    if (!art || glue) return whole(k, glad, bow);
-    // лапки махають вісьмома положеннями
-    const wave = glad ? Math.round(Math.sin(T * 10) * glad * 4) : '';
-    stamp(`${k}|${wave}|${bow}`, [-190, -400, 380, 420], () => whole(k, glad, bow));
-  };
+  beast = (k, glad = 0, bow = false) =>
+    living(k.charCodeAt(0), () => {
+      if (!art || glue) return whole(k, glad, bow);
+      // лапки махають вісьмома положеннями
+      const wave = glad ? Math.round(Math.sin(T * 10) * glad * 4) : '';
+      stamp(`${k}|${wave}|${bow}|${shut}`, [-190, -400, 380, 420], () => whole(k, glad, bow));
+    });
 }

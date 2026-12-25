@@ -340,3 +340,22 @@ body {
     grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
   }
 }
+
+/* вікна м'яко вискакують, картинка гри під пальцем підстрибує; хто просив менше руху, тому все стоїть */
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: pop 0.28s cubic-bezier(0.3, 1.5, 0.6, 1);
+  }
+  .tiles a:active img {
+    transform: rotate(-4deg) scale(1.06);
+  }
+  .tiles img {
+    transition: transform 0.15s;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}

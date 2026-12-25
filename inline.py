@@ -14,10 +14,11 @@ text = lambda name: (root / name).read_text('utf-8')
 css = lambda name: re.sub(r'url\((["\']?)(?!data:|#)([^)"\']+)\1\)', lambda m: f'url({os.path.relpath((root / name).parent / m[2], root)})'.replace(os.sep, '/'), text(name))
 page = text(source.name)
 page = re.sub(r'<link rel="stylesheet" href="([^"]+)">', lambda m: f'<style>\n{css(m[1])}</style>', page)
-page = re.sub(r'<script src="([^"]+)"></script>', lambda m: f'<script>\n{text(m[1])}</script>', page)
 kind = {'webp': 'image/webp', 'svg': 'image/svg+xml'}
 data = lambda name: base64.b64encode((root / name).read_bytes()).decode()
+# pictures first: a script may build an address from a template, that picture stays a separate file
 page = re.sub(r'src="([^"]+\.(webp|svg))"', lambda m: f'src="data:{kind[m[2]]};base64,{data(m[1])}"', page)
+page = re.sub(r'<script src="([^"]+)"></script>', lambda m: f'<script>\n{text(m[1])}</script>', page)
 left = re.findall(r'<script src=[^>]*>|<link rel="stylesheet"[^>]*>', page)
 if left:
     sys.exit(f'Not put inside the page: {left}')

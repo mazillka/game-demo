@@ -785,7 +785,10 @@ function nutty(wave = 0) {
     wave,
   );
 }
-nutty = sticker(nutty, 3.6);
+{
+  const draw = sticker(nutty, 3.6);
+  nutty = (...a) => living(1, () => draw(...a));
+}
 const WHO = {
   ladybug() {
     P('M-34 0 Q-34 -46 0 -48 Q34 -46 34 0Z', '#ef4b45');
@@ -1064,7 +1067,7 @@ const lift = () => (up ? Math.sin(Math.min(1, hop) * Math.PI) * 120 : 0),
 
 /* ---------- кадр ---------- */
 function car(L, c, put = () => true, roll = 0) {
-  if (art && glue != 3) return volume(() => car(L, c, put, roll));
+  if (art && glue != 3) return ((gw = 4), volume(() => car(L, c, put, roll)));
   L.body(c);
   for (const s of L.slots) if (put(s)) at(s[1], s[2], 1, () => PART[s[0]](roll / (s[0] == 'big' ? 50 : 34)));
 }

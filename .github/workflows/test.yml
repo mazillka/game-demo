@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: bash tests/run.sh
-      - run: for f in index.html kitty.html {zoryk,garage,wash,choir,stars,umbrella,paint,order,hide,nanny,flower,rocket,garland,cards,puzzle,tidy,dress,tales,rainbow,album,ark,bible,piano,sorter,words,trace,sums,fishing}/index.html; do python3 inline.py $f > page.html && mv page.html $f || exit 1; done # players get one file per game
+      - run: for f in index.html kitty.html $(ls */game.js | sed s/game.js/index.html/); do python3 inline.py $f > page.html && mv page.html $f || exit 1; done # players get one file per game
       - run: echo "// $GITHUB_SHA" >> sw.js # a new version makes phones refresh the offline copy of every game
       - uses: actions/upload-pages-artifact@v5
         with:

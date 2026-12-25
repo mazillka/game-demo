@@ -1,5 +1,15 @@
 /* Книжка з малюнками для tales/ і bible/. Гра має LEVELS із pages: [українською, англійською, малюнок у полі 360×300] і COVER: які
    рівні на титулі. */
+document.body.insertAdjacentHTML(
+  'beforeend',
+  `<section id="page" hidden><p id="words" aria-live="polite"></p>
+    <div>
+      <button id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button id="ear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path d="M16 9q2 3 0 6M19 6q4 6 0 12"/></svg></button>
+      <button id="next" class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </section>`,
+);
 const SKY = { day: '#bfe6fb', dry: '#ffe3a8', dusk: '#ffc4a3', night: '#2a3170', snow: '#c4dcf0' };
 const HILL = {
   day: ['#a5d987', '#86c96a'],

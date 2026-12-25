@@ -40,7 +40,10 @@ function zoryk(t = 0, dig = 0) {
   claw(-32, 16 - w * 4, 2.5 - w * 0.4);
   claw(33, 16 + w * 6, 0.6 + w * 0.5);
 }
-zoryk = sticker(zoryk, 3);
+{
+  const draw = sticker(zoryk, 3);
+  zoryk = (...a) => living(0, () => draw(...a));
+}
 
 // друзі стоять на траві: ноги в точці 0,0; ok: друг уже отримав, що шукав (речі THING має лише сама гра)
 const FRIEND = {
@@ -111,4 +114,7 @@ const FRIEND = {
     }
   },
 };
-for (const k in FRIEND) FRIEND[k] = sticker(FRIEND[k], 3.4);
+for (const k in FRIEND) {
+  const draw = sticker(FRIEND[k], 3.4);
+  FRIEND[k] = (...a) => living(k.charCodeAt(1), () => draw(...a));
+}

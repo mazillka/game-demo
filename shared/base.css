@@ -415,3 +415,24 @@ button:disabled {
     height: 134px;
   }
 }
+
+/* вікна м'яко вискакують, «Грати» кличе дитину; хто просив менше руху, тому все стоїть */
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: pop 0.28s cubic-bezier(0.3, 1.5, 0.6, 1);
+  }
+  #play {
+    animation: call 2.6s ease-in-out infinite;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+@keyframes call {
+  50% {
+    transform: scale(1.06);
+  }
+}

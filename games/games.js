@@ -303,7 +303,7 @@ const LOOKS = {
   fur: ['Як справжні', 'Lifelike'],
   clay: ['Пластилін', 'Clay'],
   crayon: ['Олівці', 'Crayons'],
-  water: ['Акварель', 'Watercolour'],
+  water: ['Акварель', 'Water paint'],
   paper: ['Аплікація', 'Paper craft'],
   knit: ['В’язані', 'Knitted'],
   wood: ['Дерев’яні', 'Wooden'],
@@ -316,18 +316,23 @@ const LOOKS = {
   bricks: ['Кубики', 'Bricks'],
   rainbow: ['Веселкові', 'Rainbow'],
 };
+$('looks').innerHTML = Object.entries(LOOKS)
+  .map(
+    ([k, name]) =>
+      `<button data-look="${k}"><img src="games/look/${k}.webp" alt="" loading="lazy"><b>${tr(...name)}</b></button>`,
+  )
+  .join('');
 const lookText = () => {
-  const now = LOOKS[read('veselka-look')] ? read('veselka-look') : 'sticker';
-  $('lookb').textContent = tr(`Малюнки: ${LOOKS[now][0].toLowerCase()}`, `Pictures: ${LOOKS[now][1].toLowerCase()}`);
-  for (const b of $('looks').children) {
-    b.querySelector('b').textContent = tr(...LOOKS[b.dataset.look]);
-    b.setAttribute('aria-pressed', b.dataset.look == now);
-    b.onclick = () => {
-      keep('veselka-look', b.dataset.look);
-      lookText();
-    };
-  }
+  const now = Object.hasOwn(LOOKS, read('veselka-look') ?? '') ? read('veselka-look') : 'sticker',
+    [uk, en] = LOOKS[now];
+  $('lookb').textContent = tr(`Малюнки: ${uk.toLowerCase()}`, `Pictures: ${en.toLowerCase()}`);
+  for (const b of $('looks').children) b.setAttribute('aria-pressed', b.dataset.look == now);
 };
+for (const b of $('looks').children)
+  b.onclick = () => {
+    keep('veselka-look', b.dataset.look);
+    lookText();
+  };
 lookText();
 $('lookt').textContent = tr('Які будуть малюнки?', 'Which pictures?');
 $('lookx').textContent = tr('Готово', 'Done');
