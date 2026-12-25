@@ -106,6 +106,17 @@ const BG = {
   home: ['#ffe3c9', '#a9d98c', '#94cc78'],
 };
 const PETALS = ['#ff6f91', '#ffd23f', '#6fb6ff', '#a06fd6', '#ff9a3c', '#ffffff', '#ef4b45'];
+LEVELS.endless = (n) => {
+  const [petals, middle] = shuffled(PETALS);
+  return {
+    bg: shuffled(Object.keys(BG).filter((k) => k != 'home'))[0],
+    n: Math.min(8, 4 + n),
+    f: [3 + ((Math.random() * 7) | 0), petals, middle, shuffled(['o', 'l', 'h'])[0]],
+    diff: ['c', 'n', 's', 'm'].slice(0, 1 + n),
+    name: ['Квіти без кінця', 'Endless Flowers'],
+    ask: ['Шукай таку саму квітку, скільки хочеш!', 'Find the same flower as many times as you like!'],
+  };
+};
 function bloom([n, c, m, s]) {
   for (let i = 0; i < n; i++)
     at(

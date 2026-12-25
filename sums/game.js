@@ -85,14 +85,19 @@ const LEVELS = [
   },
 ];
 // ящик потроху більшає, поки в ньому не стане місця на десять яблук
-LEVELS.endless = (n) => ({
-  op: '±',
-  max: Math.min(10, 4 + n),
-  by: Math.min(5, 2 + n),
-  who: shuffled(LEVELS)[0].who,
-  name: ['Яблука без кінця', 'Endless Apples'],
-  ask: ['Додавай і забирай яблука, скільки хочеш!', 'Add and take apples as long as you like!'],
-});
+// сходинка своя в кожної дитини й лишається до наступного разу; дорослі бачать її в «Успіхах дитини»
+LEVELS.endless = (n) => {
+  if (n) setStep('sum', stepOf('sum') + (!slips ? 1 : slips > 3 ? -1 : 0));
+  const o = stepOf('sum');
+  return {
+    op: '±',
+    max: SIZES.sum[o],
+    by: Math.min(5, 2 + o),
+    who: shuffled(LEVELS)[0].who,
+    name: ['Яблука без кінця', 'Endless Apples'],
+    ask: ['Додавай і забирай яблука, скільки хочеш!', 'Add and take apples as long as you like!'],
+  };
+};
 const ROUNDS = 4,
   RED = '#ff6f5a',
   GREEN = '#9ccf4a';
@@ -141,7 +146,8 @@ function deal() {
       k = any(Math.min(by, all - 1));
     a = plus ? all - k : all;
     b = plus ? k : -k;
-  } while (`${a},${b}` == was);
+    // з чим помилялися, те випадає частіше
+  } while (`${a},${b}` == was || Math.random() * 8 > 2 ** knows('sum', total()));
   // числа поспіль; де серед них правильне, вирішує випадок, інакше досить тиснути на середню кнопку
   const n = Math.min(4, amount(3)),
     low = Math.max(1, Math.min(11 - n, total() - Math.floor(Math.random() * n)));
@@ -186,6 +192,7 @@ function choose(i) {
   if (n == null || good || gone.includes(n) || !ready() || counting >= 0) return;
   idle = 0;
   if (n == total()) {
+    if (!misses) learnt('sum', n, -1);
     good = 0.001;
     tune([523, 659, 784], 0.09);
     burst(spots[i].x, spots[i].y, 16, ['#ffd23f', RED, GREEN]);
@@ -194,6 +201,7 @@ function choose(i) {
     return say(t);
   }
   // не вгадали: рахуємо яблука разом, і запитання лишається
+  if (!misses) learnt('sum', total(), 1);
   gone.push(n);
   misses++;
   slips++;

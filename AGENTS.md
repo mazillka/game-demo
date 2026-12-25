@@ -13,14 +13,14 @@ Free browser games for young children (about 3 to 8), played mostly on phones. L
 - **`kitty.html` is hidden** on the owner's request: do not link to it, name it on other pages or delete it.
 
 - **Several children share a phone.** `read`, `keep` and `json` add the child’s number to the key (`1/ark`); the first child keeps the old keys, settings for grown-ups are shared. Never use `localStorage` directly in the new games.
-- **Difficulty follows the child** in games on `shared/levels.js`: count every mistake with `slips++` and take the number of choices from `amount(n)`.
+- **Difficulty follows the child** in games on `shared/levels.js`: count every mistake with `slips++` and take the number of choices from `amount(n)`. What the child mixes up goes through `learnt(kind, sign, ±1, taken)` in `shared/learn.js`; grown-ups see it in the child’s progress.
 
 ## Where things are
 
 | Path | What |
 |---|---|
 | `index.html`, `games/` | main page: choose a game, settings for parents |
-| `zoryk/`, `garage/` | the games: `game.js` is the game, `lesson.js` its learning mode |
+| `zoryk/`, `garage/` | the games: `game.js` is the game, `lesson.js` its learning mode; the garage also has `cars.js` (parts, cars, friends) and `road.js` (the drive) |
 | `wash/`, `choir/`, `stars/`, `umbrella/`, `paint/`, `order/`, `hide/`, `nanny/`, `flower/`, `rocket/`, `garland/`, `cards/`, `puzzle/`, `tidy/`, `dress/`, `tales/`, `rainbow/`, `ark/`, `bible/`, `piano/`, `sorter/`, `words/`, `trace/`, `sums/`, `fishing/` | small games on `shared/levels.js`: `game.js` holds levels, input and drawing |
 | `shared/common.js` | saving, language, sound, voice, play time, button size |
 | `shared/learn.js` | letters, numbers, colours, difficulty steps, recordings; every page uses it |

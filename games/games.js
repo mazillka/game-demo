@@ -70,6 +70,7 @@ const LESSONS = {
   abc: ['Літери', 'Letters'],
   num: ['Числа', 'Numbers'],
   cnt: ['Лічба', 'Counting'],
+  sum: ['Додавання й віднімання', 'Adding and taking away'],
   hue: ['Кольори', 'Colours'],
 };
 const VOICES = [

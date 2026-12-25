@@ -97,6 +97,19 @@ const LEVELS = [
     ],
   },
 ];
+LEVELS.endless = (n) => {
+  const p = shuffled(n < 2 ? ['ab', 'aab', 'abb'] : ['aab', 'abc', 'aabb', 'abcb', 'abb'])[0],
+    len = Math.min(10, p.length + 4 + (n >> 1));
+  return {
+    p,
+    use: shuffled(Object.keys(TOY)).slice(0, new Set(p).size),
+    len,
+    gaps: Math.min(5, len - p.length - 1), // увесь візерунок видно хоча б раз
+    who: shuffled(['hare', 'bear', 'pig', 'elephant', 'sheep', 'raccoon', 'mouse', 'lion']).slice(0, 2),
+    name: ['Гірлянда без кінця', 'The Endless Garland'],
+    ask: ['Продовжуй візерунок, скільки хочеш!', 'Carry on the pattern as long as you like!'],
+  };
+};
 const ball = (c) => () => (
   P('M-7 -34 H7 V-24 H-7Z', '#e8b23c', INK, 4),
   P('M-26 0 a26 26 0 1 0 52 0 a26 26 0 1 0 -52 0Z', c, INK, 5),

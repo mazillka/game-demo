@@ -156,6 +156,17 @@ let spots = [], // {who, found, pop, shake}
   found = 0,
   misses = 0,
   S = 1;
+LEVELS.endless = (n) => {
+  const { bg, by } = shuffled(LEVELS)[0];
+  return {
+    bg,
+    by,
+    n: Math.min(7, 3 + n),
+    who: shuffled(['hare', 'bear', 'pig', 'elephant', 'sheep', 'raccoon', 'mouse', 'lion']).slice(0, Math.min(4, 1 + (n >> 1))),
+    name: ['Хованки без кінця', 'Endless Hide and Seek'],
+    ask: ['Шукай друзів, скільки хочеш!', 'Look for your friends as long as you like!'],
+  };
+};
 const lvl = () => LEVELS[lv];
 function start(i) {
   const L = LEVELS[i];

@@ -137,6 +137,18 @@ let phase = 'listen', // listen: жабки співають, sing: черга �
   mouth = [0, 0, 0, 0, 0],
   frogs = [],
   S = 1;
+LEVELS.endless = (n) => {
+  const frogs = Math.min(5, 3 + (n >> 1)),
+    notes = [(Math.random() * frogs) | 0];
+  // сусідні ноти різні, інакше не видно, скільки разів співала жабка
+  while (notes.length < Math.min(6, 3 + (n >> 1))) notes.push((notes.at(-1) + 1 + ((Math.random() * (frogs - 1)) | 0)) % frogs);
+  return {
+    n: frogs,
+    song: notes.join(''),
+    name: ['Хор без кінця', 'The Endless Choir'],
+    ask: ['Слухай жабок і повторюй, скільки хочеш!', 'Listen to the frogs and repeat as long as you like!'],
+  };
+};
 const song = () => [...LEVELS[lv].song].map(Number);
 function start(i) {
   part = Math.max(1, LEVELS[i].song.length - 2);

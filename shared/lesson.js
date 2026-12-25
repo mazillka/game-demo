@@ -53,17 +53,12 @@ function startLesson(k, go, pic, n = 10) {
     pic,
   );
 }
-const level = (s) => Math.max(-2, Math.min(3, +known[kind + s] || 0)),
-  grade = (n) => {
-    known[kind + want] = Math.max(-2, Math.min(3, level(want) + n));
-    keep('veselka-learn', JSON.stringify(known));
-  };
 // обирає наступне запитання й повертає все, що відкрито на цій сходинці; що плутають, те випадає частіше
 function pick() {
   const pool = everything(kind).slice(0, SIZES[kind][stepOf(kind)]),
     all = pool.filter((s) => s != want);
-  let n = Math.random() * all.reduce((a, s) => a + 2 ** level(s), 0);
-  want = all.find((s) => (n -= 2 ** level(s)) < 0) || all[0];
+  let n = Math.random() * all.reduce((a, s) => a + 2 ** knows(kind, s), 0);
+  want = all.find((s) => (n -= 2 ** knows(kind, s)) < 0) || all[0];
   slipped = false;
   ask();
   return pool;
@@ -86,7 +81,7 @@ function ask() {
 function miss(s) {
   if (T - lastMiss < 0.7) return;
   lastMiss = T;
-  if (!slipped) grade(1);
+  if (!slipped) learnt(kind, want, 1, kind != 'cnt' && s);
   slipped = true;
   tone(300, 0.2, 'sine', 0.08, 220);
   const words = (name) =>
@@ -101,7 +96,7 @@ function miss(s) {
 // правильно; true, якщо це було останнє
 function hit() {
   if (!slipped) {
-    grade(-1);
+    learnt(kind, want, -1);
     clean++;
   }
   found++;

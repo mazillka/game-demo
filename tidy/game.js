@@ -161,6 +161,13 @@ const HOME4 = {
 };
 const BOOKS = Object.fromEntries(['#ef4b45', '#4d9fe0', '#58b56c', '#a06fd6'].map((c) => [c, book(c)]));
 for (const k in HOME4) HOME4[k].draw = pic(HOME4[k].draw, 3);
+LEVELS.endless = (n) => ({
+  to: shuffled(Object.keys(HOME4)).slice(0, Math.min(4, 2 + (n >> 1))),
+  n: 2 + (n % 2),
+  spots: Math.min(4, n),
+  name: ['Прибирання без кінця', 'Endless Tidying'],
+  ask: ['Розкладай речі по місцях, скільки хочеш!', 'Put things in their places as long as you like!'],
+});
 let things = [], // {kind, c, x, y, hx, hy, s, in}
   boxes = [], // {kind, x, y, s, hop, got}
   dirt = [], // {x, y, r, left}
@@ -368,7 +375,7 @@ function scene() {
 const portrait = (i, done) => {
   at(86, 196, 0.56, () => beast('raccoon', done ? 0.01 : 0, true));
   if (done) return at(214, 116, 1.25, HOME4[LEVELS[i].to[0]].draw);
-  const of = LEVELS[i].to.map((k) => HOME4[k].of()[i % 3][2]);
+  const of = LEVELS[i].to.map((k) => HOME4[k].of()[(i | 0) % 3][2]);
   of.slice(0, 3).forEach((f, j) => at([192, 256, 224][j], [70, 88, 152][j], 0.72, f, [-0.2, 0.2, 0][j]));
 };
 keys(() => {

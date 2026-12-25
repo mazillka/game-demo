@@ -526,7 +526,7 @@ async function garage() {
   // QR-код сайту в налаштуваннях
   { t = await page('index.html'); t.$('qrb').click(); await wait(100); const i = t.$('qr').querySelector('img'); check('settings: the QR code opens and closes', t.$('qr').open && i.naturalWidth > 0 && i.width >= 200 && (t.$('qrx').click(), !t.$('qr').open), i.width); }
   // безкінечний режим: завдання йдуть одне за одним без карток, наліпок не дають, денний час їх спиняє
-  for (const game of ['words', 'sorter', 'cards', 'puzzle', 'sums', 'fishing']) {
+  for (const game of ['words', 'sorter', 'cards', 'puzzle', 'sums', 'fishing', 'garland', 'flower', 'tidy', 'hide', 'choir']) {
     t = await page(game + '/index.html'); const said = [], T = t; T.w.__said = said; T.w.eval('say = (x) => __said.push(...sentences(x))'); const asks = new Set(), key = () => JSON.stringify(T.M.s.what ?? [T.M.LEVELS.free]) + T.w.eval('lap');
     const once = () => T.$('c').dispatchEvent(new T.w.KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true }));
     T.$('more').click(); T.$('ok').click(); for (let i = 0; i < 1500 && T.w.eval('lap') < 7; i++) { once(); T.run(8); asks.add(key()); }
@@ -553,6 +553,15 @@ async function garage() {
   // правильна відповідь буває на кожній кнопці; у безкінечному режимі помилки не переходять у наступне завдання
   { t = await page('sums/index.html'); const where = t.w.eval("lv = 7; start(); Array.from({ length: 300 }, () => (deal(), picks.indexOf(total())))"); check('sums: the right answer can be on any button', [0, 1, 2].every(i => where.filter(x => x == i).length > 30) && !where.includes(-1), where.slice(0, 20));
     t.$('more').click(); t.$('ok').click(); t.w.eval('slips = 9; another()'); check('endless mode: every task counts its own mistakes', t.w.eval('slips') === 0); }
+  // кожен рівень починається на кожній складності
+  for (const game of ['cards', 'flower', 'garland', 'hide', 'nanny', 'sums', 'tidy']) { t = await page(game + '/index.html'); let bad = ''; try { t.w.eval("for (const s of [-1, 0, 1]) { save.skill = s; for (let i = 0; i < LEVELS.length; i++) (lv = i, start(i), place()); if (LEVELS.endless) for (let n = 0; n < 40; n++) (LEVELS.free = LEVELS.endless(n), lv = 'free', start('free'), place()); }"); } catch (e) { bad = String(e); } check(game + ': every level starts at every difficulty', !bad, bad); }
+  // з чим дитина плутає: бачать дорослі, а «Додай і забери» частіше про це питає; сходинка рухає безкінечний режим
+  { t = await page('sums/index.html', { 'veselka-learn': '{"sum3":3}', 'veselka-steps': '{"sum":1}' }); const totals = t.w.eval("lv = 1; LEVELS[1] = { ...LEVELS[1], op: '±', max: 5, by: 3 }; start(); Array.from({ length: 200 }, () => (deal(), total()))"), often = totals.filter(x => x == 3).length;
+    check('sums: what was mixed up comes more often', often > 90 && often < 200, often);
+    t.w.eval("deal(); t0 = 99; choose(picks.findIndex(n => n != total()))"); const got = t.w.eval('[knows("sum", total()), slips]'); check('sums: a mistake is remembered for the parents', got[0] >= 1 && got[1] == 1, got);
+    t.w.eval('slips = 0; LEVELS.endless(1)'); const up = t.w.eval('stepOf("sum")'); t.w.eval('slips = 9; LEVELS.endless(2)'); check('sums: endless difficulty follows the child', up == 2 && t.w.eval('stepOf("sum")') == 1, up); }
+  { t = await page('index.html', { 'veselka-learn': '{"abcБ":2,"abcБ>В":3,"abcБ>Д":1,"num3":1,"num3>8":"x"}' }); t.$('repb').click(); const rows = t.$('ql').textContent; check('parents: mixed up pairs and what to repeat', /Ще плутає: Б і В/.test(rows) && /Варто повторити: літери: Б і В; числа: 3/.test(t.$('qp').textContent), [t.$('qp').textContent, rows]);
+    t.w.eval("learnt('abc', 'Б', -1); learnt('abc', 'Б', -1)"); check('a pair is forgotten once the child knows it', !Object.keys(JSON.parse(localStorage.getItem('veselka-learn'))).some(k => k.startsWith('abcБ>'))); }
   // герої кліпають і дихають лише на екрані; дотик до титулу сипле папірці
   { t = await page('puzzle/index.html'); const r = t.w.eval("(() => { const seen = new Set(); if (calm) return null; for (T = 0; T < 5; T += 0.05) living(0, () => seen.add(shut)); const still = new Set(), s = g; g = document.createElement('canvas').getContext('2d'); for (T = 0; T < 5; T += 0.05) living(0, () => still.add(shut)); g = s; return [seen.size, still.size, shut]; })()"); check('characters blink on the screen and never in still pictures', !r || r.join() == '2,1,false', r);
     t.w.eval('bits = []'); t.$('c').dispatchEvent(new t.w.PointerEvent('pointerdown', { bubbles: true, clientX: 90, clientY: 300 })); const on = t.w.eval('bits.length'); t.M.begin(0); t.w.eval('bits = []'); t.$('c').dispatchEvent(new t.w.PointerEvent('pointerdown', { bubbles: true, clientX: 2, clientY: 300 })); check('touching the title scatters confetti, only there', on > 2 && !t.w.eval('bits.length'), on); }
@@ -591,7 +600,7 @@ async function garage() {
   t.$('gear').dispatchEvent(new t.w.MouseEvent('click', { detail: 1 })); check('parents: a quick tap only explains', !t.$('set').open && !t.$('tip').hidden && /3 секунди/.test(t.$('tip').textContent));
   t.$('gear').onpointerdown(); await wait(600); const menu = t.$('gear').firstElementChild.dispatchEvent(new t.w.MouseEvent('contextmenu', { bubbles: true, cancelable: true })); await wait(2600); check('parents: holding opens the settings, not the browser menu', !menu && t.$('set').open && t.$('tip').hidden);
   t.$('repb').click(); const row = i => t.$('ql').children[i];
-  check('parents: progress of the child', t.$('report').open && t.$('ql').children.length == 4 && /2 хв/.test(t.$('qp').textContent) && /Знає: 2/.test(row(1).textContent) && /плутає: 3/.test(row(1).textContent), t.$('ql').innerText);
+  check('parents: progress of the child', t.$('report').open && t.$('ql').children.length == 5 && /2 хв/.test(t.$('qp').textContent) && /Знає: 2/.test(row(1).textContent) && /плутає: 3/.test(row(1).textContent), t.$('ql').innerText);
   row(1).querySelectorAll('button')[1].click(); check('parents: difficulty can be changed', JSON.parse(t.w.localStorage['veselka-steps']).num == 1 && /2 з 6/.test(row(1).textContent)); t.$('qx').click();
   t.$('limit').click(); t.$('snd2').click(); check('parents: play time and sound are kept', t.w.localStorage['veselka-limit'] == '10' && t.w.localStorage['veselka-mute'] == '1' && /10 хв/.test(t.$('limit').textContent), t.$('set').innerText);
   t.$('recb').click(); const sizes = [...t.$('rtabs').children].map(b => (b.click(), t.$('rl').children.length)); check('parents: voice can be recorded for everything the games say', t.$('rec').open && sizes.join() == '3,32,10,10', sizes); t.$('rx').click(); check('parents: levels can be saved to a file without recordings', !t.$('fsave').disabled);

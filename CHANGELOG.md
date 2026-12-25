@@ -64,10 +64,12 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **Add and Take Away:** friends bring apples and take some; count how many there are now, up to 10. A wrong answer counts the apples aloud. 8 levels.
 - **Fishing:** catch the fish the bear asks for, by colour, size, pattern or number. A wrong fish swims on. 8 levels.
 - **Sixteen picture styles:** in the settings, stickers can become lifelike with fur, or look like clay, crayons, watercolour, paper craft, knitting, wood, stained glass, balloons, felt, mosaic, embroidery, comics or toy bricks. In the rainbow style animals get wax-crayon coats, rainbow ears and eyelashes. Every game follows the choice; backgrounds stay as they are.
-- **“Without End”** in Runaway Letters, the Sorter, Picture Cards, the Jigsaw, Add and Take Away and Fishing: tasks follow one another without stopping. It gives no stickers, and daily play time still applies.
+- **“Without End”** in Runaway Letters, the Sorter, Picture Cards, the Jigsaw, Add and Take Away, Fishing, the Garland, the Flowers, the Tidy Room, Hide and Seek and the Frog Choir: tasks follow one another without stopping. It gives no stickers, and daily play time still applies.
 - **A livelier Endless Road:** puddles splash, friends wave, and the road runs over bridges and through tunnels.
 - **Moving progress to another phone:** grown-ups save levels, stickers and recordings to one file and add it on the other phone. Finished levels from both phones add up.
 - **Livelier heroes:** animals, Zoryk, his friends and Nutty breathe and blink, windows pop in, the Play button calls the child, and touching a title scatters confetti. A phone set to reduce motion keeps still.
+- **What to repeat:** the child’s progress now shows what is mixed up with what, for example “Б and В”, up to three things worth repeating, and adding with taking away. In Add and Take Away, answers the child got wrong come up more often.
+- **Fixed:** the Garland could freeze when a child who found it easy came back to its first level.
 - **Fairer counting:** in Add and Take Away the right answer can be on any button, and in “Without End” mistakes in one task no longer make all later ones easier.
 - **Settings in four groups:** child, sound and voice, phone and TV, about the games.
 - **Cars instead of level numbers** in the garage, so a child finds a favourite by its picture.
@@ -159,7 +161,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - It has a public GitHub repo and a live page.
 - Pages of all games share one template, and picture styles are described in one table. The main page became 40% smaller.
 - The code is split into readable files under `js/`; GitHub joins them into one page for players.
-- There are 625 automatic tests and a README. The site updates only when every test passes.
+- There are 647 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 

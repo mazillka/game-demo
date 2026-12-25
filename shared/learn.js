@@ -49,6 +49,20 @@ let known = {}; // «гра + знак»: від −2 (знає) до 3 (плу�
 try {
   known = JSON.parse(localStorage.getItem(mine('veselka-learn'))) || {};
 } catch {}
+// n: 1 помилка, −1 знає; wrong: що дитина взяла замість s. Пари лежать поруч: «гра + знак > узяте»: скільки разів
+const knows = (k, s) => Math.max(-2, Math.min(3, +known[k + s] || 0)),
+  pairs = (k, s) => Object.keys(known).filter((x) => x.startsWith(`${k}${s}>`));
+function learnt(k, s, n, wrong) {
+  known[k + s] = Math.max(-2, Math.min(3, knows(k, s) + n));
+  if (wrong) known[`${k}${s}>${wrong}`] = (+known[`${k}${s}>${wrong}`] || 0) + 1;
+  if (known[k + s] <= 0) for (const x of pairs(k, s)) delete known[x];
+  keep('veselka-learn', JSON.stringify(known));
+}
+// з чим плутає найчастіше
+const mixed = (k, s) =>
+  pairs(k, s)
+    .sort((a, b) => known[b] - known[a])[0]
+    ?.slice(`${k}${s}>`.length);
 const clipStore = (m, f) =>
   new Promise((ok, no) => {
     const r = indexedDB.open('veselka', 1);

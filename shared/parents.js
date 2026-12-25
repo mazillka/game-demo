@@ -33,6 +33,14 @@ function grownUps(show) {
 function report() {
   const m = played.d == today() ? Math.floor(played.s / 60) : 0,
     name = (k, x) => (k == 'first' ? word(x) : k == 'hue' ? named(x) : x);
+  // «Б і В»: що плутає і з чим найчастіше
+  const tangled = (k, x) => name(k, x) + (mixed(k, x) ? tr(' і ', ' and ') + name(k, mixed(k, x)) : ''),
+    again = Object.keys(LESSONS)
+      .flatMap((k) => everything(k).map((x) => [knows(k, x), k, x]))
+      .filter(([n]) => n > 0)
+      .sort((a, b) => b[0] - a[0])
+      .slice(0, 3)
+      .map(([, k, x]) => tr(...LESSONS[k]).toLowerCase() + ': ' + tangled(k, x));
   $('qt').textContent = $('repb').textContent = tr('Успіхи дитини', 'Child’s progress');
   $('qx').textContent = tr('Готово', 'Done');
   $('qp').textContent =
@@ -41,7 +49,8 @@ function report() {
     tr(
       'Складність змінюється сама. Кнопками − та + її можна поправити.',
       'Difficulty changes by itself. Use − and + to correct it.',
-    );
+    ) +
+    (again.length ? ' ' + tr(`Варто повторити: ${again.join('; ')}.`, `Worth repeating: ${again.join('; ')}.`) : '');
   $('ql').replaceChildren(
     ...Object.entries(LESSONS).map(([k, L]) => {
       const row = document.createElement('div'),
@@ -50,8 +59,8 @@ function report() {
         n = stepOf(k),
         list = (f) =>
           everything(k)
-            .filter((x) => f(+known[k + x] || 0))
-            .map((x) => name(k, x))
+            .filter((x) => f(knows(k, x)))
+            .map((x) => tangled(k, x))
             .join(', '),
         good = list((v) => v < 0),
         bad = list((v) => v > 0);
