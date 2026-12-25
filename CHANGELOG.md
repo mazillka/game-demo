@@ -39,6 +39,8 @@ Everything that differs between the original `Киця Веселка v2.html` a
 - **Birthday:** cake, balloons and a greeting on the child's day.
 - **Moving progress:** a 16-character code adds stars and stickers to another phone, without erasing what is there.
 - **Friends' house:** freed friends move in. Eight decorations cost 28 of the 36 stars; buying them doesn't lock outfits or shots.
+- **Play time.** Grown-ups can set 10, 15 or 20 minutes a day. The level can be finished, then the cat falls asleep until tomorrow.
+- **Holidays.** Painted eggs around Easter, a flag and wreath for Independence Day, falling leaves in autumn.
 
 ## Changed behaviour
 
@@ -58,6 +60,8 @@ Everything that differs between the original `Киця Веселка v2.html` a
 - **Settings:** a gear on the title screen opens easy mode, sound, reading aloud, language, birthday and moving progress. The birthday and name stay on the phone.
 - **Hints:** levels 2, 4–7 and 9 have new or longer ones.
 - **Old saves** convert automatically.
+- **Settings are for grown-ups.** Hold the gear for three seconds to open them.
+- **Crashes have a way out.** An "Oops!" window restarts the game with its progress.
 
 ## Phones and tablets
 
@@ -78,7 +82,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
-- There are 114 automatic tests and a README. The site updates only when every test passes.
+- There are 130 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 

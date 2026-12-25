@@ -7,6 +7,6 @@ PY=$(command -v python3 >/dev/null && python3 -c '' 2>/dev/null && echo python3 
 profile=$(mktemp -d)
 trap 'kill $server; rm -rf "$profile"' EXIT
 curl -s --retry 20 --retry-connrefused --retry-delay 1 -o /dev/null http://127.0.0.1:8124/
-out=$("$CHROME" --headless=new --no-first-run --user-data-dir="$profile" --window-size=800,900 --virtual-time-budget=60000 --dump-dom http://127.0.0.1:8124/tests/test.html 2>/dev/null | sed -n '/<pre/,/<\/pre>/p')
+out=$("$CHROME" --headless=new --no-first-run --user-data-dir="$profile" --window-size=800,900 --virtual-time-budget=180000 --dump-dom http://127.0.0.1:8124/tests/test.html 2>/dev/null | sed -n '/<pre/,/<\/pre>/p')
 echo "$out"
 grep -q 'RESULT: ALL PASSED' <<<"$out"
