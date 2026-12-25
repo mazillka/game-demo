@@ -31,7 +31,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **Medicine for the Mouse:** find the flower that matches the picture by petals, colour and shape. 7 levels.
 - **Ready for Lift-off:** count stars into the rocket, up to 5 and 4 at once, and press the red button. 8 levels.
 - **The Party Garland:** continue the pattern of toys and the tree lights up. 7 levels.
-- **Sticker animals:** all animals in the new games have a dark outline and a white edge, so they are easy to see on a small screen.
+- **Sticker animals:** all animals in the new games have a dark outline and a white edge, so they are easy to see on a small screen. The pictures on the main page show the same animals.
 - **Learning with Zoryk and Nutty:** letters and colours with both, numbers with Zoryk, counting apples with Nutty. Difficulty and what the child knows are shared with Kitty and appear on her page for parents. Recordings of your own voice work too.
 - **Settings for parents** are on the main page behind a gear held for 3 seconds: the child's progress and difficulty, daily play time, sound, language, reading aloud, and recording your own voice.
 - **"Desktop site" mode on a phone:** buttons and text grow to a normal size on every page.
