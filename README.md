@@ -3,8 +3,8 @@
 <h1 align="center">Ігри для малят</h1>
 
 <p align="center">
-19 безкоштовних ігор для дітей 3–8 років. Українською, без реклами, програти не можна.<br>
-<i>19 free browser games for children aged 3 to 8, in Ukrainian and English. No ads, and nobody loses.</i>
+22 безкоштовні гри для дітей 3–8 років. Українською, без реклами, програти не можна.<br>
+<i>22 free browser games for children aged 3 to 8, in Ukrainian and English. No ads, and nobody loses.</i>
 </p>
 
 <p align="center"><a href="https://mazillka.github.io/kids-games/"><b>▶ Грати · Play</b></a></p>
@@ -17,9 +17,9 @@
 </p>
 <p align="center">
 <img src="shots/2.webp" width="24%" alt="Картки: вікторина з чотирма комахами">
-<img src="shots/7.webp" width="24%" alt="Пазл: ракета зі шматочків">
+<img src="shots/10.webp" width="24%" alt="Ноїв ковчег: пари тварин">
 <img src="shots/8.webp" width="24%" alt="Чиста кімната: речі треба розкласти по місцях">
-<img src="shots/3.webp" width="24%" alt="Гараж Гайки">
+<img src="shots/11.webp" width="24%" alt="Піаніно з кольоровими клавішами">
 </p>
 
 ## Чому це зручно батькам
@@ -27,7 +27,8 @@
 - **Без реклами, покупок і реєстрації.** Нічого не надсилається з телефона.
 - **Працює без інтернету** після першого відкриття. Можна встановити на телефон, як застосунок.
 - **Помилка нічого не псує:** запитання просто повторюється.
-- **Для дорослих** (шестірню треба тримати 3 секунди): час гри на день, успіхи дитини, читання вголос, запис вашого голосу, українська чи англійська.
+- **Для дорослих** (шестірню треба тримати 3 секунди): час гри на день, успіхи дитини, читання вголос записаним голосом (жіночим чи чоловічим) або голосом телефона, запис вашого голосу, тиха музика, українська чи англійська.
+- **Альбом наліпок:** за кожен уперше пройдений рівень дитина отримує наліпку, усього їх 104.
 
 ## Ігри
 
@@ -37,6 +38,9 @@
 | <img src="garage/icon.svg" width="44" alt=""> | [Гараж Гайки](https://mazillka.github.io/kids-games/garage/) | Склади машинку, пофарбуй і поїхали |
 | <img src="rainbow/icon.svg" width="44" alt=""> | [Веселкові рятівники](https://mazillka.github.io/kids-games/rainbow/) | Розвеселяй хмаринки веселкою й рятуй друзів |
 | <img src="tales/icon.svg" width="44" alt=""> | [Казки Зорика](https://mazillka.github.io/kids-games/tales/) | Шість історій із малюнками |
+| <img src="bible/icon.svg" width="44" alt=""> | [Біблійні історії](https://mazillka.github.io/kids-games/bible/) | Вісім історій із малюнками: Ной, Мойсей, Різдво |
+| <img src="ark/icon.svg" width="44" alt=""> | [Ноїв ковчег](https://mazillka.github.io/kids-games/ark/) | Знайди пари тварин і посади їх на корабель |
+| <img src="piano/icon.svg" width="44" alt=""> | [Піаніно](https://mazillka.github.io/kids-games/piano/) | Грай на кольорових клавішах і збирай пісеньки |
 | <img src="cards/icon.svg" width="44" alt=""> | [Картки](https://mazillka.github.io/kids-games/cards/) | Тварини, комахи, речі, кольори, цифри й фігури |
 | <img src="puzzle/icon.svg" width="44" alt=""> | [Пазл](https://mazillka.github.io/kids-games/puzzle/) | Склади картинку зі шматочків |
 | <img src="tidy/icon.svg" width="44" alt=""> | [Чиста кімната](https://mazillka.github.io/kids-games/tidy/) | Розклади речі по місцях і витри плями |
@@ -73,7 +77,9 @@ Pushing to `main` updates the site only if every test passes. If one fails, play
 |---|---|
 | `index.html`, `games/` | the main page and the settings for parents |
 | `zoryk/`, `garage/` | the two big games with learning modes |
-| the other game folders | seventeen small games on `shared/levels.js` |
+| the other game folders | twenty small games on `shared/levels.js` |
+| `album/` | the sticker album |
+| `voice/` | the recorded voices, downloaded only when a grown-up turns reading aloud on |
 | `shared/` | drawing, animals, pictures, saving, sound, language, speech |
 | `sw.js`, `manifest.webmanifest` | offline copy and installing |
 | `inline.py` | joins each page into one file, so a phone never mixes two versions |
@@ -82,3 +88,7 @@ Pushing to `main` updates the site only if every test passes. If one fails, play
 | `AGENTS.md`, `.claude/skills/` | instructions for AI agents |
 
 Saved progress stores level numbers, so do not reorder levels. What has changed: [CHANGELOG.md](CHANGELOG.md).
+
+## Voices
+
+The files in `voice/` were made with [LilTTS](https://pypi.org/project/liltts/) (code Apache-2.0, model weights MIT, trained on speech published under CC BY 4.0). The songs in the piano game are folk tunes or old melodies that belong to everyone.

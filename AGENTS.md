@@ -18,16 +18,21 @@ Free browser games for young children (about 3 to 8), played mostly on phones. L
 |---|---|
 | `index.html`, `games/` | main page: choose a game, settings for parents |
 | `zoryk/`, `garage/` | the games: `game.js` is the game, `lesson.js` its learning mode |
-| `wash/`, `choir/`, `stars/`, `umbrella/`, `paint/`, `order/`, `hide/`, `nanny/`, `flower/`, `rocket/`, `garland/`, `cards/`, `puzzle/`, `tidy/`, `dress/`, `tales/`, `rainbow/` | small games on `shared/levels.js`: `game.js` holds levels, input and drawing |
+| `wash/`, `choir/`, `stars/`, `umbrella/`, `paint/`, `order/`, `hide/`, `nanny/`, `flower/`, `rocket/`, `garland/`, `cards/`, `puzzle/`, `tidy/`, `dress/`, `tales/`, `rainbow/`, `ark/`, `bible/`, `piano/` | small games on `shared/levels.js`: `game.js` holds levels, input and drawing |
 | `shared/common.js` | saving, language, sound, voice, play time, button size |
 | `shared/learn.js` | letters, numbers, colours, difficulty steps, recordings; every page uses it |
 | `shared/base.js` | canvas drawing, cards, title screen, main loop |
 | `shared/levels.js` | title → request → play → thank you, saving, keys; used by the small games |
 | `shared/pics.js` | 132 named pictures by topic (`SETS`): cards, jigsaw, tidy room |
 | `shared/mole.js` | Zoryk and his friends, for the digging game and the tales |
+| `shared/book.js` | the picture book reader for `tales/` and `bible/` |
+| `shared/people.js` | people, the ark and the dove for `ark/` and `bible/` |
 | `shared/pets.js` | animals shared by several games: `beast('fox', joy, bow)` |
 | `shared/lesson.js` | questions of the learning modes |
 | `shared/parents.js`, `parents.css` | progress, play time, reading aloud, recording |
+| `album/` | sticker album: one sticker per finished level, counted from the saves by `STAGES` in `shared/common.js` |
+| `voice/` | recorded Ukrainian voices, one file each. A new or changed sentence is read by the phone until it is recorded; the tests name the missing ones |
+| `shots/` | pictures for the README and for shared links (`og/` has one per game) |
 | `kitty.html`, `js/`, `style.css` | the hidden game |
 | `sw.js`, `inline.py` | offline copy; joins each page into one file for publishing |
 

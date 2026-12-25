@@ -33,7 +33,9 @@ A learning mode is a `lesson.js` like `garage/lesson.js`, on top of `shared/less
 
 ## 3. Connect it
 
-- a card in `index.html` and an entry in `games/games.js`
+- a card in one of the three groups in `index.html`, an entry in `games/games.js` and the number of levels in `STAGES` in `shared/common.js` (the sticker album counts by it)
+- the `og:` lines in its page and a picture 1200×630 in `shots/og/`
+- recorded voices: the tests list the sentences missing from `voice/*.bin`; tell the user if they cannot be recorded
 - `PAGES` in `sw.js`
 - the lists in `tests/run.sh` and `.github/workflows/test.yml`
 - `README.md`, `AGENTS.md`, `CHANGELOG.md`
