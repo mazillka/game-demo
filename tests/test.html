@@ -129,11 +129,13 @@ async function walk() {
   for (; t.G.s.mode != 'end' && rounds < 60; rounds++) { until(boxed); tap('ok'); until(() => t.G.s.mode == 'end' || boxed()); }
   check('the whole story can be played with visible buttons', t.G.s.mode == 'end' && t.G.s.stars.filter(Boolean).length == 12, [rounds, t.G.s]);
   until(boxed); tap('redo'); tap('cx'); tap('alt'); check('the ending leads home', t.G.s.mode == 'title', t.G.s.mode);
-  tap('lv'); const tabs = [...t.$('tabs').children]; tap(tabs[1]); const cards = t.$('games').children.length;
-  for (let i = 0; i < cards; i++) { tap(t.$('games').children[i]); if (t.G.s.mode == 'story') tap('skip'); tap('ok'); for (let j = 0; j < 40; j++) { t.G.step(.05); t.G.draw(); } if (t.$('box').hidden) tap('pause'); tap('alt'); if (!t.$('map').open) { tap('lv'); tap(tabs[1]); } }
+  tap('lv'); const tabs = [...t.$('tabs').children]; for (const [n, id] of [[1, 'games'], [4, 'lessons']]) { tap(tabs[n]); const cards = t.$(id).children.length;
+  for (let i = 0; i < cards; i++) { tap(t.$(id).children[i]); if (t.G.s.mode == 'story') tap('skip'); tap('ok'); for (let j = 0; j < 40; j++) { t.G.step(.05); t.G.draw(); } if (t.$('box').hidden) tap('pause'); tap('alt'); if (!t.$('map').open) { tap('lv'); tap(tabs[n]); } } }
   for (const [n, id] of [[0, 'lvls'], [2, 'heroes'], [2, 'wears'], [2, 'shots'], [3, 'album']]) { tap(tabs[n]); if (id != 'lvls') for (let i = 0; i < t.$(id).children.length; i++) if (!t.$(id).children[i].disabled) tap(t.$(id).children[i]); }
   tap('certb'); tap('cx'); tap('house'); t.G.draw(); tap('deco'); tap('px'); tap('out'); if (t.$('map').open) tap('mx');
-  tap('gear'); for (const i of ['easy', 'easy', 'snd2', 'snd2', 'limit', 'limit', 'limit', 'limit', 'lang', 'moveb']) { tap(i); if (i == 'lang') for (let j = 0; j < 3; j++) t.G.draw(); } tap('vx'); tap('sx');
+  tap('gear'); const parts = [...t.$('stabs').children]; for (const i of ['easy', 'easy', 'snd2', 'snd2', 1, 'recb']) typeof i == 'number' ? tap(parts[i]) : tap(i);
+  for (const b of [...t.$('rtabs').children]) { tap(b); if (!t.$('rl').children.length) errors.push('empty voice list'); } tap('rx');
+  tap(parts[2]); for (const i of ['limit', 'limit', 'limit', 'limit', 'repb', 'qx', 'moveb', 'vx']) tap(i); tap(parts[0]); tap('lang'); for (let j = 0; j < 3; j++) t.G.draw(); tap('sx');
   check('no errors anywhere on the way', !errors.length && !t.$('oops').open, errors);
 
   // the crash window
@@ -171,12 +173,25 @@ async function second() {
     check(kind + ': one right gnome each time', !bad && t.G.s.found == 9, [bad, t.G.s.found, t.G.lessonState()]);
   }
   // what the child misses comes back more often
-  const picks = async known => { t = await open({ 'veselka-v': '2', 'veselka-learn': known }); t.G.lesson('num'); t.$('ok').click(); let c = 0; for (let i = 0; i < 900; i++) { t.G.pickTask(); if (t.G.lessonState().want == '7') c++; } return c; };
+  const picks = async known => { t = await open({ 'veselka-v': '2', 'veselka-learn': known, 'veselka-steps': '{"num":5}' }); t.G.lesson('num'); t.$('ok').click(); let c = 0; for (let i = 0; i < 900; i++) { t.G.pickTask(); if (t.G.lessonState().want == '7') c++; } return c; };
   const hard = await picks('{"num7":3}'), plain = await picks('{}'), easy = await picks('{"num7":-2}');
   check('missed numbers come more often, known ones less', hard > plain * 2 && easy < plain * .6 && easy > 0, [hard, plain, easy]);
   t = await open({ 'veselka-v': '2', 'veselka-learn': '{oops' }); t.G.lesson('num'); t.$('ok').click(); for (let i = 0; i < 40; i++) t.G.step(.05);
   const { want } = t.G.lessonState(); t.G.answer(false); check('a miss is remembered', JSON.parse(localStorage.getItem('veselka-learn'))['num' + want] == 1, localStorage.getItem('veselka-learn'));
   for (let i = 0; i < 20; i++) t.G.step(.05); t.G.answer(true); check('a second try does not wipe the miss', JSON.parse(localStorage.getItem('veselka-learn'))['num' + want] == 1 && t.G.s.found == 1, localStorage.getItem('veselka-learn'));
+
+  // learning levels
+  const finish = right => { for (let n = 0; n < 10; n++) { for (let i = 0; i < 80 && t.G.lessonState().syms.length < 3; i++) t.G.step(.05); if (n >= right) { t.G.answer(false); for (let i = 0; i < 10; i++) t.G.step(.05); } t.G.answer(true); for (let i = 0; i < 60 && t.G.lessonState().syms.length; i++) t.G.step(.05); } };
+  t = await open({ 'veselka-v': '2' }); const few = new Set(); t.G.lesson('abc'); t.$('ok').click(); for (let i = 0; i < 200; i++) { t.G.pickTask(); few.add(t.G.lessonState().want); } check('a beginner meets five letters', few.size == 5, [...few]);
+  t.G.lesson('num'); t.$('ok').click(); finish(10); check('doing well opens more', t.G.stepOf('num') == 1 && /Сходинка 2/.test(t.$('bp').textContent), [t.G.stepOf('num'), t.$('bp').textContent]);
+  t.$('ok').click(); finish(6); check('a middling round keeps the step', t.G.stepOf('num') == 1); t.$('ok').click(); finish(1); check('a hard round quietly goes back', t.G.stepOf('num') == 0 && !/Сходинка/.test(t.$('bp').textContent), t.$('bp').textContent);
+  t.G.setStep('num', 5); t.G.lesson('num'); t.$('ok').click(); finish(10); check('the last step is the end', t.G.stepOf('num') == 5 && !/Сходинка/.test(t.$('bp').textContent));
+  const odd = []; for (const lang of ['', 'en']) for (const kind of ['abc', 'num', 'hue', 'cnt', 'first', 'sum']) for (let n = 0; n < 6; n++) { t = n ? t : await open({ 'veselka-v': '2', 'veselka-lang': lang }); t.G.setStep(kind, n); t.G.lesson(kind); t.$('ok').click(); for (let i = 0; i < 30; i++) t.G.step(.05); t.G.draw(); const L = t.G.lessonState(); if (new Set(L.syms).size != 3 || !L.syms.includes(L.want) || L.syms.includes(undefined)) odd.push([lang, kind, n, L]); }
+  check('every step of every game can be played in both languages', !odd.length, odd);
+  t = await open({ 'veselka-v': '2', 'veselka-steps': '{oops', 'veselka-learn': '{"num2":-1,"num3":2,"hue#e8283c":1}' }); t.$('gear').click(); t.$('stabs').children[2].click(); t.$('repb').click(); const rows = () => [...t.$('ql').children];
+  check('parents see what is known and what is not', rows().length == 6 && /Знає: 2.*плутає: 3/.test(rows()[1].textContent) && /червоний/.test(rows()[2].textContent) && /Ще не грали/.test(rows()[0].textContent), rows().map(r => r.textContent));
+  rows()[0].lastElementChild.previousElementSibling.click(); check('and can change the step', t.G.stepOf('abc') == 1 && /: 2 з 6/.test(rows()[0].textContent), rows()[0].textContent); t.$('qx').click(); t.$('sx').click();
+  t.$('lv').click(); t.$('tabs').children[4].click(); check('the learning games have their own tab', t.$('lessons').children.length == 6 && /2 з 6/.test(t.$('lessons').firstChild.textContent)); t.$('lessons').children[1].click(); t.$('alt').click(); check('and leaving returns there', !t.$('lessons').parentElement.hidden && t.$('map').open);
 
   // picture hints
   const shows = [], bad = [];
@@ -197,7 +212,7 @@ async function second() {
   const played = [], later = async (f = () => true) => { for (let i = 0; i < 200 && !f(); i++) await fetch('run.sh?' + i, { cache: 'no-store' }); await wait(50); };
   const fake = (ok = true) => { t.w.Audio = class { constructor(u) { this.u = u; } play() { played.push(this.u); return Promise.resolve(); } pause() { } }; t.w.navigator.mediaDevices.getUserMedia = async () => { if (!ok) throw new Error('no'); return { getTracks: () => [{ stop() { played.stopped = (played.stopped || 0) + 1; } }] }; }; t.w.MediaRecorder = class { mimeType = 'audio/webm'; start() { } stop() { this.ondataavailable({ data: new t.w.Blob(['voice']) }); this.onstop(); } }; };
   const rowButton = (r, b) => t.$('rl').children[r].querySelectorAll('button')[b];
-  t = await open({ 'veselka-v': '2' }); fake(); t.$('gear').click(); t.$('recb').click(); check('eight phrases to record', t.$('rl').children.length == 8 && t.$('rec').open);
+  t = await open({ 'veselka-v': '2' }); fake(); t.$('gear').click(); t.$('recb').click(); check('phrases to record', t.$('rl').children.length == 11 && t.$('rec').open);
   rowButton(0, 0).click(); await later(); check('others wait while recording', rowButton(1, 0).disabled && rowButton(0, 0).textContent == 'Стоп', rowButton(0, 0).textContent);
   rowButton(0, 0).click(); await later(() => t.G.clips().go && !rowButton(0, 1).disabled); check('the recording is kept and the microphone is off', !!t.G.clips().go && played.stopped == 1 && !rowButton(0, 1).disabled, [Object.keys(t.G.clips()), played.stopped]);
   t.$('rx').click(); t.$('sx').click(); t.G.start(0); check('the game speaks with it, even without the phone voice', played.length == 1, played);
@@ -205,6 +220,14 @@ async function second() {
   t = await open({ 'veselka-v': '2' }); fake(false); await later(() => t.G.clips().go); check('it is still there next time', !!t.G.clips().go);
   t.$('gear').click(); t.$('recb').click(); rowButton(1, 0).click(); await later(); check('no microphone: a clear message', /мікрофон/.test(t.$('rs').textContent) && !rowButton(1, 0).disabled, t.$('rs').textContent);
   rowButton(0, 2).click(); check('deleting asks first', !!t.G.clips().go && rowButton(0, 2).textContent == 'Точно?'); rowButton(0, 2).click(); await later(() => !t.G.clips().go); check('then deletes', !t.G.clips().go);
+
+  // letters, numbers and names in a parent's voice; the next question waits for "yes"
+  t = await open({ 'veselka-v': '2' }); fake(); played.length = 0; let last; t.w.Audio = class { constructor(u) { this.u = u; last = this; } play() { played.push(this.u); this.paused = false; return Promise.resolve(); } pause() { this.paused = true; } };
+  Object.assign(t.G.clips(), { find: 'find', yes: 'yes', no: 'no', num1: 'n1', num2: 'n2', num3: 'n3' }); t.G.lesson('num'); t.$('ok').click(); for (let i = 0; i < 30; i++) t.G.step(.05);
+  const first = 'n' + t.G.lessonState().want; last.onended(); check('it asks with the recorded number', played.join() == 'find,' + first, played); last.ended = true; last.onended();
+  t.G.answer(false); check('a miss says no', played.at(-1) == 'no', played); last.ended = true; last.onended(); check('and asks again', played.at(-1) == 'find', played); last.onended(); last.ended = true; last.onended();
+  for (let i = 0; i < 20; i++) t.G.step(.05); t.G.answer(true); check('a hit says yes', played.at(-1) == 'yes', played); for (let i = 0; i < 60 && t.G.lessonState().syms.length < 3; i++) t.G.step(.05); check('the next question waits', played.at(-1) == 'yes', played); last.ended = true; last.onended(); check('then comes', played.at(-1) == 'find', played);
+  t.$('pause').click(); check('pause stops the voice', last.paused);
 }
 
 async function family() {
@@ -238,7 +261,7 @@ async function family() {
   t = await open();
   for (const kind of ['abc', 'num', 'hue']) {
     t.G.lesson(kind); t.$('ok').click(); t.play(false, 200); check(`${kind}: nothing is lost by waiting`, t.G.s.run && t.G.s.hp == 10 && t.G.s.want != '' && t.G.s.gn == 3, t.G.s);
-    const f = t.G.s.found, seen = new Set(); t.play(true, 3000, () => { seen.add(t.G.s.want); }); check(`${kind}: ten finds finish the lesson`, f == 0 && t.G.s.found == 10 && !t.G.s.run && !t.$('box').hidden && seen.size > 3, t.G.s);
+    const f = t.G.s.found, seen = new Set(); t.play(true, 3000, () => { seen.add(t.G.s.want); }); check(`${kind}: ten finds finish the lesson`, f == 0 && t.G.s.found == 10 && !t.G.s.run && !t.$('box').hidden && seen.size > 2, t.G.s);
   }
   t.G.start(0); check('a normal level follows a lesson', t.G.s.learn == '' && !t.$('hp').hidden, t.G.s);
 
@@ -249,14 +272,16 @@ async function family() {
   t.$('bm').value = 4; t.$('bd').value = 31; t.$('bd').onchange(); check('impossible dates are corrected', localStorage.getItem('veselka-birthday') == '04-30', localStorage.getItem('veselka-birthday'));
 
   // moving progress between phones
-  const A = { 'veselka-v': '2', veselka2: '7', 'veselka-top': '7', 'veselka-stars': '[3,3,3,3,3,1,2]', 'veselka-met': 'nsu', 'veselka-house': '["rug","sofa"]', 'veselka-best': '321', 'veselka-wear': 'scarf', 'veselka-shot': 'star', 'veselka-hero': 'owl' };
-  t = await open(A); const cA = t.G.code(); check('the code is 16 characters', /^([0-9A-Z]{4}-){3}[0-9A-Z]{4}$/.test(cA), cA);
+  const A = { 'veselka-v': '2', veselka2: '7', 'veselka-top': '7', 'veselka-stars': '[3,3,3,3,3,1,2]', 'veselka-met': 'nsu', 'veselka-house': '["rug","sofa"]', 'veselka-best': '321', 'veselka-wear': 'scarf', 'veselka-shot': 'star', 'veselka-hero': 'owl', 'veselka-daily': '{"d":"x","n":5}', 'veselka-steps': '{"abc":3,"first":5,"sum":1}' };
+  t = await open(A); const cA = t.G.code(); check('the code is 20 characters', /^([0-9A-Z]{4}-){4}[0-9A-Z]{4}$/.test(cA), cA);
   const enter = async c => { t.$('gear').click(); t.$('moveb').click(); t.$('codein').value = c; t.$('apply').click(); const ok = /Готово/.test(t.$('v3').textContent); t = await open({}, true); return ok; };
   t = await open(); check('a code moves everything', await enter(cA.toLowerCase().replaceAll('-', ' ')) && t.G.code() == cA, [cA, t.G.code()]);
   t = await open({ 'veselka-v': '2', veselka2: '1', 'veselka-top': '9', 'veselka-stars': '[1,1,1,1,1,3,3,3]', 'veselka-met': 'nk', 'veselka-house': '["pic"]', 'veselka-best': '500' }); await enter(cA);
   check('a code never takes progress away', t.G.s.stars.join('') == '333333330000' && t.G.s.record == 500 && t.G.s.items.length == 3 && t.G.s.met.length == 4 && t.openLevels().split(',').length == 10, t.G.s);
-  const before = t.G.code(); let accepted = 0; for (let i = 0; i < 16; i++) { const p = i + (i >> 2), bad = cA.slice(0, p) + (cA[p] == '7' ? '8' : '7') + cA.slice(p + 1); t.$('codein').value = bad; t.$('apply').click(); if (/Готово/.test(t.$('v3').textContent)) accepted++; }
+  const before = t.G.code(); let accepted = 0; for (let i = 0; i < 20; i++) { const p = i + (i >> 2), bad = cA.slice(0, p) + (cA[p] == '7' ? '8' : '7') + cA.slice(p + 1); t.$('codein').value = bad; t.$('apply').click(); if (/Готово/.test(t.$('v3').textContent)) accepted++; }
   check('mistyped codes are refused and change nothing', !accepted && t.G.code() == before, accepted);
+  t = await open({ 'veselka-v': '2', 'veselka-steps': '{"sum":4}' }); await enter(cA); check('presents and learning steps move too, never down', t.G.daily() == 5 && ['abc', 'first', 'sum', 'num'].map(t.G.stepOf).join() == '3,5,4,0', [t.G.daily(), t.G.code()]);
+  t = await open({ 'veselka-v': '2', 'veselka-steps': '{"abc":2}' }); check('old 16-character codes still work', await enter('EZZX-G00V-08M2-WT32') && t.G.s.stars.slice(0, 7).join('') == '3333312' && t.G.s.record == 321 && t.G.s.items.length == 2 && t.G.stepOf('abc') == 2, t.G.s);
 
   t = await open({ 'veselka-v': '2', 'veselka-top': '11' }); t.$('lv').click(); t.$('tabs').children[3].click(); check('no certificate before the witch', t.$('certb').disabled); t.$('map').close();
   t = await open({ 'veselka-v': '2', 'veselka-top': '12', 'veselka-stars': '[3,3,3,3,3,3,3,3,3,3,3,3]' }); t.$('lv').click(); t.$('tabs').children[3].click(); t.$('certb').click();

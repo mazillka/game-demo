@@ -11,7 +11,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 | Bosses | Witch | Witch and Gnome King |
 | Languages | Ukrainian | Ukrainian and English |
 | Works offline / installs as an app | No | Yes |
-| Game file | 175 KB | 275 KB |
+| Game file | 175 KB | 283 KB |
 
 ## New in the game
 
@@ -37,15 +37,17 @@ Everything that differs between the original `Киця Веселка v2.html` a
 - **Letters, numbers and colours:** gnomes carry signs, and the child hits the one that is asked for. There is no way to lose.
 - **Certificate:** after the witch, a picture with the child's name and stars to save or share.
 - **Birthday:** cake, balloons and a greeting on the child's day.
-- **Moving progress:** a 16-character code adds stars and stickers to another phone, without erasing what is there.
+- **Moving progress:** a 20-character code adds stars, stickers, daily presents and learning steps to another phone. Older 16-character codes still work, without erasing what is there.
 - **Friends' house:** freed friends move in. Eight decorations cost 28 of the 36 stars; buying them doesn't lock outfits or shots.
 - **Play time.** Grown-ups can set 10, 15 or 20 minutes a day. The level can be finished, then the cat falls asleep until tomorrow.
 - **Holidays.** Painted eggs around Easter, a flag and wreath for Independence Day, falling leaves in autumn.
 - **More learning games.** Count the apples, find a word's first letter, and add two numbers.
 - **Learning adapts.** Letters, numbers and colours the child misses come back more often.
+- **Learning grows with the child.** Each learning game has six steps, from three numbers or five letters up to all of them. The games have their own Learn tab.
+- **Page for parents.** Shows what the child knows, what they still mix up and today's play time. Difficulty can be changed there.
 - **Picture hints.** A small animation before a level shows what is new in it, so reading is not needed.
 - **Present of the day.** One gift a day with one of twelve new stickers. Nothing is lost by skipping a day.
-- **Your own voice.** Grown-ups can record eight phrases in Settings. Recordings stay on the phone.
+- **Your own voice.** Grown-ups can record phrases, letters, numbers, colours and friends' names in Settings. Recordings stay on the phone.
 
 ## Changed behaviour
 
@@ -65,7 +67,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 - **Settings:** a gear on the title screen opens easy mode, sound, reading aloud, language, birthday and moving progress. The birthday and name stay on the phone.
 - **Hints:** levels 2, 4–7 and 9 have new or longer ones.
 - **Old saves** convert automatically.
-- **Settings are for grown-ups.** Hold the gear for three seconds to open them.
+- **Settings are for grown-ups.** Hold the gear for three seconds to open them. They are split into Game, Voice and Parents.
 - **Crashes have a way out.** An "Oops!" window restarts the game with its progress.
 
 ## Phones and tablets
@@ -87,7 +89,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
-- There are 156 automatic tests and a README. The site updates only when every test passes.
+- There are 175 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 

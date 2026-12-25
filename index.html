@@ -155,24 +155,39 @@ dialog::backdrop{background:#2b1b5e99}
 #rl div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px 0;border-top:2px solid #e6d9c3}#rl p{grid-column:1/-1;font-weight:800;margin:0}
 #rl button{font-size:14px;padding:4px 2px;min-height:44px}#rl .on button:first-of-type{background:var(--pink);color:#fff}#rs{min-height:1.4em;font-weight:800}
 @media(max-width:340px){#rl button{font-size:12px}}
+#stabs,#rtabs{display:flex;gap:6px;margin:8px 0 4px}#set #stabs button,#rtabs button{flex:1;width:auto;margin:0;min-height:44px;padding:4px 2px;font-size:15px}#stabs [aria-pressed=true],#rtabs [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#rtabs{gap:4px}#rtabs button{flex:1 1 auto;font-size:13px}
+#rec[open],#report[open]{display:flex;flex-direction:column;overflow:hidden}#rl,#ql{overflow:auto;touch-action:pan-y;min-height:0;flex:0 1 auto}#rec>:not(#rl),#report>:not(#ql){flex:none}
+#rl.short div{grid-template-columns:44px repeat(3,1fr);align-items:center}#rl.short p{grid-column:auto;font-size:22px}
+#report{width:min(420px,calc(100% - 24px))}#report p{margin:6px 0;font-size:16px}
+#ql div{display:grid;grid-template-columns:44px 1fr 44px;gap:2px 8px;align-items:center;border-top:2px solid #e6d9c3;padding:6px 0}#ql button{min-height:44px;padding:0;font-size:22px}#ql div p{margin:0}#ql p:nth-child(2){font-weight:800}#ql p:last-child{grid-column:1/-1;font-size:15px;user-select:text}
+#games{grid-template-columns:1fr 1fr}#games>*,#games>:nth-child(2),#games>:nth-child(3){grid-column:auto}#games>.wide{grid-column:1/-1}
+#lessons button{padding:10px 4px;font-size:17px}#lessons canvas{width:min(96px,100%);height:auto;aspect-ratio:1}#lessons span{letter-spacing:0;font-size:14px}
+@media(max-width:380px){#lessons button{font-size:14px}#tabs{gap:4px}}
+@media(max-height:460px){#set[open]{display:block;width:min(620px,calc(100% - 24px))!important}.sec:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}#set .sec button{margin:0}#lessons{grid-template-columns:repeat(6,1fr)}#lessons canvas{width:60px}#rec h2,#report h2{font-size:20px}#rp{display:none}#rec[open],#report[open]{padding:8px 14px}#rec .go,#report .go{padding:6px;font-size:18px}}
+@media(max-width:340px){#rtabs{flex-wrap:wrap}#tabs button{flex:1 1 auto;font-size:11px;letter-spacing:-.3px}}
 </style>
 <div id="boss" role="img" hidden><canvas id="hag"></canvas><div id="bar"><div id="power"></div></div></div>
 <div id="title"><h1>Киця Веселка</h1>
   <div id="btns"><button class="go" id="cont" hidden>Продовжити</button><button class="go" id="play">Нова гра</button><button id="lv">Рівні</button></div>
   <button id="daily" hidden><canvas width="96" height="96"></canvas></button><p id="tip" role="status" hidden></p><button id="gear"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2L7 7M17 17l2.8 2.8M19.8 4.2L17 7M7 17l-2.8 2.8"/></svg></button>
 </div>
-<dialog id="map" tabindex="-1"><div id="tabs"><button></button><button></button><button></button><button></button></div>
+<dialog id="map" tabindex="-1"><div id="tabs"><button></button><button></button><button></button><button></button><button></button></div>
   <div class="tab"><div id="lvls" class="grid"></div></div>
   <div class="tab" hidden><div id="games" class="grid"></div></div>
   <div class="tab" hidden><h2 id="ht"></h2><div id="heroes" class="grid"></div><h2 id="wt"></h2><div id="wears" class="grid"></div><h2 id="sht"></h2><div id="shots" class="grid"></div></div>
   <div class="tab" hidden><div id="pair"><button class="go" id="house"></button><button id="certb"></button></div><h2 id="at"></h2><p id="fact" role="status"></p><div id="album" class="grid"></div></div>
+  <div class="tab" hidden><div id="lessons" class="grid"></div></div>
   <button id="mx">Закрити</button></dialog>
 <div id="room" hidden><div id="purse"></div><button id="deco"></button><button id="out"></button></div>
 <dialog id="shop" aria-labelledby="pt"><h2 id="pt"></h2><div id="goods" class="grid"></div><button id="px"></button></dialog>
-<dialog id="set" aria-labelledby="st"><h2 id="st"></h2><button id="easy"></button><button id="snd2"></button><button id="aloud"></button><button id="limit"></button><button id="lang"></button>
-  <fieldset><legend id="bl"></legend><select id="bd"></select><select id="bm"></select></fieldset>
-  <button id="recb"></button><button id="moveb"></button><button class="go" id="sx"></button></dialog>
-<dialog id="rec" aria-labelledby="rt"><h2 id="rt"></h2><p id="rp"></p><div id="rl"></div><p id="rs" role="status"></p><button class="go" id="rx"></button></dialog>
+<dialog id="set" aria-labelledby="st"><h2 id="st"></h2><div id="stabs"><button></button><button></button><button></button></div>
+  <div class="sec"><button id="easy"></button><button id="snd2"></button><button id="lang"></button></div>
+  <div class="sec" hidden><button id="aloud"></button><button id="recb"></button></div>
+  <div class="sec" hidden><button id="limit"></button><button id="repb"></button><button id="moveb"></button><fieldset><legend id="bl"></legend><select id="bd"></select><select id="bm"></select></fieldset></div>
+  <button class="go" id="sx"></button></dialog>
+<dialog id="report" aria-labelledby="qt"><h2 id="qt"></h2><p id="qp"></p><div id="ql"></div><button class="go" id="qx"></button></dialog>
+<dialog id="rec" aria-labelledby="rt"><h2 id="rt"></h2><p id="rp"></p><div id="rtabs"><button></button><button></button><button></button><button></button><button></button></div><div id="rl"></div><p id="rs" role="status"></p><button class="go" id="rx"></button></dialog>
 <dialog id="move" aria-labelledby="vt"><h2 id="vt"></h2><p id="v1"></p><output id="code"></output><button id="copy"></button><p id="v2"></p><input id="codein" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24"><button id="apply"></button><p id="v3" role="status"></p><button id="vx"></button></dialog>
 <dialog id="cert" aria-labelledby="ct"><h2 id="ct"></h2><canvas id="paper" width="1200" height="850" role="img"></canvas><input id="name" maxlength="24" autocomplete="off"><button class="go" id="save"></button><button id="cx"></button></dialog>
 <button id="skip" hidden>Пропустити</button><div id="cap" aria-live="polite" hidden></div>
@@ -422,8 +437,12 @@ let cache={};
 let aloud=false; // читає лише тоді, коли ввімкнули в налаштуваннях
 const voice=()=>window.speechSynthesis?.getVoices().find(v=>v.localService&&(eng?/^en/i:/^uk/i).test(v.lang));
 let clip=null,clips={}; // clips: записи рідного голосу, ключ -> адреса
-const hush=()=>{window.speechSynthesis?.cancel();clip?.pause();clip=null};
-function speak(k){if(mute||!clips[k])return;hush();clip=new Audio(clips[k]);clip.play().catch(()=>{})}
+const hush=()=>{window.speechSynthesis?.cancel();clip?.pause();clip=after=null};
+let after=null; // що сказати, коли скінчиться поточний запис
+const talking=()=>clip&&!clip.paused&&!clip.ended;
+// програє записи один за одним; false, якщо якогось потрібного немає («Знайди» не обов’язкове)
+function speak(...keys){if(mute||keys.some(k=>k!='find'&&!clips[k]))return false;hush();keys=keys.filter(k=>clips[k]);
+  const next=()=>{const k=keys.shift();if(!k){clip=null;const f=after;after=null;return f?.()}clip=new Audio(clips[k]);clip.onended=clip.onerror=next;clip.play().catch(()=>{})};next();return true}
 function say(t){hush();const v=aloud&&!mute&&voice();if(!v)return;const u=new SpeechSynthesisUtterance(t.replace(/[★☆]/g,''));u.voice=v;u.lang=v.lang;u.rate=.9;speechSynthesis.speak(u)}
 // малює fn один раз на окреме полотно, далі лише копіює; b=[ліво,верх,ширина,висота]
 function spr(key,b,x,y,s,fn,r=0,sx=1){
@@ -499,7 +518,7 @@ const spread=()=>Math.min(1.7,W/S/400);
 function burst(x,y,n,sp=220,stone){if(calm)n=n>>2;for(let i=0;i<n;i++){const a=Math.random()*TAU,v=sp*S*(.3+Math.random());bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120*S,l:.7+Math.random()*.7,c:stone?STONE[i%3]:RB[i%6],r:(stone?9:5)*S*(.5+Math.random()),stone,a})}}
 // планшети й режим «Версія для ПК» на телефоні: кнопки ростуть разом із грою, а vmin і vh ділимо, бо zoom множить і їх
 function zoomUI(){const z=matchMedia('(pointer:coarse)').matches?Math.max(1,Math.min(W/400,H/620)):1,r=document.documentElement.style;
-  r.setProperty('--vmin',Math.min(W,H)/100/z+'px');r.setProperty('--vh',H/100/z+'px');for(const i of['hud','boss','title','skip','cap','box','map','set','room','shop','move','cert','rec'])$(i).style.zoom=z}
+  r.setProperty('--vmin',Math.min(W,H)/100/z+'px');r.setProperty('--vh',H/100/z+'px');for(const i of['hud','boss','title','skip','cap','box','map','set','room','shop','move','cert','rec','report'])$(i).style.zoom=z}
 function resize(){const d=Math.min(2,devicePixelRatio||1);if(d==DPR&&W==innerWidth&&H==innerHeight)return;DPR=d;W=innerWidth;H=innerHeight;zoomUI();cv.width=W*DPR;cv.height=H*DPR;S=Math.min(W/400,H/620);HOR=H*.38;CX=W/2;CY=H*.94;cache={};paint(key());drawn=false;if(!/title|house/.test(mode))warmUp()}
 // малюнки рівня готуються наперед, по одному за кадр, щоб гра не смикалась, коли хтось з'являється вперше
 let warm=[],drawn=false; // drawn: нерухомий кадр уже намальовано
@@ -536,11 +555,11 @@ $('snd').onclick=()=>{mute=!mute;hush();keep('veselka-mute',+mute);wave()};
 const easyText=()=>$('easy').textContent=tr(`Легкий режим: ${easy?'так':'ні'}`,`Easy mode: ${easy?'on':'off'}`);
 function texts(){document.documentElement.lang=tr('uk','en');document.title=document.querySelector('h1').textContent=tr('Киця Веселка','Rainbow Kitty');
   $('cont').textContent=`${tr('Продовжити: рівень','Continue: level')}\u00a0${saved+1}`;$('play').textContent=top||saved?tr('Нова гра','New game'):tr('Грати','Play');$('lv').textContent=tr('Меню','Menu');$('lv').toggleAttribute('data-new',unseen());$('map').setAttribute('aria-label',tr('Меню','Menu'));$('mx').textContent=tr('Закрити','Close');$('skip').textContent=tr('Пропустити','Skip');
-  $('lang').textContent=tr('English','Українська');$('st').textContent=tr('Налаштування','Settings');$('sx').textContent=tr('Готово','Done');wave();limitText();recText();dailyText();$('vt').textContent=$('moveb').textContent=tr('Перенести прогрес','Move progress');$('v1').textContent=tr('Код цього телефона:','This phone’s code:');$('copy').textContent=tr('Скопіювати','Copy');$('v2').textContent=tr('Або введи тут код з іншого телефона. Зірочки й наліпки додадуться до твоїх.','Or enter a code from another phone here. Its stars and stickers are added to yours.');$('codein').setAttribute('aria-label',tr('Код з іншого телефона','Code from another phone'));$('apply').textContent=tr('Додати','Add');
+  $('lang').textContent=tr('English','Українська');$('st').textContent=tr('Налаштування','Settings');$('sx').textContent=tr('Готово','Done');wave();limitText();recText();report();sec(0);dailyText();$('vt').textContent=$('moveb').textContent=tr('Перенести прогрес','Move progress');$('v1').textContent=tr('Код цього телефона:','This phone’s code:');$('copy').textContent=tr('Скопіювати','Copy');$('v2').textContent=tr('Або введи тут код з іншого телефона. Зірочки й наліпки додадуться до твоїх.','Or enter a code from another phone here. Its stars and stickers are added to yours.');$('codein').setAttribute('aria-label',tr('Код з іншого телефона','Code from another phone'));$('apply').textContent=tr('Додати','Add');
   $('ct').textContent=$('certb').textContent=tr('Грамота','Certificate');$('name').placeholder=tr('Впиши своє ім’я','Type your name');$('name').setAttribute('aria-label',tr('Ім’я','Name'));$('save').textContent=tr('Зберегти картинку','Save picture');$('vx').textContent=$('cx').textContent=tr('Закрити','Close');
   aloudText();birthdayText();$('deco').textContent=tr('Прикрасити','Decorate');$('out').textContent=$('px').textContent=tr('Закрити','Close');$('pt').textContent=tr('Прикрась дім','Decorate the house');for(const[i,uk,en]of[['gear','Налаштування','Settings'],['snd','Звук','Sound'],['pause','Пауза','Pause'],['c','Поле гри','Game field']])$(i).setAttribute('aria-label',tr(uk,en));easyText()}
 $('snd2').onclick=()=>$('snd').click();// налаштування для дорослих: кнопку тримають 3 секунди; клавіатура й читач екрана відкривають одразу
-let hold=0;const settings=()=>{letGo();$('tip').hidden=true;aloudText();limitText();recText();$('set').showModal()},letGo=()=>{clearTimeout(hold);hold=0;$('gear').className=''};
+let hold=0;const settings=()=>{letGo();$('tip').hidden=true;aloudText();limitText();recText();sec(0);$('set').showModal()},letGo=()=>{clearTimeout(hold);hold=0;$('gear').className=''};
 $('gear').onpointerdown=()=>{letGo();$('gear').className='hold';hold=setTimeout(settings,3000)};
 for(const n of['pointerleave','pointercancel','blur'])$('gear').addEventListener(n,letGo);
 $('gear').onclick=e=>{if(!e.detail)return settings();letGo();if($('set').open)return;$('tip').textContent=tr('Для дорослих: потримай 3 секунди','For grown-ups: hold for 3 seconds');$('tip').hidden=false;setTimeout(()=>$('tip').hidden=true,3000)};$('sx').onclick=()=>$('set').close();
@@ -562,13 +581,11 @@ function games(){const open=won(LAST)||top>LAST,go=f=>()=>{$('map').close();$('b
   const story=card(()=>{drawCat(56,132,.62,0,{wear});at(118,132,.62,()=>gnome({k:'n'}))},tr('Звичайна гра','Main game'),`${tr('рівень','level')} ${saved+1}`,false,go(()=>{from=-1;saved?start(saved):fresh()}));story.className='go wide';
   $('games').replaceChildren(story,
     card(()=>{at(28,128,.62,()=>gnome({k:'s'}));at(72,134,.95,()=>gnome({k:'k'}));at(118,128,.7,()=>gnome({k:'n'}))},tr('Нескінченна гра','Endless game'),open?`${tr('Рекорд','Best')}: ${record}`:tr('після відьми','after the witch'),!open,go(()=>start(LAST+1))),
-    card(()=>{at(106,134,.72,()=>animal('bear',{happy:1,horn:1}));drawCat(56,134,.62,0,{wear:'none'})},tr('Удвох','Two players'),'',false,go(()=>start(LAST+1,true))),
-    card(()=>board(tr('А','A'),72,72,2.2),tr('Літери','Letters'),'',false,go(()=>lesson('abc'))),
-    card(()=>board('1',72,72,2.2),tr('Числа','Numbers'),'',false,go(()=>lesson('num'))),
-    card(()=>{at(72,72,2.2,()=>{path('M-27 -25 L27 -25 L27 25 L-27 25Z','#fffaf0');RB.forEach((c,i)=>elo((i%3-1)*16,i<3?-9:9,7,7,c))})},tr('Кольори','Colours'),'',false,go(()=>lesson('hue'))),
-    card(()=>{apple(38,92,2.6);apple(106,92,2.6);apple(72,44,2.6)},tr('Порахуй','Count'),'',false,go(()=>lesson('cnt'))),
-    card(()=>board(tr('А…','A…'),72,72,2.2),tr('Перша літера','First letter'),'',false,go(()=>lesson('first'))),
-    card(()=>board('1+2',72,72,2.2),tr('Додай','Adding'),'',false,go(()=>lesson('sum'))))}
+    card(()=>{at(106,134,.72,()=>animal('bear',{happy:1,horn:1}));drawCat(56,134,.62,0,{wear:'none'})},tr('Удвох','Two players'),'',false,go(()=>start(LAST+1,true))))}
+function lessons(){const L=(k,uk,en,draw)=>card(draw,tr(uk,en),tr(`${stepOf(k)+1} з ${STEPS}`,`${stepOf(k)+1} of ${STEPS}`),false,()=>{$('map').close();$('box').hidden=true;from=4;lesson(k)});
+  $('lessons').replaceChildren(L('abc','Літери','Letters',()=>board(tr('А','A'),72,72,2.2)),L('num','Числа','Numbers',()=>board('1',72,72,2.2)),
+    L('hue','Кольори','Colours',()=>at(72,72,2.2,()=>{path('M-27 -25 L27 -25 L27 25 L-27 25Z','#fffaf0');RB.forEach((c,i)=>elo((i%3-1)*16,i<3?-9:9,7,7,c))})),
+    L('cnt','Порахуй','Count',()=>{apple(38,92,2.6);apple(106,92,2.6);apple(72,44,2.6)}),L('first','Перша літера','First letter',()=>board(tr('А…','A…'),72,72,2.2)),L('sum','Додай','Adding',()=>board('1+2',72,72,2.2)))}
 function levels(){
   $('lvls').replaceChildren(...LV.slice(0,LAST+1).map((L,i)=>{const n=stars[i]||0,b=card(()=>at(i==LAST?62:72,136,i==LAST?.75:.8,()=>i==LAST?witch(won(i)?{good:1}:{}):animal(L.k,won(i)?{happy:1}:{stone:1})),L.name?tx(L,'name'):tr('Відьма','Witch'),starText(n),i>top&&!won(i),()=>{$('map').close();$('box').hidden=true;from=0;start(i)});
     b.lastChild.setAttribute('aria-label',tr(`зірочок: ${n} з 3`,`${n} of 3 stars`));b.lastChild.setAttribute('role','img');b.dataset.n=i+1;if(i==saved)b.setAttribute('aria-current','true');return b}))}
@@ -610,7 +627,7 @@ const GIFTS=[ // подарунки дня: назва, name, факт, fact, м
  ['Равлик','Snail','Равлик усе життя носить свою хатку на спині.','A snail carries its house on its back all its life.',()=>at(72,84,1.5,()=>{path('M-40 22 Q-38 -14 -28 -14 Q-18 -12 -20 8 L30 10 Q40 14 42 22Z','#ffd9a0');path('M-32 -12 L-36 -26 M-25 -12 L-22 -26');elo(8,-6,25,24,'#c98bf0');path('M8 -6 Q14 -14 18 -4 Q18 8 4 6 Q-10 0 2 -18');el(-31,-3,2.6,3,INK)})],
  ['Рибка','Fish','У більшості риб немає повік, тож вони сплять із розплющеними очима.','Most fish have no eyelids, so they sleep with open eyes.',()=>at(72,72,1.4,()=>{path('M22 0 L46 -22 L46 22Z','#ff9a3c');elo(-6,0,36,25,'#ffb52e');path('M6 -22 Q-4 0 6 22');elo(-24,-5,7,7,'#fff');el(-25,-5,3.4,3.4,INK);path('M-36 10 Q-28 14 -22 8')})],
  ['Зірка','Star','Удень зорі теж на небі, просто Сонце світить яскравіше.','Stars are in the sky by day too. The Sun just outshines them.',()=>{star(72,74,58);el(58,70,4.5,6,INK);el(86,70,4.5,6,INK);at(72,84,1,()=>path('M-10 0 Q0 9 10 0'))}]];
-let daily={d:'',n:0};try{const p=JSON.parse(localStorage.getItem('veselka-daily'));if(p?.d&&p.n>=0)daily=p}catch{}
+let daily={d:'',n:0};try{const p=JSON.parse(localStorage.getItem('veselka-daily'));if(p?.n>=0)daily=p}catch{}
 const dailyText=()=>{$('daily').hidden=daily.d==today();$('daily').setAttribute('aria-label',tr('Подарунок дня','Present of the day'))};
 $('daily').onclick=()=>{const G=GIFTS[daily.n];daily={d:today(),n:daily.n+1};keep('veselka-daily',JSON.stringify(daily));tune([523,659,784,1047],.09);burst(CX,H*.45,50,380);
   box(tr('Подарунок дня!','Present of the day!'),G?tr(`${G[0]}. ${G[2]}\nНова наліпка в альбомі!`,`${G[1]}. ${G[3]}\nA new sticker for your album!`):tr('Сьогодні в коробці салют!','Today there are fireworks inside!'),tr('Дякую!','Thank you!'),texts,'',null,'low');
@@ -661,7 +678,17 @@ function tick(dt){const o=played.s;if(played.d!=today())played={d:today(),s:0};p
 function sleepy(){from=-1;home();box(tr('Киця хоче спати','Kitty is sleepy'),tr('Було дуже весело! Приходь завтра.','That was fun! Come back tomorrow.'),tr('На добраніч','Good night'),()=>{},'',null,'low');speak('night')}
 function nightDraw(y,s){g.fillStyle='#1b1250a8';g.fillRect(0,0,W,H);{const m=spots.find(q=>q.k=='sun')||{x:W*.8,y:H*.17,r:26*S};el(m.x,m.y,m.r*1.06,m.r*1.06,'#ffe9a8')}for(let i=0;i<14;i++)el((i*137.5)%W,(i*61%40+4)/100*H,1.8*S,1.8*S,'#fff');drawCat(CX,y,s,0);
   g.fillStyle='#fff';g.textAlign='center';for(let i=0;i<3;i++){const t=calm?i/3:(T*.3+i/3)%1;g.globalAlpha=calm?1:Math.sin(t*Math.PI);g.font=`800 ${(16+t*18)*S}px "Shantell Sans","Comic Sans MS",sans-serif`;g.fillText('Z',CX+(48+t*46)*s,y-(128+t*52)*s)}g.globalAlpha=1}
-const limitText=()=>$('limit').textContent=tr(`Час гри на день: ${limit?limit+' хв':'без меж'}`,`Play time a day: ${limit?limit+' min':'no limit'}`);
+// налаштування трьома частинами: гра, голос, для батьків
+function sec(n){[...$('stabs').children].forEach((b,i)=>{b.textContent=[tr('Гра','Game'),tr('Голос','Voice'),tr('Батькам','Parents')][i];b.setAttribute('aria-pressed',i==n);b.onclick=()=>sec(i)});document.querySelectorAll('.sec').forEach((p,i)=>p.hidden=i!=n)}
+// сторінка для батьків: що дитина знає, у чому помиляється; складність можна змінити самому
+function report(){const m=played.d==today()?Math.floor(played.s/60):0,name=(k,x)=>k=='first'?word(x):k=='hue'?named(x):x;$('qt').textContent=$('repb').textContent=tr('Успіхи дитини','Child’s progress');$('qx').textContent=tr('Готово','Done');
+  $('qp').textContent=tr(`Сьогодні гра тривала ${m} хв.`,`Played today: ${m} min.`)+' '+tr('Складність змінюється сама. Кнопками − та + її можна поправити.','Difficulty changes by itself. Use − and + to correct it.');
+  $('ql').replaceChildren(...Object.entries(LESSONS).map(([k,L])=>{const row=document.createElement('div'),h=document.createElement('p'),p=document.createElement('p'),n=stepOf(k),list=f=>everything(k).filter(x=>f(+known[k+x]||0)).map(x=>name(k,x)).join(', '),good=list(v=>v<0),bad=list(v=>v>0);
+    const b=(t,d,off,say)=>{const b=document.createElement('button');b.textContent=t;b.disabled=off;b.setAttribute('aria-label',`${tr(L[0],L[1])}: ${say}`);b.onclick=()=>{setStep(k,n+d);const i=[...$('ql').children].indexOf(row);report();const c=$('ql').children[i].querySelectorAll('button');(c[d>0?1:0].disabled?c[d>0?0:1]:c[d>0?1:0]).focus()};return b};
+    h.textContent=tr(`${L[0]}: ${n+1} з ${STEPS}`,`${L[1]}: ${n+1} of ${STEPS}`);p.textContent=(good?tr('Знає: ','Knows: ')+good+'. ':'')+(bad?tr('Ще плутає: ','Still mixes up: ')+bad+'.':'')||tr('Ще не грали.','Not played yet.');
+    row.append(b('−',-1,!n,tr('легше','easier')),h,b('+',1,n==STEPS-1,tr('важче','harder')),p);return row}))}
+$('repb').onclick=()=>{report();$('report').showModal()};$('qx').onclick=()=>$('report').close();
+const limitText=()=>$('limit').textContent=tr(`Час на день: ${limit?limit+' хв':'без меж'}`,`Play time a day: ${limit?limit+' min':'no limit'}`);
 $('limit').onclick=()=>{limit={0:10,10:15,15:20}[limit]||0;keep('veselka-limit',limit);limitText()};
 
 /* ---------- день народження ---------- */
@@ -682,14 +709,17 @@ $('aloud').onclick=()=>{aloud=!aloud;keep('veselka-aloud',+aloud);aloudText();if
 window.speechSynthesis?.addEventListener?.('voiceschanged',aloudText);
 
 /* ---------- свій голос: записи лежать у IndexedDB цього телефона й нікуди не надсилаються ---------- */
-const PHRASES=[['go','Прожени злих гномиків!','Chase the angry gnomes away!'],['win','Молодець! Друг вільний!','Well done! Your friend is free!'],['lose','Нічого, спробуймо ще раз!','Never mind, let’s try again!'],['yes','Так, правильно!','Yes, that’s right!'],['no','Ні, пошукай ще!','No, look again!'],['end','Ура! Відьма стала доброю!','Hooray! The witch is kind now!'],['gift','Ось твій подарунок!','Here is your present!'],['night','На добраніч, сонечко!','Good night, sweetheart!']];
+const PHRASES=[['go','Прожени злих гномиків!','Chase the angry gnomes away!'],['win','Молодець! Друг вільний!','Well done! Your friend is free!'],['lose','Нічого, спробуймо ще раз!','Never mind, let’s try again!'],['yes','Так, правильно!','Yes, that’s right!'],['no','Ні, пошукай ще!','No, look again!'],['end','Ура! Відьма стала доброю!','Hooray! The witch is kind now!'],['gift','Ось твій подарунок!','Here is your present!'],['night','На добраніч, сонечко!','Good night, sweetheart!'],['find','Знайди…','Find…'],['count','Скільки яблук?','How many apples?'],['plus','…плюс…','…plus…']];
+// групи записів: фрази, літери, числа, кольори, друзі (назви для «Першої літери»)
+const VOICES=[()=>PHRASES,()=>[...LETTERS()].sort((a,b)=>a.localeCompare(b,eng?'en':'uk')).map(c=>['abc'+c,c,c]),()=>TENS.map(n=>['num'+n,n,n]),()=>Object.entries(HUES).map(([c,[uk,en]])=>['hue'+c,uk,en]),()=>HERO.slice(1).map(k=>['word'+k,word(k),word(k)])];let group=0;
 const clipStore=(m,f)=>new Promise((ok,no)=>{const r=indexedDB.open('veselka',1);r.onupgradeneeded=()=>r.result.createObjectStore('clips');r.onerror=no;r.onsuccess=()=>{const t=r.result.transaction('clips',m),q=f(t.objectStore('clips'));t.oncomplete=()=>{r.result.close();ok(q.result)};t.onerror=t.onabort=no}});
 const setClip=(k,b)=>{if(clips[k])URL.revokeObjectURL(clips[k]);if(b)clips[k]=URL.createObjectURL(b);else delete clips[k]};
-(async()=>{try{for(const[k]of PHRASES){const b=await clipStore('readonly',s=>s.get(k));if(b)setClip(k,b)}}catch{}})();
+(async()=>{try{const k=await clipStore('readonly',s=>s.getAllKeys()),b=await clipStore('readonly',s=>s.getAll());k.forEach((k,i)=>setClip(k,b[i]))}catch{}})();
 let mic=null,micFor='',sure='';
 function recText(){$('rt').textContent=$('recb').textContent=tr('Записати свій голос','Record your voice');$('rp').textContent=tr('Гра говоритиме твоїм голосом. Записи лишаються тільки на цьому телефоні.','The game will speak with your voice. Recordings stay on this phone only.');$('rx').textContent=tr('Готово','Done');
-  $('rl').replaceChildren(...PHRASES.map(([k,uk,en])=>{const row=document.createElement('div'),t=document.createElement('p'),b=(s,f,off)=>{const b=document.createElement('button');b.textContent=s;b.disabled=!!off;b.setAttribute('aria-label',`${s}: ${tr(uk,en)}`);b.onclick=f;return b};t.textContent=tr(uk,en);
-    const now=mic&&micFor==k;row.append(t,b(now?tr('Стоп','Stop'):tr('Записати','Record'),()=>recordClip(k),mic&&!now),b(tr('Слухати','Play'),()=>{const m=mute;mute=false;speak(k);mute=m},mic||!clips[k]),b(sure==k?tr('Точно?','Sure?'):tr('Стерти','Delete'),async()=>{if(sure!=k){sure=k;return recText()}sure='';try{await clipStore('readwrite',s=>s.delete(k));setClip(k)}catch{$('rs').textContent=tr('Не вдалося стерти.','Could not delete it.')}recText()},mic||!clips[k]));if(now)row.className='on';return row}))}
+  [...$('rtabs').children].forEach((b,i)=>{b.textContent=[tr('Фрази','Phrases'),tr('Літери','Letters'),tr('Числа','Numbers'),tr('Кольори','Colours'),tr('Друзі','Friends')][i];b.setAttribute('aria-pressed',i==group);b.disabled=!!mic;b.onclick=()=>{group=i;sure='';recText();$('rl').scrollTop=0}});
+  $('rl').className=group&&group<3?'short':'';$('rl').replaceChildren(...VOICES[group]().map(([k,uk,en])=>{const row=document.createElement('div'),t=document.createElement('p'),b=(s,f,off)=>{const b=document.createElement('button');b.textContent=s;b.disabled=!!off;b.setAttribute('aria-label',`${s}: ${tr(uk,en)}`);b.onclick=f;return b};t.textContent=tr(uk,en);
+    const now=mic&&micFor==k;row.append(t,b(now?tr('Стоп','Stop'):tr('Запис','Record'),()=>recordClip(k),mic&&!now),b(tr('Слухати','Play'),()=>{const m=mute;mute=false;speak(k);mute=m},mic||!clips[k]),b(sure==k?tr('Точно?','Sure?'):tr('Стерти','Delete'),async()=>{if(sure!=k){sure=k;return recText()}sure='';try{await clipStore('readwrite',s=>s.delete(k));setClip(k)}catch{$('rs').textContent=tr('Не вдалося стерти.','Could not delete it.')}recText()},mic||!clips[k]));if(now)row.className='on';return row}))}
 async function recordClip(k){if(mic)return void mic.stop?.();hush();sure='';mic={};micFor=k;$('rs').textContent='';
   try{const s=await navigator.mediaDevices.getUserMedia({audio:true}),off=()=>s.getTracks().forEach(t=>t.stop());if(!$('rec').open){off();mic=null;return}
     const r=new MediaRecorder(s),parts=[],end=setTimeout(()=>mic==r&&r.stop(),8000);mic=r;r.ondataavailable=e=>parts.push(e.data);
@@ -697,21 +727,24 @@ async function recordClip(k){if(mic)return void mic.stop?.();hush();sure='';mic=
   catch{mic=null;$('rs').textContent=tr('Немає доступу до мікрофона.','No access to the microphone.')}recText()}
 $('recb').hidden=!(window.MediaRecorder&&navigator.mediaDevices?.getUserMedia);$('recb').onclick=()=>{$('rs').textContent='';recText();$('rec').showModal()};$('rx').onclick=()=>$('rec').close();$('rec').onclose=()=>{mic?.stop?.();hush();sure=''};
 
-/* ---------- код для перенесення прогресу: 68 бітів даних і 12 контрольних, 16 знаків ----------
+/* ---------- код для перенесення прогресу: 88 бітів даних і 12 контрольних, 20 знаків ----------
    порядок і ширина полів сталі: якщо їх змінити, старі коди перестануть діяти */
 const B32='0123456789ABCDEFGHJKMNPQRSTVWXYZ',LOOKALIKE={O:'0',I:'1',L:'1',А:'A',В:'B',С:'C',Е:'E',Н:'H',К:'K',М:'M',Р:'P',Т:'T',Х:'X',О:'0',І:'1'};
-const KINDS=Object.keys(GNOMES),HERO=['cat',...LV.slice(0,LAST).map(L=>L.k)],bitsOf=(a,has)=>a.reduce((n,k,i)=>n|(has(k)?1<<i:0),0),WIDTH=[4,4,...Array(12).fill(2),7,8,12,3,2,4];
+const KINDS=Object.keys(GNOMES),HERO=['cat',...LV.slice(0,LAST).map(L=>L.k)],bitsOf=(a,has)=>a.reduce((n,k,i)=>n|(has(k)?1<<i:0),0),WIDTH=[4,4,...Array(12).fill(2),7,8,12,3,2,4],WIDE=[...WIDTH,4,16];
 const check=n=>{let c=7;for(;n>0n;n>>=8n)c=(c*31+Number(n&255n)+1)%4093;return BigInt(c)};
 function code(){const v=[saved,top,...Array.from({length:12},(_,i)=>stars[i]||0),bitsOf(KINDS,k=>met.includes(k)),bitsOf(ITEMS,i=>items.includes(i[0])),Math.min(4095,record),WEAR.findIndex(w=>w[0]==wear),SHOTS.findIndex(w=>w[0]==shot),HERO.indexOf(hero)];
-  let n=v.reduce((n,x,i)=>n<<BigInt(WIDTH[i])|BigInt(x),0n),t='';n=n<<12n|check(n);for(let i=0;i<16;i++){t=(i&&i%4==0?'-':'')+t;t=B32[Number(n&31n)]+t;n>>=5n}return t}
-function readCode(t){const a=[...t.toUpperCase().replace(/[^0-9A-ZА-ЯІ]/g,'')].map(c=>B32.indexOf(LOOKALIKE[c]||c));if(a.length!=16||a.includes(-1))return null;
+  // старі коди мали 16 знаків; у нових після тих самих полів ще подарунки дня (4 біти) і сходинки навчання (16)
+  v.push(Math.min(15,daily.n),Object.keys(LESSONS).reduce((n,k)=>n*STEPS+stepOf(k),0));
+  let n=v.reduce((n,x,i)=>n<<BigInt(WIDE[i])|BigInt(x),0n),t='';n=n<<12n|check(n);for(let i=0;i<20;i++){t=(i&&i%4==0?'-':'')+t;t=B32[Number(n&31n)]+t;n>>=5n}return t}
+function readCode(t){const a=[...t.toUpperCase().replace(/[^0-9A-ZА-ЯІ]/g,'')].map(c=>B32.indexOf(LOOKALIKE[c]||c)),F={16:WIDTH,20:WIDE}[a.length];if(!F||a.includes(-1))return null;
   let n=a.reduce((n,x)=>n<<5n|BigInt(x),0n);const c=n&4095n;n>>=12n;if(c!=check(n))return null;
-  return WIDTH.reduceRight((v,w)=>{v.unshift(Number(n&BigInt((1<<w)-1)));n>>=BigInt(w);return v},[])}
+  return F.reduceRight((v,w)=>{v.unshift(Number(n&BigInt((1<<w)-1)));n>>=BigInt(w);return v},[])}
 // нічого не стираємо: береться краще з двох телефонів
-function merge(v){const[sv,tp]=v,[m,it,rec,w,sh,he]=v.slice(14),has=(a,n)=>a.filter((k,i)=>n>>i&1);
+function merge(v){const[sv,tp]=v,[m,it,rec,w,sh,he,gifts=0,learned=0]=v.slice(14),has=(a,n)=>a.filter((k,i)=>n>>i&1);
   keep('veselka2',Math.max(saved,sv));keep('veselka-top',Math.max(top,tp));keep('veselka-stars',JSON.stringify(v.slice(2,14).map((n,i)=>Math.max(n,stars[i]||0))));
   keep('veselka-met',[...new Set([...met,...has(KINDS,m)])].join(''));keep('veselka-house',JSON.stringify([...new Set([...items,...has(ITEMS,it).map(i=>i[0])])]));keep('veselka-best',Math.max(record,rec));
-  if(WEAR[w])keep('veselka-wear',WEAR[w][0]);keep('veselka-shot',SHOTS[sh][0]);if(HERO[he])keep('veselka-hero',HERO[he])}
+  if(WEAR[w])keep('veselka-wear',WEAR[w][0]);keep('veselka-shot',SHOTS[sh][0]);if(HERO[he])keep('veselka-hero',HERO[he]);
+  keep('veselka-daily',JSON.stringify({d:daily.d,n:Math.max(daily.n,gifts)}));Object.keys(LESSONS).reverse().reduce((n,k)=>(setStep(k,Math.max(stepOf(k),n%STEPS)),n/STEPS|0),learned)}
 $('moveb').onclick=()=>{$('code').textContent=code();$('codein').value=$('v3').textContent='';$('move').showModal();$('vx').focus()};$('vx').onclick=()=>$('move').close();
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('v3').textContent=tr('Код скопійовано.','Code copied.')}catch{$('v3').textContent=tr('Не вдалося скопіювати. Перепиши код.','Could not copy. Please write the code down.')}};
 $('apply').onclick=()=>{const v=readCode($('codein').value);if(!v)return void($('v3').textContent=tr('Код не підходить. Перевір, чи всі знаки правильні.','That code does not work. Please check every character.'));
@@ -730,8 +763,8 @@ $('save').onclick=()=>$('paper').toBlob(async b=>{const f=new File([b],'veselka.
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))try{return await navigator.share({files:[f]})}catch(e){if(e.name=='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)});
 
-const TABS=[levels,games,wardrobe,album],ICONS=[()=>at(72,196,1.5,()=>animal('bear',{happy:1})),()=>at(72,58,1.7,()=>{path('M0 28 Q-7 38 0 48');elo(0,0,25,30,RB[0]);el(-9,-11,5,8,'#fff9',.5)}),()=>at(72,340,2.2,()=>dress('crown')),()=>bead('heart',72,74,44,'#ff4f93')];
-function tab(n){const names=[tr('Рівні','Levels'),tr('Ігри','Games'),tr('Шафа','Closet'),tr('Друзі','Friends')];[...$('tabs').children].forEach((b,i)=>{b.replaceChildren(pic(ICONS[i]),names[i]);b.toggleAttribute('data-new',i==2&&n!=2&&unseen());b.setAttribute('aria-pressed',i==n);b.onclick=()=>tab(i)});document.querySelectorAll('.tab').forEach((p,i)=>p.hidden=i!=n);$('certb').disabled=!won(LAST);$('certb').replaceChildren(tr('Грамота','Certificate'));if(!won(LAST)){const e=document.createElement('small');e.textContent=tr('після відьми','after the witch');$('certb').append(e)}TABS[n]()}
+const TABS=[levels,games,wardrobe,album,lessons],ICONS=[()=>at(72,196,1.5,()=>animal('bear',{happy:1})),()=>at(72,58,1.7,()=>{path('M0 28 Q-7 38 0 48');elo(0,0,25,30,RB[0]);el(-9,-11,5,8,'#fff9',.5)}),()=>at(72,340,2.2,()=>dress('crown')),()=>bead('heart',72,74,44,'#ff4f93'),()=>board(tr('А','A'),72,72,2)];
+function tab(n){const names=[tr('Рівні','Levels'),tr('Ігри','Games'),tr('Шафа','Closet'),tr('Друзі','Friends'),tr('Вчусь','Learn')];[...$('tabs').children].forEach((b,i)=>{b.replaceChildren(pic(ICONS[i]),names[i]);b.toggleAttribute('data-new',i==2&&n!=2&&unseen());b.setAttribute('aria-pressed',i==n);b.onclick=()=>tab(i)});document.querySelectorAll('.tab').forEach((p,i)=>p.hidden=i!=n);$('certb').disabled=!won(LAST);$('certb').replaceChildren(tr('Грамота','Certificate'));if(!won(LAST)){const e=document.createElement('small');e.textContent=tr('після відьми','after the witch');$('certb').append(e)}TABS[n]()}
 $('lv').onclick=()=>menu(0);
 // торкнулися повз вікно: закриваємо його
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{const r=d.getBoundingClientRect();if(e.target==d&&e.detail&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close()});
@@ -844,40 +877,48 @@ function toysDraw(){for(const{s,t}of toys){const a=Math.min(1,(1.4-t)*4);g.globa
   g.globalAlpha=1}}
 
 /* ---------- вчимося: знайди гномика з потрібною літерою чи числом; програти не можна, поспішати не треба ---------- */
-const HUES={'#e8283c':['червоний','red'],'#ff8c1a':['оранжевий','orange'],'#ffdd1f':['жовтий','yellow'],'#35b44a':['зелений','green'],'#2257e0':['синій','blue'],'#8a3fd1':['фіолетовий','purple'],'#ff8fc4':['рожевий','pink'],'#8a5230':['коричневий','brown'],'#26222b':['чорний','black'],'#ffffff':['білий','white']};
+const HUES={'#e8283c':['червоний','red'],'#ffdd1f':['жовтий','yellow'],'#2257e0':['синій','blue'],'#35b44a':['зелений','green'],'#ff8c1a':['оранжевий','orange'],'#8a3fd1':['фіолетовий','purple'],'#ff8fc4':['рожевий','pink'],'#8a5230':['коричневий','brown'],'#26222b':['чорний','black'],'#ffffff':['білий','white']};
 const named=s=>HUES[s]?tr(...HUES[s]):s;
-const LETTERS=()=>[...(eng?'ABCDEFGHIJKLMNOPQRSTUVWXYZ':'АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЮЯ')],SIGNS=()=>learn=='hue'?Object.keys(HUES):/num|cnt|sum/.test(learn)?['1','2','3','4','5','6','7','8','9','10']:LETTERS();
+// від найлегших до найважчих; на кожній із 6 сходинок відкрито стільки перших, скільки каже SIZES
+const LETTERS=()=>[...(eng?'AOMTSIPNCDEHLRBGUFWKYVJXZQ':'АОМУТНІСКИЛРВДПБЕЗГЧЙХЖШЯЮЄЇЦЩФҐ')],TENS=['1','2','3','4','5','6','7','8','9','10'];
+const SIZES={abc:[5,9,14,20,26,99],num:[3,5,6,8,9,10],cnt:[3,5,6,8,9,10],sum:[4,5,6,8,9,10],hue:[3,4,5,7,8,10],first:[4,5,6,8,9,11]},STEPS=6;
+let steps={};try{steps=JSON.parse(localStorage.getItem('veselka-steps'))||{}}catch{}
+const stepOf=k=>Math.max(0,Math.min(STEPS-1,steps[k]|0)),setStep=(k,n)=>{steps[k]=Math.max(0,Math.min(STEPS-1,n));keep('veselka-steps',JSON.stringify(steps))};
+const everything=k=>k=='hue'?Object.keys(HUES):k=='first'?HERO.slice(1):/num|cnt|sum/.test(k)?TENS:LETTERS(),opened=k=>everything(k).slice(0,SIZES[k][stepOf(k)]);
+const SIGNS=()=>learn=='first'?[...new Set(opened(learn).map(k=>word(k)[0]))]:opened(learn);
 const LESSONS={ // назва й підказка; у трьох останніх угорі задача, а не сам знак
  abc:['Літери','Letters'],num:['Числа','Numbers'],hue:['Кольори','Colours'],
  cnt:['Порахуй','Count','Порахуй яблука вгорі й знайди гномика з таким числом!','Count the apples at the top and find the gnome with that number!'],
  first:['Перша літера','First letter','З якої літери починається слово? Знайди гномика з нею!','Which letter does the word start with? Find the gnome holding it!'],
  sum:['Додавання','Adding','Порахуй усі яблука разом і знайди гномика з відповіддю!','Add all the apples and find the gnome with the answer!']};
 const word=k=>tx(LV.find(L=>L.k==k),'name');
-let task='',plus=0,slipped=false,known={};try{known=JSON.parse(localStorage.getItem('veselka-learn'))||{}}catch{}
+let task='',plus=0,slipped=false,clean=0,known={};try{known=JSON.parse(localStorage.getItem('veselka-learn'))||{}}catch{}
 // те, в чому дитина помиляється, випадає частіше (до 8 разів), а добре знайоме рідше (до 4 разів)
 const level=k=>Math.max(-2,Math.min(3,+known[learn+k]||0)),grade=n=>{known[learn+task]=Math.max(-2,Math.min(3,level(task)+n));keep('veselka-learn',JSON.stringify(known))};
-function pickTask(){const all=(learn=='first'?HERO.slice(1):learn=='sum'?SIGNS().slice(1):SIGNS()).filter(k=>k!=task);let n=Math.random()*all.reduce((a,k)=>a+2**level(k),0);
+function pickTask(){const all=(learn=='sum'?TENS.slice(1,SIGNS().length):opened(learn)).filter(k=>k!=task);let n=Math.random()*all.reduce((a,k)=>a+2**level(k),0);
   task=all.find(k=>(n-=2**level(k))<0)||all[0];want=learn=='first'?word(task)[0]:task;plus=1+Math.random()*(want-1)|0;slipped=false}
 const question=()=>learn=='cnt'?tr('Скільки яблук?','How many apples?'):learn=='sum'?tr(`Скільки буде ${plus} плюс ${want-plus}?`,`What is ${plus} plus ${want-plus}?`):learn=='first'?tr(`З якої літери починається слово ${word(task)}?`,`Which letter does ${word(task)} start with?`):'';
-const ask=()=>say(question()||(learn=='hue'?tr(`Знайди ${named(want)} колір`,`Find the ${named(want)} one`):learn=='num'?tr(`Знайди число ${want}`,`Find the number ${want}`):tr(`Знайди літеру ${want}`,`Find the letter ${want}`)));
+const clipKeys=()=>learn=='cnt'?['count']:learn=='sum'?['num'+plus,'plus','num'+(want-plus)]:learn=='first'?['word'+task]:['find',learn+want];
+const ask=()=>{if(talking()){after=ask;return}if(!speak(...clipKeys()))say(question()||(learn=='hue'?tr(`Знайди ${named(want)} колір`,`Find the ${named(want)} one`):learn=='num'?tr(`Знайди число ${want}`,`Find the number ${want}`):tr(`Знайди літеру ${want}`,`Find the letter ${want}`)))};
 const apple=(x,y,s,c='#e8323f')=>at(x,y,s,()=>{elo(0,0,9,9,c);path('M0 -8 Q1 -14 5 -15');el(-3,-3,2.4,2.4,'#fff9')});
 function taskDraw(){const x=CX,y=HOR*.6;if(!question())return board(want,x,y,S*1.7,true);
   at(x,y,S*1.25,()=>{path('M-70 -36 L70 -36 L70 36 L-70 36Z','#fffaf0');const text=(t,y,z)=>{g.font=`800 ${z}px system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#3a1d5c';g.fillText(t,0,y,130)},row=(n,x0,y0,d,s,c)=>{for(let i=0;i<n;i++)apple(x0+i*d,y0,s,c)};
     if(learn=='cnt'){const n=+want,a=Math.min(5,n);row(a,-(a-1)*12.5,n>5?-13:2,25,1.05);row(n-a,-(n-a-1)*12.5,19,25,1.05)}
     else if(learn=='sum'){text(`${plus} + ${want-plus}`,-14,34);const d=Math.min(15,120/want);row(+want,-(want-1)*d/2,20,d,.62);row(want-plus,-(want-1)*d/2+plus*d,20,d,.62,'#6cc52f')}
     else{at(0,16,.29,()=>animal(task,{happy:1}));text('?'+word(task).slice(1),25,17)}})}
-function lesson(kind,quick){if(asleep())return sleepy();start(LAST+1);learn=kind;found=0;hud();const go=()=>{mode='learn';run=true;gn=[];next=.3;want=task=''},L=LESSONS[kind];if(quick){hush();$('box').hidden=true;return go()}
-  box(tr(L[0],L[1]),(L[2]?tr(L[2],L[3]):tr('Угорі з’явиться знак. Знайди гномика з таким самим!','A sign appears at the top. Find the gnome with the same one!'))+(aloud&&voice()?tr(' Торкнися знака вгорі, щоб почути його ще раз.',' Tap the top sign to hear it again.'):''),tr('Уперед!','Go!'),go,tr('На початок','Home'),home,'high')}
+function lesson(kind,quick){if(asleep())return sleepy();start(LAST+1);learn=kind;found=clean=0;hud();const go=()=>{mode='learn';run=true;gn=[];next=.3;want=task=''},L=LESSONS[kind];if(quick){hush();$('box').hidden=true;return go()}
+  box(tr(L[0],L[1]),(L[2]?tr(L[2],L[3]):tr('Угорі з’явиться знак. Знайди гномика з таким самим!','A sign appears at the top. Find the gnome with the same one!'))+(aloud&&voice()||clips[kind=='cnt'?'count':kind=='sum'?'plus':kind=='first'?'word'+HERO[1]:kind+opened(kind)[0]]?tr(' Торкнися знака вгорі, щоб почути його ще раз.',' Tap the top sign to hear it again.'):''),tr('Уперед!','Go!'),go,tr('На початок','Home'),home,'high')}
 function learnStep(dt){for(const q of gn)if(!q.good)q.t=Math.min(.5,q.t+dt*.22);
   if(!gn.some(q=>!q.good)&&(next-=dt)<=0){pickTask();const pool=SIGNS().filter(s=>s!=want),three=[0,0].map(()=>pool.splice(Math.random()*pool.length|0,1)[0]);three.splice(Math.random()*3|0,0,want);
     three.forEach((sym,i)=>{spawn('n');Object.assign(gn.at(-1),{sym,x0:CX+(i-1)*185*S,dir:i-1||(Math.random()<.5?-1:1)})});ask()}}
 function learnAt(x,y){if(cool[0]>0||!run)return;cool[0]=.4;if(want&&y<HOR*.95&&Math.abs(x-CX)<90*S)return ask();
   const q=gn.find(q=>{const p=pos(q);return!q.good&&Math.abs(p.x-x)<46*S&&y<p.y+14*S&&y>p.y-150*p.s});if(!q)return void poke(x,y);
   const p=pos(q);x=p.x;y=p.y-45*p.s;tilt[0]=Math.max(-.32,Math.min(.32,(x-CX)/W*.8));
-  if(q.sym!=want){q.hit=.3;tone(300,.2,'sine',.08,220);slipped=true;grade(1);say(tr(`Це ${named(q.sym)}. `,`This is ${named(q.sym)}. `)+(question()||tr(`А де ${named(want)}?`,`Where is ${named(want)}?`)));speak('no');return}
-  if(!slipped)grade(-1);speak('yes');
+  if(q.sym!=want){q.hit=.3;tone(300,.2,'sine',.08,220);slipped=true;grade(1);say(tr(`Це ${named(q.sym)}. `,`This is ${named(q.sym)}. `)+(question()||tr(`А де ${named(want)}?`,`Where is ${named(want)}?`)));if(speak('no'))after=ask;return}
+  if(!slipped){grade(-1);clean++}speak('yes');
   beams.push({...hornTip(),x,y,l:.3,w:3.6,me:1});burst(x,y,30,330);tune([523,659,784,1047],.08);found++;for(const q of gn)if(!q.good)turnGood(q,pos(q));next=1.2;hud();
-  if(found>=LESSON){run=false;ptrs.clear();const k=learn;box(tr('Молодець!','Well done!'),tr(`Знайдено: ${found} з ${LESSON}.`,`Found: ${found} of ${LESSON}.`),tr('Ще раз','Again'),()=>lesson(k,true),tr('На початок','Home'),home)}}
+  if(found>=LESSON){run=false;ptrs.clear();const k=learn,o=stepOf(k);if(clean>=LESSON*.8)setStep(k,o+1);else if(clean<LESSON*.4)setStep(k,o-1); // піднімаємо голосно, спускаємо тихо
+    box(tr('Молодець!','Well done!'),tr(`Знайдено: ${found} з ${LESSON}.`,`Found: ${found} of ${LESSON}.`)+(stepOf(k)>o?'\n'+tr(`Сходинка ${stepOf(k)+1} з ${STEPS}: далі буде більше!`,`Step ${stepOf(k)+1} of ${STEPS}: more to find next!`):''),tr('Ще раз','Again'),()=>lesson(k,true),tr('На початок','Home'),home)}}
 const board=(t,x,y,s,word)=>at(x,y,s,()=>{path('M-27 -25 L27 -25 L27 25 L-27 25Z','#fffaf0');if(HUES[t]){elo(0,word?-5:0,17,word?15:17,t);if(!word)return;t=named(t)}g.font=`800 ${word&&t.length>2?10:38}px system-ui,sans-serif`;/* друковані літери: рукописна Л схожа на Λ */g.textAlign='center';g.textBaseline='middle';g.fillStyle='#3a1d5c';g.fillText(t,0,word&&t.length>2?17:3,50)});
 
 /* ---------- бонус: 20 секунд лопаємо кульки ---------- */
@@ -1052,7 +1093,7 @@ let last=0;const loop=n=>{const dt=Math.min(.05,(n-last)/1000||0);last=n;step(dt
   // на паузі кадр не змінюється: не малюємо, щоб берегти батарею
   const still=!run&&/play|intro|pop|learn/.test(mode)&&hurt<=0&&!beams.length&&!bits.length||!!document.querySelector('dialog[open]');if(!still||!drawn){draw();snow()}drawn=still;demoFrame();requestAnimationFrame(loop)};
 {const c=$('daily').firstChild,old=g;g=c.getContext('2d');at(48,52,1,()=>{path('M-30 -8 L30 -8 L30 36 L-30 36Z','#ff8fc4');path('M-36 -22 L36 -22 L36 -4 L-36 -4Z','#ff4f93');path('M-7 -22 L7 -22 L7 36 L-7 36Z','#ffd34f');path('M0 -22 Q-26 -46 -26 -28 Q-24 -20 0 -22 Q26 -46 26 -28 Q24 -20 0 -22Z','#ffd34f')});g=old;dailyText()}
-window.game={givePresent:()=>$('daily').onclick(),clips:()=>clips,pickTask,demoFrame,lessonState:()=>({want,syms:gn.filter(q=>!q.good).map(q=>q.sym)}),answer(ok){const p=pos(gn.find(q=>(q.sym==want)==ok&&!q.good));cool[0]=0;learnAt(p.x,p.y-45*p.s)},festive,season,easter,tick,isBirthday,code,lesson,step,draw,start,balloons,poke,get spots(){return spots},snowball(){balls.push({t:0,x0:CX,y0:HOR,x:CX,y:HOR,to:0})},set combo(n){combo=[n,n]},get combo(){return combo[0]},get s(){return{mode,lv,hp,done,wh,run,saved,gn:gn.length,score,record,wear,shout:shout?.k,last:LAST,bonus,slow,stars,learn,want,found,party,duo,me,shot,met,sides,popped,balls:balls.length,beams:beams.length,items,kinds:gn.map(q=>q.k).join('')}},gift(k){bonus={k,d:1,a:0,x:W/2,y:HOR+(CY-HOR)*.3}}};
+window.game={frame(){draw();snow()},givePresent:()=>$('daily').onclick(),clips:()=>clips,pickTask,daily:()=>daily.n,setStep,stepOf,demoFrame,lessonState:()=>({want,syms:gn.filter(q=>!q.good).map(q=>q.sym)}),answer(ok){const p=pos(gn.find(q=>(q.sym==want)==ok&&!q.good));cool[0]=0;learnAt(p.x,p.y-45*p.s)},festive,season,easter,tick,isBirthday,code,lesson,step,draw,start,balloons,poke,get spots(){return spots},snowball(){balls.push({t:0,x0:CX,y0:HOR,x:CX,y:HOR,to:0})},set combo(n){combo=[n,n]},get combo(){return combo[0]},get s(){return{mode,lv,hp,done,wh,run,saved,gn:gn.length,score,record,wear,shout:shout?.k,last:LAST,bonus,slow,stars,learn,want,found,party,duo,me,shot,met,sides,popped,balls:balls.length,beams:beams.length,items,kinds:gn.map(q=>q.k).join('')}},gift(k){bonus={k,d:1,a:0,x:W/2,y:HOR+(CY-HOR)*.3}}};
 const boot=d=>{if(d?.lv>=0)start(d.lv);else home()};
 resize();face0();window.claude?.hot?.snapshot?.(()=>/play|ready|intro/.test(mode)?{lv}:{});
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot();
