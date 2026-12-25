@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><title>Game tests</title>
+<body><pre id="log">RUNNING
+</pre>
+<script>
+// Plays the real game in a frame. Clears saved progress, so it only runs on a local server.
+const log = document.getElementById('log'), wait = ms => new Promise(r => setTimeout(r, ms));
+let failed = 0, frame;
+const check = (name, ok, info = '') => { if (!ok) failed++; log.textContent += `${ok ? 'ok  ' : 'FAIL'} ${name}${ok ? '' : ' -> ' + JSON.stringify(info)}\n`; };
+
+async function open(save = {}, keepSave) {
+  if (!keepSave) { localStorage.clear(); for (const k in save) localStorage.setItem(k, save[k]); }
+  frame?.remove();
+  frame = document.createElement('iframe'); frame.style.cssText = 'width:360px;height:745px'; frame.src = '../index.html';
+  document.body.append(frame); await new Promise(r => frame.onload = r); await wait(150);
+  const w = frame.contentWindow, $ = i => w.document.getElementById(i), G = w.game;
+  const space = () => { w.dispatchEvent(new w.KeyboardEvent('keydown', { code: 'Space' })); w.dispatchEvent(new w.KeyboardEvent('keyup', { code: 'Space' })); };
+  const play = (shooting = true, limit = 6000, until = () => false) => { let i = 0; for (; i < limit && G.s.mode == 'play' && G.s.run && !until(); i++) { G.step(.05); if (i % 20 == 0) G.draw(); if (shooting && i % 7 == 0) space(); } return i; };
+  const begin = lv => { G.start(lv); $('ok').click(); for (let i = 0; i < 24; i++) G.step(.05); };
+  const openLevels = () => { $('lv').click(); const r = [...$('lvls').children].map((b, i) => b.disabled ? 0 : i + 1).filter(Boolean).join(); $('map').close(); return r; };
+  return { w, $, G, play, begin, openLevels };
+}
+
+const saves = {
+  'new player': [{}, '1', 0],
+  'mid game': [{ veselka2: '5', 'veselka-top': '5', 'veselka-stars': '[3,2,1,3,2]' }, '1,2,3,4,5,6', 5],
+  'old save at the witch': [{ veselka2: '9', 'veselka-top': '9' }, '1,2,3,4,5,6,7,8,9,10', 9],
+  'old finished save': [{ veselka2: '0', 'veselka-top': '10', 'veselka-stars': '[3,3,3,3,3,3,3,3,3,2]' }, '1,2,3,4,5,6,7,8,9,10,12,13', 9],
+  'damaged stars': [{ veselka2: '3', 'veselka-top': '10', 'veselka-stars': '{oops' }, '1,2,3,4,5,6,7,8,9,10,12,13', 3],
+};
+
+async function run() {
+  for (const [name, [save, levels, saved]] of Object.entries(saves))
+    for (const again of [false, true]) { const t = await open(save, again); const got = [t.openLevels(), t.G.s.saved]; check(`save: ${name}${again ? ', opened again' : ''}`, got[0] == levels && got[1] == saved, got); }
+
+  let t = await open(); const last = t.G.s.last, helpers = new Set();
+  for (let lv = 0; lv <= last; lv++) {
+    t.begin(lv); t.play(true, 6000, () => { if (t.G.s.shout) helpers.add(t.G.s.shout); });
+    check(`level ${lv + 1} can be won`, t.G.s.mode == 'free' && t.G.s.stars[lv] > 0, t.G.s);
+  }
+  check('friends help against the witch', helpers.size > 2, [...helpers]);
+  check('winning everything opens every level and endless', t.openLevels().split(',').length == last + 2, t.openLevels());
+
+  t.begin(last); const seen = new Set(); // without shooting every friend gets a turn, unless the witch or gnomes finish first
+  t.play(false, 6000, () => { if (t.G.s.shout) seen.add(t.G.s.shout); });
+  check('friend powers run without errors', seen.size >= 5, [...seen]);
+
+  t.begin(4); t.play(false); check('the game can be lost', !t.G.s.run && t.G.s.hp <= 0 && !t.$('box').hidden, t.G.s);
+
+  t.begin(last + 1); t.play(true, 1200); const score = t.G.s.score; check('endless mode counts score', score > 20 && t.G.s.mode == 'play', t.G.s);
+  t.play(false); check('endless mode saves the best score', t.G.s.record >= score && +localStorage.getItem('veselka-best') == t.G.s.record, t.G.s);
+
+  t = await open({ 'veselka-v': '2', 'veselka-top': '5', 'veselka-stars': '[3,3,3]' });
+  t.$('lv').click(); const wears = () => [...t.$('wears').children];
+  check('9 stars unlock two outfits', wears().filter(b => !b.disabled).length == 3, wears().map(b => b.disabled));
+  wears()[2].click(); check('an outfit can be worn', t.G.s.wear == 'wreath', t.G.s.wear);
+  t = await open({}, true); check('the outfit is remembered', t.G.s.wear == 'wreath', t.G.s.wear);
+
+  t.$('lang').click(); let ukrainian = [];
+  for (let lv = 0; lv <= last + 1; lv++) { t.G.start(lv); const s = ['bt', 'bp', 'ok', 'left'].map(i => t.$(i).textContent).join(' '); if (/[а-яіїєґ]|undefined/i.test(s)) ukrainian.push(s); }
+  check('English is complete', !ukrainian.length, ukrainian);
+}
+
+(async () => {
+  if (!['localhost', '127.0.0.1'].includes(location.hostname)) return log.textContent = 'These tests clear saved progress, so they only run on a local server.';
+  try { await run(); } catch (e) { failed++; log.textContent += 'FAIL ' + e.stack + '\n'; }
+  localStorage.clear(); frame?.remove();
+  log.textContent += failed ? `RESULT: ${failed} FAILED` : 'RESULT: ALL PASSED';
+})();
+</script>
