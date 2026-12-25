@@ -40,6 +40,27 @@ const GAMES = {
     done('paint', 7),
   ],
   order: [tr('Що за чим?', 'What Comes Next?'), tr('Склади картинки по порядку', 'Put the pictures in order'), done('order', 8)],
+  hide: [tr('Хованки', 'Hide and Seek'), tr('Знайди друзів, що поховалися', 'Find the friends who are hiding'), done('hide', 7)],
+  nanny: [
+    tr('Няня для пташеняти', 'The Chick’s Nanny'),
+    tr('Годуй, грій і навчи пташеня літати', 'Feed the chick, keep it warm and teach it to fly'),
+    done('nanny', 7),
+  ],
+  flower: [
+    tr('Ліки для мишки', 'Medicine for the Mouse'),
+    tr('Знайди таку саму квітку, як на малюнку', 'Find the flower that matches the picture'),
+    done('flower', 7),
+  ],
+  rocket: [
+    tr('Ракета на старт', 'Ready for Lift-off'),
+    tr('Порахуй зірочки й запусти ракету', 'Count the stars and launch the rocket'),
+    done('rocket', 8),
+  ],
+  garland: [
+    tr('Святкова гірлянда', 'The Party Garland'),
+    tr('Продовж візерунок і засвіти ялинку', 'Continue the pattern and light the tree'),
+    done('garland', 7),
+  ],
 };
 document.documentElement.lang = tr('uk', 'en');
 document.title = document.querySelector('h1').textContent = tr('Усі ігри', 'All games');

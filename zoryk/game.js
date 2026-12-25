@@ -268,6 +268,7 @@ function zoryk(t = 0, dig = 0) {
     w * 0.5,
   );
 }
+zoryk = sticker(zoryk, 3);
 
 // друзі стоять на траві: ноги в точці 0,0
 const petals = (y, c, mid, up) => {
@@ -372,6 +373,7 @@ const FRIEND = {
     }
   },
 };
+for (const k in FRIEND) FRIEND[k] = sticker(FRIEND[k], 3.4);
 // речі: центр у точці 0,0
 const THING = {
   spot: () => (E(0, 0, 20, 20, INK), E(-6, -7, 5, 4, '#7a74a0')),

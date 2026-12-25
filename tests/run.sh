@@ -4,16 +4,17 @@ cd "$(dirname "$0")/.." || exit 1
 CHROME=${CHROME:-$(command -v google-chrome || echo "/c/Program Files/Google/Chrome/Application/chrome.exe")}
 PY=$(command -v python3 >/dev/null && python3 -c '' 2>/dev/null && echo python3 || echo python)
 site=$(mktemp -d)
-cp -r ./*.* js shared games zoryk garage wash choir stars umbrella paint order tests "$site" && "$PY" inline.py > "$site/index.html" && "$PY" inline.py kitty.html > "$site/kitty.html" || exit 1
-for f in zoryk garage wash choir stars umbrella paint order; do "$PY" inline.py $f/index.html > "$site/$f/index.html" || exit 1; done
+cp -r ./*.* js shared games zoryk garage wash choir stars umbrella paint order hide nanny flower rocket garland tests "$site" && "$PY" inline.py > "$site/index.html" && "$PY" inline.py kitty.html > "$site/kitty.html" || exit 1
+for f in zoryk garage wash choir stars umbrella paint order hide nanny flower rocket garland; do "$PY" inline.py $f/index.html > "$site/$f/index.html" || exit 1; done
 "$PY" -m http.server 8124 --bind 127.0.0.1 --directory "$site" >/dev/null 2>&1 & server=$!
 profile=$(mktemp -d)
 trap 'kill $server; rm -rf "$profile" "$site"' EXIT
 curl -s --retry 20 --retry-connrefused --retry-delay 1 -o /dev/null http://127.0.0.1:8124/
-# two halves at the same time, each in its own browser
-half() { "$CHROME" --headless=new --no-first-run --user-data-dir="$profile/$1" --window-size=800,900 --virtual-time-budget=180000 --dump-dom "http://127.0.0.1:8124/tests/test.html#$1" 2>/dev/null | sed -n '/<pre/,/<\/pre>/p' > "$profile/$1.txt"; }
-half 1 & a=$!
-half 2 & wait $a $!
-out=$(cat "$profile/1.txt" "$profile/2.txt")
+# three parts at the same time, each in its own browser
+part() { "$CHROME" --headless=new --no-first-run --user-data-dir="$profile/$1" --window-size=800,900 --virtual-time-budget=180000 --dump-dom "http://127.0.0.1:8124/tests/test.html#$1" 2>/dev/null | sed -n '/<pre/,/<\/pre>/p' > "$profile/$1.txt"; }
+part 1 & a=$!
+part 2 & b=$!
+part 3 & wait $a $b $!
+out=$(cat "$profile"/[123].txt)
 grep -v '^RESULT' <<<"$out"
-[ "$(grep -c 'RESULT: ALL PASSED' <<<"$out")" = 2 ] && echo "RESULT: ALL PASSED" || { echo "RESULT: FAILED"; exit 1; }
+[ "$(grep -c 'RESULT: ALL PASSED' <<<"$out")" = 3 ] && echo "RESULT: ALL PASSED" || { echo "RESULT: FAILED"; exit 1; }

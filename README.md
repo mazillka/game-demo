@@ -2,13 +2,13 @@
 
 Безкоштовні ігри українською (є й англійська): «Зорик-копач», «Гараж Гайки», «Лазня Бульки», «Жаб’ячий хор», «Зоряний світлячок», «Дивопарасолька», «Лісовий маляр», «Що за чим?». Без реклами, програти не можна.
 
-Free browser games in Ukrainian and English: digging, building cars, washing animals, singing, joining stars, flying with an umbrella, painting and putting pictures in order. No ads, and you cannot lose.
+Free browser games in Ukrainian and English: digging, building cars, washing animals, singing, joining stars, flying with an umbrella, painting, putting pictures in order, hide-and-seek, looking after a chick, finding flowers, launching a rocket and making a garland. No ads, and you cannot lose.
 
 **Play:** https://mazillka.github.io/game-demo/ (it can be installed on a phone and works offline)
 
 ## Files
 
-- `index.html`: the page where a player picks a game, with `games/`. `zoryk/`: Zoryk the Digger. `garage/`: Nutty's Garage. `wash/`, `choir/`, `stars/`, `umbrella/`, `paint/`, `order/`: six small games built on `shared/levels.js`.
+- `index.html`: the page where a player picks a game, with `games/`. `zoryk/`: Zoryk the Digger. `garage/`: Nutty's Garage. `wash/`, `choir/`, `stars/`, `umbrella/`, `paint/`, `order/`, `hide/`, `nanny/`, `flower/`, `rocket/`, `garland/`: eleven small games built on `shared/levels.js`.
 - `kitty.html`, `style.css`, `js/`: an older game, hidden for now: nothing links to it. Its files share their names and load in the order listed in `kitty.html`. Difficulty numbers are in `js/settings.js`, under `НАЛАШТУВАННЯ`.
 - `shared/`: what the pages have in common: `common.js` (saving, language, sound, play time), `learn.js` (letters, numbers, colours, difficulty), `parents.js` (settings for parents), `base.js` (drawing, windows, title), `lesson.js` (learning modes), `levels.js` (level flow of the six small games).
 - `AGENTS.md`, `CLAUDE.md`, `.claude/skills/`: instructions for AI agents.

@@ -2,7 +2,7 @@
 // Everything else comes from the cache and is refreshed in the background.
 const CACHE = 'veselka';
 const HOME = new URL('./', location).pathname;
-const PAGES = [HOME, ...['zoryk/', 'garage/', 'wash/', 'choir/', 'stars/', 'umbrella/', 'paint/', 'order/'].map(p => HOME + p)];
+const PAGES = [HOME, ...['zoryk/', 'garage/', 'wash/', 'choir/', 'stars/', 'umbrella/', 'paint/', 'order/', 'hide/', 'nanny/', 'flower/', 'rocket/', 'garland/'].map(p => HOME + p)];
 
 self.addEventListener('install', e => {
   self.skipWaiting();

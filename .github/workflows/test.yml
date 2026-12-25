@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: bash tests/run.sh
-      - run: for f in index.html kitty.html {zoryk,garage,wash,choir,stars,umbrella,paint,order}/index.html; do python3 inline.py $f > page.html && mv page.html $f || exit 1; done # players get one file per game
+      - run: for f in index.html kitty.html {zoryk,garage,wash,choir,stars,umbrella,paint,order,hide,nanny,flower,rocket,garland}/index.html; do python3 inline.py $f > page.html && mv page.html $f || exit 1; done # players get one file per game
       - uses: actions/upload-pages-artifact@v5
         with:
           path: .

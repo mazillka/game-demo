@@ -216,6 +216,7 @@ function blot(c) {
   P('M44 60 Q74 54 78 30', null, '#8a8fa3', 18);
   at(84, 18, 1, () => brush(c), -0.3);
 }
+blot = sticker(blot, 5);
 function room() {
   g.fillStyle = '#fdeccb';
   g.fillRect(0, 0, W, H);
@@ -279,7 +280,7 @@ function spot(i) {
 }
 const part = (x, y) => areas[lv].findLastIndex((_, i) => hit(i, x, y));
 // малий палець може трохи промахнутися
-const near = (x, y) => {
+const touch = (x, y) => {
   for (const r of [0, 9, 18])
     for (let a = 0; a < (r ? 8 : 1); a++) {
       const i = part(x + Math.cos((a * TAU) / 8) * r, y + Math.sin((a * TAU) / 8) * r);
@@ -299,7 +300,7 @@ cv.addEventListener('pointerdown', (e) => {
     y = e.clientY,
     c = pots.findIndex((p) => Math.hypot(p.x - x, p.y - y) < R * 1.22);
   if (c >= 0) return choose(c);
-  const i = near((x - X) / S, (y - Y) / S);
+  const i = touch((x - X) / S, (y - Y) / S);
   if (i < 0) return;
   fill(i);
   burst(x, y, 7, [COLORS[color]]);

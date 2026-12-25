@@ -277,6 +277,7 @@ function blink(glad) {
   }
   P(`M-5 -12 q5 ${glad ? 8 : 5} 10 0`, null, INK, 3);
 }
+blink = sticker(blink, 3.2);
 const star = (r, c) => {
   let d = '';
   for (let i = 0; i < 10; i++)

@@ -37,17 +37,49 @@ function confettiDraw() {
   g.globalAlpha = 1;
 }
 const INK = '#2f2a4a';
+/* Тваринки намальовані як наліпки: біла облямівка, темний контур, а тоді сам малюнок.
+   sticker(f, w) малює те саме двічі: спершу облямівку, потім тварину з контуром завтовшки w */
+let glue = 0, // 1: облямівка, 2: контур
+  gw = 6;
+const inked = (c) => c.length == 7 || c.length == 4; // рум'янець і сяйво напівпрозорі, їм контур не потрібен
+const sticker =
+  (f, w = 6) =>
+  (...a) => {
+    if (glue) return f(...a);
+    gw = w;
+    for (glue = 1; glue < 3; glue++) f(...a);
+    glue = 0;
+  };
 function E(x, y, rx, ry, c, r = 0) {
-  g.fillStyle = c;
+  const line = glue && inked(c);
+  if (glue == 1 && !line) return;
+  g.fillStyle = glue == 1 ? '#fff' : c;
   g.beginPath();
-  g.ellipse(x, y, rx, ry, r, 0, TAU);
+  g.ellipse(x, y, rx + (glue == 1 ? gw * 2 : 0), ry + (glue == 1 ? gw * 2 : 0), r, 0, TAU);
   g.fill();
+  if (glue != 2 || !line || Math.min(rx, ry) < gw * 1.9) return;
+  g.strokeStyle = INK;
+  g.lineWidth = gw;
+  g.stroke();
 }
 function P(d, fill, line, w = 5) {
   const p = shape(d);
+  g.lineCap = g.lineJoin = 'round';
+  if (glue == 1) {
+    g.strokeStyle = '#fff';
+    g.lineWidth = (line ? w : 0) + gw * 4;
+    if (inked(fill || line)) g.stroke(p);
+    return;
+  }
+  if (glue == 2 && !fill && line != INK && w >= gw * 1.9) {
+    g.strokeStyle = INK;
+    g.lineWidth = w + gw * 1.6;
+    g.stroke(p);
+  }
   if (fill) {
     g.fillStyle = fill;
     g.fill(p);
+    if (glue == 2 && !line && inked(fill)) ((line = INK), (w = gw * 0.8));
   }
   if (line) {
     g.strokeStyle = line;

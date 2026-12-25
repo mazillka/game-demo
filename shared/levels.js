@@ -103,6 +103,24 @@ function draw() {
   scene();
   confettiDraw();
 }
+// ряд великих кнопок унизу: n кружечків радіуса r
+function tray(n) {
+  const wide = W > H,
+    r = Math.min((W - 24) / n / 2.2, H * (wide ? 0.13 : 0.085), 62 * U);
+  return Array.from({ length: n }, (_, i) => ({ x: W / 2 + (i - (n - 1) / 2) * r * 2.2, y: H - r * 1.25, r }));
+}
+const button = (p, on, f, s = 1) => {
+  E(p.x, p.y + p.r * 0.07, p.r, p.r, '#0002');
+  E(p.x, p.y, p.r, p.r, on ? '#ffd23f' : '#fff8ea');
+  if (on) E(p.x, p.y, p.r * 0.88, p.r * 0.88, '#fff8ea');
+  at(p.x, p.y, (p.r / 50) * s, f);
+};
+const near = (list, e, k = 1.12) => list.findIndex((p) => Math.hypot(p.x - e.clientX, p.y - e.clientY) < p.r * k);
+const shuffled = (a) =>
+  a
+    .map((v) => [Math.random(), v])
+    .sort((a, b) => a[0] - b[0])
+    .map((v) => v[1]);
 // без миші: пробіл або Enter робить наступну потрібну дію
 function keys(f) {
   addEventListener('keydown', (e) => {

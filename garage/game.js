@@ -276,6 +276,7 @@ function nutty(wave = 0) {
     wave,
   );
 }
+nutty = sticker(nutty, 3.6);
 const WHO = {
   ladybug() {
     P('M-34 0 Q-34 -46 0 -48 Q34 -46 34 0Z', '#ef4b45');
@@ -330,6 +331,7 @@ const WHO = {
     P('M-12 -46 L40 -48', null, '#f0a91b', 5);
   },
 };
+for (const k in WHO) if (k != 'nutty') WHO[k] = sticker(WHO[k], 3.2);
 
 /* ---------- стан ---------- */
 let mode = 'title', // title, card, build, paint, drive, joy

@@ -116,6 +116,7 @@ function frog(i, o = 0) {
   else P('M-20 -58 Q0 -44 20 -58', null, INK, 5);
   at(0, -76, 0.95, HAT[i]);
 }
+frog = sticker(frog, 4.5);
 function buzz() {
   for (const s of [-1, 1]) E(-6, -40, 24, 10, '#ffffffaa', s * 0.5 - 1.2 + (calm ? 0 : Math.sin(T * 40) * 0.12));
   E(0, -14, 13, 24, '#6b7086', 0.25);
@@ -127,6 +128,7 @@ function buzz() {
   P('M-2 -57 L18 -57 L18 -59 L14 -59 L14 -74 L2 -74 L2 -59 L-2 -59Z', INK);
   at(12, -16, 1, () => P('M0 0 L30 -22', null, '#fff8ea', 4), calm ? 0 : Math.sin(T * 6) * 0.4);
 }
+buzz = sticker(buzz, 3.5);
 let phase = 'listen', // listen: жабки співають, sing: черга дитини
   part = 1, // скільки нот мелодії вже вчимо
   pos = 0,
@@ -217,8 +219,9 @@ const next = () => phase == 'sing' && (misses > 1 || idle > 5) && song()[pos];
 function pond() {
   g.fillStyle = '#2b4a6f';
   g.fillRect(0, 0, W, H);
-  E(W * 0.8, H * 0.13, C * 0.8, C * 0.8, '#fff0bd');
-  E(W * 0.8 - C * 0.28, H * 0.13 - C * 0.08, C * 0.66, C * 0.66, '#2b4a6f');
+  const up = H * (mode == 'title' && W < H ? 0.27 : 0.13); // на титулі місяць нижче назви
+  E(W * 0.8, up, C * 0.8, C * 0.8, '#fff0bd');
+  E(W * 0.8 - C * 0.28, up - C * 0.08, C * 0.66, C * 0.66, '#2b4a6f');
   for (let i = 0; i < 16; i++) E((i * 97.3) % W, H * (0.03 + ((i * 37) % 26) / 100), 1.8, 1.8, '#fff8ea');
   const y = H * (W > H ? 0.36 : 0.34);
   E(W * 0.2, y, W * 0.45, H * 0.07, '#24604f');

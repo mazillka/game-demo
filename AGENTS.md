@@ -18,11 +18,12 @@ Free browser games for young children (about 3 to 8), played mostly on phones. L
 |---|---|
 | `index.html`, `games/` | main page: choose a game, settings for parents |
 | `zoryk/`, `garage/` | the games: `game.js` is the game, `lesson.js` its learning mode |
-| `wash/`, `choir/`, `stars/`, `umbrella/`, `paint/`, `order/` | small games on `shared/levels.js`: `game.js` holds levels, input and drawing |
+| `wash/`, `choir/`, `stars/`, `umbrella/`, `paint/`, `order/`, `hide/`, `nanny/`, `flower/`, `rocket/`, `garland/` | small games on `shared/levels.js`: `game.js` holds levels, input and drawing |
 | `shared/common.js` | saving, language, sound, voice, play time, button size |
 | `shared/learn.js` | letters, numbers, colours, difficulty steps, recordings; every page uses it |
 | `shared/base.js` | canvas drawing, cards, title screen, main loop |
 | `shared/levels.js` | title → request → play → thank you, saving, keys; used by the small games |
+| `shared/pets.js` | animals shared by several games: `beast('fox', joy, bow)` |
 | `shared/lesson.js` | questions of the learning modes |
 | `shared/parents.js`, `parents.css` | progress, play time, reading aloud, recording |
 | `kitty.html`, `js/`, `style.css` | the hidden game |
@@ -36,6 +37,7 @@ There is no build step for local work: `python -m http.server 8123`.
 - Page code uses the shared `$`, `tr`, `keep`, `json`, `tone`, `say`. Look there before writing a helper.
 - Comments are in Ukrainian and say why, not what.
 - Format changed files: `npx prettier --write --print-width 130 --single-quote <files>`. Leave `tests/test.html` as it is.
+- Animals are stickers: wrap a new one in `sticker(draw, line)` from `shared/base.js`; it adds the white edge and the dark outline.
 - Sizes on the canvas come from the screen (`C`, `Z`); fixed ones are multiplied by `U`, so "Desktop site" mode stays readable.
 
 ## Before you finish
