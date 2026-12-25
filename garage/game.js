@@ -376,8 +376,8 @@ function shelf() {
     cols = wide ? 2 : 3,
     x0 = wide ? W * 0.68 : 0,
     w = wide ? W * 0.32 : W,
-    y0 = wide ? 70 : FLOOR + 40 * Z,
-    h = H - y0 - (kind == 'cnt' && !wide ? 84 : 8),
+    y0 = wide ? 70 * U : FLOOR + 40 * Z,
+    h = H - y0 - (kind == 'cnt' && !wide ? 84 * U : 8),
     rows = Math.ceil(parts.length / cols);
   parts.forEach((p, i) => {
     p.hx = x0 + (w * ((i % cols) + 0.5)) / cols;
@@ -656,12 +656,12 @@ function driveDraw() {
     const p = Math.min(1, tm / 1.2);
     at(W + 80 - p * (W * 0.2 + 80), y - 8 * Z, Z * 1.25, () => nutty(calm ? 0 : Math.sin(T * 10) * 0.3), 0, -1);
   }
-  const d = 40;
+  const d = 40 * U;
   for (let i = 0; i < NEED; i++) {
     const X = W / 2 + (i - (NEED - 1) / 2) * d;
-    E(X, 34, 18, 18, i < eaten ? '#fff8ea' : '#fff8ea88');
+    E(X, 34 * U, 18 * U, 18 * U, i < eaten ? '#fff8ea' : '#fff8ea88');
     g.globalAlpha = i < eaten ? 1 : 0.35;
-    at(X, 36, 0.62, apple);
+    at(X, 36 * U, 0.62 * U, apple);
     g.globalAlpha = 1;
   }
   if (mode == 'drive' && idle > 2.5)

@@ -88,7 +88,7 @@ function lessonDraw() {
     if (p != held) E(p.hx, p.hy, 56 * Z, 56 * Z, '#fff8ea66');
     at(p.x, p.y, Z * (p == held ? 1.15 : 1), p.sym ? () => sign(p.sym) : () => at(0, 0, 1.6, apple));
   }
-  const y = Math.max(62, FLOOR - 300 * Z);
+  const y = Math.max(62 * U, FLOOR - 300 * Z);
   question(CXX, y, W > H ? 0.72 : 1.2, kind == 'cnt' ? () => at(0, 0, 1.5, apple) : null);
   if (idle > 12 && !held) {
     const p = parts.find((p) => !p.sym || p.sym == want),

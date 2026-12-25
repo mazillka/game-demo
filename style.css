@@ -738,25 +738,6 @@ dialog::backdrop {
     font-size: 12px;
   }
 }
-#gear {
-  overflow: hidden;
-  touch-action: none;
-}
-#gear svg {
-  position: relative;
-}
-#gear::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: #ffd34f;
-  transform: scaleY(0);
-  transform-origin: bottom;
-}
-#gear.hold::before {
-  transform: none;
-  transition: transform 3s linear;
-}
 #tip {
   position: fixed;
   pointer-events: none !important;
@@ -900,51 +881,12 @@ dialog::backdrop {
     animation: none;
   }
 }
-#rec {
-  width: min(400px, calc(100% - 24px));
-  text-align: center;
-}
-#rec p {
-  margin: 8px 0 4px;
-}
-#rl div {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  padding: 6px 0;
-  border-top: 2px solid #e6d9c3;
-}
-#rl p {
-  grid-column: 1/-1;
-  font-weight: 800;
-  margin: 0;
-}
-#rl button {
-  font-size: 14px;
-  padding: 4px 2px;
-  min-height: 44px;
-}
-#rl .on button:first-of-type {
-  background: var(--pink);
-  color: #fff;
-}
-#rs {
-  min-height: 1.4em;
-  font-weight: 800;
-}
-@media (max-width: 340px) {
-  #rl button {
-    font-size: 12px;
-  }
-}
-#stabs,
-#rtabs {
+#stabs {
   display: flex;
   gap: 6px;
   margin: 8px 0 4px;
 }
-#set #stabs button,
-#rtabs button {
+#set #stabs button {
   flex: 1;
   width: auto;
   margin: 0;
@@ -952,73 +894,9 @@ dialog::backdrop {
   padding: 4px 2px;
   font-size: 15px;
 }
-#stabs [aria-pressed='true'],
-#rtabs [aria-pressed='true'] {
+#stabs [aria-pressed='true'] {
   background: var(--ink);
   color: var(--paper);
-}
-#rtabs {
-  gap: 4px;
-}
-#rtabs button {
-  flex: 1 1 auto;
-  font-size: 13px;
-}
-#rec[open],
-#report[open] {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-#rl,
-#ql {
-  overflow: auto;
-  touch-action: pan-y;
-  min-height: 0;
-  flex: 0 1 auto;
-}
-#rec > :not(#rl),
-#report > :not(#ql) {
-  flex: none;
-}
-#rl.short div {
-  grid-template-columns: 44px repeat(3, 1fr);
-  align-items: center;
-}
-#rl.short p {
-  grid-column: auto;
-  font-size: 22px;
-}
-#report {
-  width: min(420px, calc(100% - 24px));
-}
-#report p {
-  margin: 6px 0;
-  font-size: 16px;
-}
-#ql div {
-  display: grid;
-  grid-template-columns: 44px 1fr 44px;
-  gap: 2px 8px;
-  align-items: center;
-  border-top: 2px solid #e6d9c3;
-  padding: 6px 0;
-}
-#ql button {
-  min-height: 44px;
-  padding: 0;
-  font-size: 22px;
-}
-#ql div p {
-  margin: 0;
-}
-#ql p:nth-child(2) {
-  font-weight: 800;
-}
-#ql p:last-child {
-  grid-column: 1/-1;
-  font-size: 15px;
-  user-select: text;
 }
 #games {
   grid-template-columns: 1fr 1fr;

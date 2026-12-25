@@ -55,8 +55,7 @@ let cache = {};
 /* ---------- читання вголос: лише голосом самого телефона й лише рідною для тексту мовою ---------- */
 let aloud = false; // читає лише тоді, коли ввімкнули в налаштуваннях
 const voice = () => window.speechSynthesis?.getVoices().find((v) => v.localService && (eng ? /^en/i : /^uk/i).test(v.lang));
-let clip = null,
-  clips = {}; // clips: записи рідного голосу, ключ -> адреса
+let clip = null;
 const hush = () => {
   window.speechSynthesis?.cancel();
   clip?.pause();

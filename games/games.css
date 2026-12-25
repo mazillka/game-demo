@@ -9,7 +9,7 @@ body {
   width: min(460px, 100%);
   min-height: 100%;
   margin: auto;
-  padding: calc(20px + var(--st)) 16px calc(20px + var(--sb));
+  padding: calc(66px + var(--st)) 16px calc(20px + var(--sb));
   align-content: center;
 }
 #all a {
@@ -51,7 +51,7 @@ body {
 }
 @media (max-height: 460px) {
   #all {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     width: min(820px, 100%);
     gap: 12px;
   }
@@ -70,4 +70,47 @@ body {
     width: 88px;
     height: 88px;
   }
+}
+#gear {
+  position: fixed;
+  top: calc(10px + var(--st));
+  right: calc(10px + var(--sr));
+  width: 48px;
+  padding: 10px;
+}
+#tip {
+  position: fixed;
+  top: calc(64px + var(--st));
+  right: calc(10px + var(--sr));
+  max-width: 200px;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 15px;
+  text-align: center;
+}
+#set {
+  touch-action: pan-y;
+}
+#set button {
+  margin-top: 8px;
+}
+#set .two {
+  display: flex;
+  gap: 8px;
+}
+#set .two button {
+  flex: 1;
+  padding: 6px;
+  font-size: 15px;
+  line-height: 1.15;
+}
+#set p {
+  margin: 6px 0 0;
+  font-size: 15px;
+}
+#set p:empty {
+  display: none;
 }

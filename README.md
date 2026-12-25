@@ -10,7 +10,8 @@ Free browser games in Ukrainian and English: Zoryk the Digger and Nutty's Garage
 
 - `index.html`: the page where a player picks a game, with `games/`. `zoryk/`: Zoryk the Digger. `garage/`: Nutty's Garage.
 - `kitty.html`, `style.css`, `js/`: an older game, hidden for now: nothing links to it. Its files share their names and load in the order listed in `kitty.html`. Difficulty numbers are in `js/settings.js`, under `НАЛАШТУВАННЯ`.
-- `shared/`: what the games have in common. `learn.js` (letters, numbers, colours, difficulty) serves all three; the rest serves the two new ones.
+- `shared/`: what the pages have in common: `common.js` (saving, language, sound, play time), `learn.js` (letters, numbers, colours, difficulty), `parents.js` (settings for parents), `base.js` and `lesson.js` (Zoryk and the garage).
+- `AGENTS.md`, `CLAUDE.md`, `.claude/skills/`: instructions for AI agents.
 - `inline.py`: joins everything into one page. GitHub runs it before publishing, so a phone never mixes files of two versions. You do not need it to run the game.
 - `sw.js`: offline support. `manifest.webmanifest`: install settings.
 - `tests/`: plays every level and checks saves, heroes, outfits, stickers, the house, two-player, endless and learning modes, the progress code, the certificate, English, both new games and the page with all games. `speed.js` measures how heavy each screen is; run it in the page.

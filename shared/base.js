@@ -1,82 +1,9 @@
 /* Спільне для «Зорика-копача» й «Гаража Гайки». Кожна гра сама має функції home(), step(dt), draw() і resize(). */
-const $ = (i) => document.getElementById(i),
-  cv = $('c'),
+const cv = $('c'),
   TAU = Math.PI * 2,
   calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let g = cv.getContext('2d', { alpha: false }),
   bits = []; // папірці, що розлітаються
-const read = (k) => {
-  try {
-    return localStorage.getItem(k);
-  } catch {
-    return null;
-  }
-};
-const keep = (k, v) => {
-  try {
-    localStorage.setItem(k, v);
-  } catch {}
-};
-const json = (k) => {
-  try {
-    return JSON.parse(read(k));
-  } catch {
-    return null;
-  }
-};
-
-/* ---------- з «Кицею Веселкою» спільні: мова, звук, читання вголос, час гри на день ---------- */
-const eng = read('veselka-lang') == 'en',
-  tr = (uk, en) => (eng ? en : uk),
-  aloud = read('veselka-aloud') == '1',
-  limit = +read('veselka-limit') || 0;
-let mute = read('veselka-mute') == '1',
-  AC;
-function tone(f, t = 0.14, type = 'triangle', v = 0.1, to = f, when = 0) {
-  if (mute) return;
-  try {
-    AC ??= new (window.AudioContext || webkitAudioContext)();
-    AC.resume();
-    const n = AC.currentTime + when,
-      o = AC.createOscillator(),
-      a = AC.createGain();
-    o.type = type;
-    o.frequency.setValueAtTime(f, n);
-    o.frequency.exponentialRampToValueAtTime(to, n + t);
-    a.gain.setValueAtTime(v, n);
-    a.gain.exponentialRampToValueAtTime(0.001, n + t);
-    o.connect(a).connect(AC.destination);
-    o.start(n);
-    o.stop(n + t);
-  } catch {}
-}
-const tune = (a, d = 0.12) => a.forEach((f, i) => tone(f, 0.3, 'sine', 0.13, f, i * d));
-const hush = () => {
-  window.speechSynthesis?.cancel();
-  stopClip();
-};
-function say(text) {
-  hush();
-  const v =
-    aloud && !mute && window.speechSynthesis?.getVoices().find((v) => v.localService && (eng ? /^en/i : /^uk/i).test(v.lang));
-  if (!v) return;
-  const u = new SpeechSynthesisUtterance(text);
-  u.voice = v;
-  u.lang = v.lang;
-  u.rate = 0.9;
-  speechSynthesis.speak(u);
-}
-const today = () => new Date().toDateString();
-let played = json('veselka-played');
-if (!(played?.d && played.s >= 0)) played = { d: '', s: 0 };
-const asleep = () => limit > 0 && played.d == today() && played.s >= limit * 60;
-function tick(dt) {
-  const o = played.s;
-  if (played.d != today()) played = { d: today(), s: 0 };
-  played.s += dt;
-  if (((o / 5) | 0) != ((played.s / 5) | 0)) keep('veselka-played', JSON.stringify(played));
-}
-
 /* ---------- малювання: паперова аплікація ---------- */
 let W, H, C, DPR; // C: одиниця розміру, від неї рахують усе інше
 function burst(x, y, n, colors) {

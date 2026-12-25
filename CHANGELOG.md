@@ -21,6 +21,8 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **Zoryk the Digger:** a star-nosed mole digs tunnels, finds lost things for friends and leads water to flowers. 8 levels, a hidden treasure in each.
 - **Nutty's Garage:** a hedgehog mechanic builds 6 cars out of vegetables and fruit. Drag the parts, pick a paint, then drive and hop for apples.
 - **Learning in both:** letters and colours in both games, numbers with Zoryk, counting apples with Nutty. Difficulty and what the child knows are shared with Kitty and appear on her page for parents. Recordings of your own voice work too.
+- **Settings for parents** are on the main page behind a gear held for 3 seconds: the child's progress and difficulty, daily play time, sound, language, reading aloud, and recording your own voice.
+- **"Desktop site" mode on a phone:** buttons and text grow to a normal size on every page.
 - You cannot lose in either. Language, sound and the daily play limit are shared.
 
 ## New in the game
@@ -101,7 +103,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
 - The code is split into readable files under `js/`; GitHub joins them into one page for players.
-- There are 254 automatic tests and a README. The site updates only when every test passes.
+- There are 263 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 

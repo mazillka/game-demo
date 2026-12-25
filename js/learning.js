@@ -1,7 +1,5 @@
 /* ---------- вчимося: знайди гномика з потрібною літерою чи числом; програти не можна, поспішати не треба ---------- */
-const everything = (k) =>
-    k == 'hue' ? Object.keys(HUES) : k == 'first' ? HERO.slice(1) : /num|cnt|sum/.test(k) ? TENS : LETTERS(),
-  opened = (k) => everything(k).slice(0, SIZES[k][stepOf(k)]);
+const opened = (k) => everything(k).slice(0, SIZES[k][stepOf(k)]);
 const SIGNS = () => (learn == 'first' ? [...new Set(opened(learn).map((k) => word(k)[0]))] : opened(learn));
 const LESSONS = {
   // назва й підказка; у трьох останніх угорі задача, а не сам знак

@@ -863,9 +863,9 @@ function things(s) {
 // вгорі: що ще треба знайти чи полити
 function goals() {
   const all = [...items.map((q, i) => [() => THING[q.k](i), q.got]), ...roots.map((q) => [drop, q.wet])],
-    d = Math.min(44, (W - 130) / all.length),
+    d = Math.min(44 * U, (W - 130 * U) / all.length),
     x0 = W / 2 - ((all.length - 1) * d) / 2,
-    y = 34 + safeTop;
+    y = 34 * U + safeTop;
   all.forEach(([f, ok], i) => {
     E(x0 + i * d, y, d * 0.46, d * 0.46, ok ? '#fff8ea' : '#fff8ea88');
     g.globalAlpha = ok ? 1 : 0.35;

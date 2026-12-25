@@ -244,6 +244,13 @@ dialog button {
   width: 100%;
   margin-top: 10px;
 }
+dialog button:not(.go) {
+  background: #f1e4c8;
+}
+button:disabled {
+  opacity: 0.5;
+  box-shadow: none;
+}
 @media (max-height: 460px) {
   #title {
     padding: calc(10px + var(--st)) 12px calc(10px + var(--sb));

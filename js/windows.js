@@ -49,19 +49,6 @@ $('name').oninput = () => {
   keep('veselka-name', who);
   certificate();
 };
-async function saveFile(f) {
-  if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [f] }))
-    try {
-      return await navigator.share({ files: [f] });
-    } catch (e) {
-      if (e.name == 'AbortError') return;
-    }
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(f);
-  a.download = f.name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 9000);
-}
 $('save').onclick = () => $('paper').toBlob((b) => saveFile(new File([b], 'veselka.png', { type: 'image/png' })));
 
 const TABS = [levels, games, wardrobe, album, lessons],

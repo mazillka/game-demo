@@ -503,37 +503,15 @@ function texts() {
   easyText();
 }
 $('snd2').onclick = () => $('snd').click(); // налаштування для дорослих: кнопку тримають 3 секунди; клавіатура й читач екрана відкривають одразу
-let hold = 0;
-const settings = () => {
-    letGo();
-    $('tip').hidden = true;
-    aloudText();
-    limitText();
-    recText();
-    fileText();
-    $('fs').textContent = '';
-    sec(0);
-    $('set').showModal();
-  },
-  letGo = () => {
-    clearTimeout(hold);
-    hold = 0;
-    $('gear').className = '';
-  };
-$('gear').onpointerdown = () => {
-  letGo();
-  $('gear').className = 'hold';
-  hold = setTimeout(settings, 3000);
-};
-for (const n of ['pointerleave', 'pointercancel', 'blur']) $('gear').addEventListener(n, letGo);
-$('gear').onclick = (e) => {
-  if (!e.detail) return settings();
-  letGo();
-  if ($('set').open) return;
-  $('tip').textContent = tr('Для дорослих: потримай 3 секунди', 'For grown-ups: hold for 3 seconds');
-  $('tip').hidden = false;
-  setTimeout(() => ($('tip').hidden = true), 3000);
-};
+grownUps(() => {
+  aloudText();
+  limitText();
+  recText();
+  fileText();
+  $('fs').textContent = '';
+  sec(0);
+  $('set').showModal();
+});
 $('sx').onclick = () => $('set').close();
 $('lang').onclick = () => {
   eng = !eng;

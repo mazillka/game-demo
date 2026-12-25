@@ -21,40 +21,6 @@ const KIND = {
   ],
 };
 
-/* ---------- записи рідного голосу, зроблені в «Киці Веселці» ---------- */
-const clips = {};
-let clip = null,
-  after = null; // що зробити, коли запис скінчиться
-clipStore('readonly', (s) => s.getAllKeys())
-  .then(async (k) => {
-    const b = await clipStore('readonly', (s) => s.getAll());
-    k.forEach((k, i) => (clips[k] = URL.createObjectURL(b[i])));
-  })
-  .catch(() => {});
-function stopClip() {
-  clip?.pause();
-  clip = after = null;
-}
-// програє записи один за одним; false, якщо потрібного немає («Знайди» не обов’язкове)
-function speak(...keys) {
-  if (mute || keys.some((k) => k != 'find' && !clips[k])) return false;
-  hush();
-  keys = keys.filter((k) => clips[k]);
-  const play = () => {
-    const k = keys.shift();
-    if (!k) {
-      const f = after;
-      clip = after = null;
-      return f?.();
-    }
-    clip = new Audio(clips[k]);
-    clip.onended = clip.onerror = play;
-    clip.play().catch(() => {});
-  };
-  play();
-  return true;
-}
-
 /* ---------- запитання ---------- */
 function lessonButtons(kinds, start) {
   $('learn').replaceChildren(
@@ -92,7 +58,7 @@ const level = (s) => Math.max(-2, Math.min(3, +known[kind + s] || 0)),
   };
 // обирає наступне запитання й повертає все, що відкрито на цій сходинці; що плутають, те випадає частіше
 function pick() {
-  const pool = (kind == 'hue' ? Object.keys(HUES) : kind == 'abc' ? LETTERS() : TENS).slice(0, SIZES[kind][stepOf(kind)]),
+  const pool = everything(kind).slice(0, SIZES[kind][stepOf(kind)]),
     all = pool.filter((s) => s != want);
   let n = Math.random() * all.reduce((a, s) => a + 2 ** level(s), 0);
   want = all.find((s) => (n -= 2 ** level(s)) < 0) || all[0];

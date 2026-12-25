@@ -1,0 +1,46 @@
+# Instructions for AI agents
+
+Free browser games for young children (about 3 to 8), played mostly on phones. Live: https://mazillka.github.io/game-demo/
+
+## The essentials
+
+- **Ukrainian is the main language.** Every page opens in Ukrainian, whatever the phone's language. English is second: every text needs both, `tr('українською', 'in English')`.
+- **Original work only.** Heroes, stories, drawings and sounds are our own. Do not copy characters or plots from cartoons, books or other games.
+- **A child cannot lose** in Zoryk, the garage or the lessons. A mistake only repeats the question.
+- **Saves must survive.** Never rename a storage key (`veselka-…`, `zoryk`, `garage`) or reorder levels or cars: saves keep their numbers. Read every save as if it were damaged.
+- **Nothing leaves the phone.** No ads, trackers, accounts, outside addresses or libraries. Voice recordings stay in the phone's own storage.
+- **Speech is off by default.** Settings for grown-ups sit behind a button held for 3 seconds.
+- **`kitty.html` is hidden** on the owner's request: do not link to it, name it on other pages or delete it.
+
+## Where things are
+
+| Path | What |
+|---|---|
+| `index.html`, `games/` | main page: choose a game, settings for parents |
+| `zoryk/`, `garage/` | the games: `game.js` is the game, `lesson.js` its learning mode |
+| `shared/common.js` | saving, language, sound, voice, play time, button size |
+| `shared/learn.js` | letters, numbers, colours, difficulty steps, recordings; every page uses it |
+| `shared/base.js` | canvas drawing, cards, title screen, main loop |
+| `shared/lesson.js` | questions of the learning modes |
+| `shared/parents.js`, `parents.css` | progress, play time, reading aloud, recording |
+| `kitty.html`, `js/`, `style.css` | the hidden game |
+| `sw.js`, `inline.py` | offline copy; joins each page into one file for publishing |
+
+There is no build step for local work: `python -m http.server 8123`.
+
+## Code
+
+- Plain scripts, no modules: all files of a page share one set of names and load in the order listed in its HTML. A name declared twice stops the page. Do not name anything `top`, `window` or `location`.
+- Page code uses the shared `$`, `tr`, `keep`, `json`, `tone`, `say`. Look there before writing a helper.
+- Comments are in Ukrainian and say why, not what.
+- Format changed files: `npx prettier --write --print-width 130 --single-quote <files>`. Leave `tests/test.html` as it is.
+- Sizes on the canvas come from the screen (`C`, `Z`); fixed ones are multiplied by `U`, so "Desktop site" mode stays readable.
+
+## Before you finish
+
+1. `bash tests/run.sh` must end with `RESULT: ALL PASSED` (about 35 seconds; one copy at a time). New behaviour needs a check in `tests/test.html`.
+2. Look at the changed screen at 360×745, 320×568, 780×340 and 980×2123.
+3. Update `CHANGELOG.md` in plain words.
+4. Pushing to `main` publishes the site, so push only when asked.
+
+Skills with the details are in `.claude/skills/`: `check-game`, `publish-game`, `add-to-game`, `new-game`, `phone-screenshot`, `hide-or-show-game`, `optimize-mobile`.

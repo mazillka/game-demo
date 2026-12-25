@@ -409,6 +409,19 @@ async function garage() {
   t = await page('index.html', { 'veselka-stars': '[3,2]', zoryk: '{"done":[0,1,2]}', garage: '{oops' }); check('all games: every game with its progress', cards().map(a => a.querySelector('i').textContent).join('|') == 'Пройдено 3 з 8|' && cards().every(a => a.querySelector('b').textContent), cards().map(a => a.innerText));
   const dead = []; for (const a of cards()) { const r = await fetch(a.href); if (!r.ok || !/<canvas/.test(await r.text())) dead.push(a.href); } check('all games: every card opens a game', cards().length == 2 && !dead.length, dead);
   t = await page('index.html', { 'veselka-lang': 'en' }); check('all games: English is complete', !/[а-яіїєґ]/i.test(t.w.document.body.innerText), t.w.document.body.innerText);
+  // settings for parents on the main page
+  t = await page('index.html', { 'veselka-learn': '{"num2":-1,"num3":2}', 'veselka-played': JSON.stringify({ d: new Date().toDateString(), s: 130 }) });
+  t.$('gear').dispatchEvent(new t.w.MouseEvent('click', { detail: 1 })); check('parents: a quick tap only explains', !t.$('set').open && !t.$('tip').hidden && /3 секунди/.test(t.$('tip').textContent));
+  t.$('gear').onpointerdown(); await wait(3200); check('parents: holding opens the settings', t.$('set').open && t.$('tip').hidden);
+  t.$('repb').click(); const row = i => t.$('ql').children[i];
+  check('parents: progress of the child', t.$('report').open && t.$('ql').children.length == 4 && /2 хв/.test(t.$('qp').textContent) && /Знає: 2/.test(row(1).textContent) && /плутає: 3/.test(row(1).textContent), t.$('ql').innerText);
+  row(1).querySelectorAll('button')[1].click(); check('parents: difficulty can be changed', JSON.parse(t.w.localStorage['veselka-steps']).num == 1 && /2 з 6/.test(row(1).textContent)); t.$('qx').click();
+  t.$('limit').click(); t.$('snd2').click(); check('parents: play time and sound are kept', t.w.localStorage['veselka-limit'] == '10' && t.w.localStorage['veselka-mute'] == '1' && /10 хв/.test(t.$('limit').textContent), t.$('set').innerText);
+  t.$('recb').click(); const sizes = [...t.$('rtabs').children].map(b => (b.click(), t.$('rl').children.length)); check('parents: voice can be recorded for everything the games say', t.$('rec').open && sizes.join() == '3,32,10,10', sizes); t.$('rx').click(); check('parents: nothing to save yet', t.$('fsave').disabled);
+  t.$('lang').click(); await new Promise(r => frame.onload = r); await wait(100); t.w = frame.contentWindow; t.$ = i => t.w.document.getElementById(i); t.$('gear').click(); t.$('recb').click();
+  const shown = ['set', 'rec'].map(i => t.$(i).innerText).join().replace('Українська', '') + t.$('ql').textContent; check('parents: the language changes everywhere', t.w.document.documentElement.lang == 'en' && !/[а-яіїєґ]|undefined/i.test(shown), shown);
+  t = await page('garage/index.html', {}, true); check('parents: the games follow the settings', t.$('play').textContent == 'Play' && t.$('snd').getAttribute('aria-pressed') == 'false');
+  t = await page('index.html');
   check('all games: the letters come with the game', (await t.w.document.fonts.load('16px "Shantell Sans"', 'Гg')).length > 0);
   for (const p of ['', 'zoryk/', 'garage/', 'manifest.webmanifest']) { const s = await (await fetch('../' + p)).text(); check('hidden game is not shown on /' + p, !/href="[^"]*kitty|<title>Киця|"name": "Киця|kitty-192/.test(s)); }
   for (const p of ['kitty.html', 'garage/index.html']) { t = await page(p); check('all games: opens from ' + p, new URL(t.$('hub').href).pathname == '/'); }

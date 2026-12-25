@@ -62,3 +62,19 @@ const clipStore = (m, f) =>
       t.onerror = t.onabort = no;
     };
   });
+// усе, що є в цьому навчанні, від найлегшого
+const everything = (k) =>
+  k == 'hue' ? Object.keys(HUES) : k == 'first' ? HERO.slice(1) : /num|cnt|sum/.test(k) ? TENS : LETTERS();
+const clips = {}; // записи рідного голосу: ключ -> адреса
+const setClip = (k, b) => {
+  if (clips[k]) URL.revokeObjectURL(clips[k]);
+  if (b) clips[k] = URL.createObjectURL(b);
+  else delete clips[k];
+};
+(async () => {
+  try {
+    const k = await clipStore('readonly', (s) => s.getAllKeys()),
+      b = await clipStore('readonly', (s) => s.getAll());
+    k.forEach((k, i) => setClip(k, b[i]));
+  } catch {}
+})();
