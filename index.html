@@ -113,9 +113,12 @@ dialog::backdrop{background:#2b1b5e99}
 @keyframes pop{from{transform:scale(0) rotate(-40deg)}}
 @media(max-height:460px){#stars{font-size:30px}}
 #tabs [aria-pressed=true]{background:var(--ink);color:var(--paper)}
-#games{grid-template-columns:1fr 1fr}
-#games button{padding:14px 6px;font-size:17px}
-#games canvas{width:96px;height:96px}
+#games{grid-template-columns:repeat(6,1fr)}
+#games>*{grid-column:span 2}#games>.wide{grid-column:1/-1}#games>:nth-child(2),#games>:nth-child(3){grid-column:span 3}
+#games button{padding:10px 4px;font-size:17px}
+#games canvas{width:min(96px,100%);height:auto;aspect-ratio:1}
+#games .go span{color:#fff}
+#games .go canvas{width:64px}
 #pair{display:flex;gap:8px;margin-bottom:16px}
 #pair button{flex:1;padding:10px 4px;font-size:18px}
 #fact{position:sticky;top:-7px;z-index:1;background:var(--paper);margin:0 -6px;padding:9px 6px 8px;min-height:3.9em;text-wrap:balance}
@@ -505,11 +508,13 @@ function wardrobe(){seen=total();keep('veselka-seen',seen);$('lv').removeAttribu
   picker('wears',WEAR,wear,k=>drawCat(72,138,.85,0,{wear:k}),need,k=>{wear=k;keep('veselka-wear',k)});
   picker('shots',SHOTS,shot,k=>{if(k=='beam')rainbowArc(72,104,60,8,1);else[[40,96],[72,52],[104,96]].forEach(([x,y],i)=>bead(k,x,y,22,RB[i*2]))},need,k=>{shot=k;keep('veselka-shot',k)})}
 function games(){const open=won(LAST)||top>LAST,go=f=>()=>{$('map').close();$('box').hidden=true;f()};
-  $('games').replaceChildren(
+  const story=card(()=>{drawCat(56,132,.62,0,{wear});at(118,132,.62,()=>gnome({k:'n'}))},tr('Звичайна гра','Main game'),`${tr('рівень','level')} ${saved+1}`,false,go(()=>saved?start(saved):fresh()));story.className='go wide';
+  $('games').replaceChildren(story,
     card(()=>{at(28,128,.62,()=>gnome({k:'s'}));at(72,134,.95,()=>gnome({k:'k'}));at(118,128,.7,()=>gnome({k:'n'}))},tr('Нескінченна гра','Endless game'),open?`${tr('Рекорд','Best')}: ${record}`:tr('після відьми','after the witch'),!open,go(()=>start(LAST+1))),
     card(()=>{at(106,134,.72,()=>animal('bear',{happy:1,horn:1}));drawCat(56,134,.62,0,{wear:'none'})},tr('Удвох','Two players'),'',false,go(()=>start(LAST+1,true))),
     card(()=>board(tr('А','A'),72,72,2.2),tr('Літери','Letters'),'',false,go(()=>lesson('abc'))),
-    card(()=>board('1',72,72,2.2),tr('Числа','Numbers'),'',false,go(()=>lesson('num'))))}
+    card(()=>board('1',72,72,2.2),tr('Числа','Numbers'),'',false,go(()=>lesson('num'))),
+    card(()=>{at(72,72,2.2,()=>{path('M-27 -25 L27 -25 L27 25 L-27 25Z','#fffaf0');RB.forEach((c,i)=>elo((i%3-1)*16,i<3?-9:9,7,7,c))})},tr('Кольори','Colours'),'',false,go(()=>lesson('hue'))))}
 function levels(){
   $('lvls').replaceChildren(...LV.slice(0,LAST+1).map((L,i)=>{const n=stars[i]||0,b=card(()=>at(i==LAST?62:72,136,i==LAST?.75:.8,()=>i==LAST?witch(won(i)?{good:1}:{}):animal(L.k,won(i)?{happy:1}:{stone:1})),L.name?tx(L,'name'):tr('Відьма','Witch'),starText(n),i>top&&!won(i),()=>{$('map').close();$('box').hidden=true;start(i)});
     b.lastChild.setAttribute('aria-label',tr(`зірочок: ${n} з 3`,`${n} of 3 stars`));b.lastChild.setAttribute('role','img');b.dataset.n=i+1;if(i==saved)b.setAttribute('aria-current','true');return b}))}
@@ -728,19 +733,21 @@ function toysDraw(){for(const{s,t}of toys){const a=Math.min(1,(1.4-t)*4);g.globa
   g.globalAlpha=1}}
 
 /* ---------- вчимося: знайди гномика з потрібною літерою чи числом; програти не можна, поспішати не треба ---------- */
-const SIGNS=()=>learn=='num'?['1','2','3','4','5','6','7','8','9','10']:[...(eng?'ABCDEFGHIJKLMNOPQRSTUVWXYZ':'АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЮЯ')];
-const ask=()=>say(learn=='num'?tr(`Знайди число ${want}`,`Find the number ${want}`):tr(`Знайди літеру ${want}`,`Find the letter ${want}`));
-function lesson(kind){start(LAST+1);learn=kind;found=0;hud();box(kind=='num'?tr('Числа','Numbers'):tr('Літери','Letters'),tr('Угорі з’явиться знак. Знайди гномика з таким самим! Торкнися знака вгорі, щоб почути його ще раз.','A sign appears at the top. Find the gnome with the same one! Tap the top sign to hear it again.'),tr('Уперед!','Go!'),()=>{mode='learn';run=true;gn=[];next=.3;want=''},'',null,'high')}
+const HUES={'#e8283c':['червоний','red'],'#ff8c1a':['оранжевий','orange'],'#ffdd1f':['жовтий','yellow'],'#35b44a':['зелений','green'],'#2257e0':['синій','blue'],'#8a3fd1':['фіолетовий','purple'],'#ff8fc4':['рожевий','pink'],'#8a5230':['коричневий','brown'],'#26222b':['чорний','black'],'#ffffff':['білий','white']};
+const named=s=>HUES[s]?tr(...HUES[s]):s;
+const SIGNS=()=>learn=='hue'?Object.keys(HUES):learn=='num'?['1','2','3','4','5','6','7','8','9','10']:[...(eng?'ABCDEFGHIJKLMNOPQRSTUVWXYZ':'АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЮЯ')];
+const ask=()=>say(learn=='hue'?tr(`Знайди ${named(want)} колір`,`Find the ${named(want)} one`):learn=='num'?tr(`Знайди число ${want}`,`Find the number ${want}`):tr(`Знайди літеру ${want}`,`Find the letter ${want}`));
+function lesson(kind){start(LAST+1);learn=kind;found=0;hud();box(kind=='hue'?tr('Кольори','Colours'):kind=='num'?tr('Числа','Numbers'):tr('Літери','Letters'),tr('Угорі з’явиться знак. Знайди гномика з таким самим! Торкнися знака вгорі, щоб почути його ще раз.','A sign appears at the top. Find the gnome with the same one! Tap the top sign to hear it again.'),tr('Уперед!','Go!'),()=>{mode='learn';run=true;gn=[];next=.3;want=''},'',null,'high')}
 function learnStep(dt){for(const q of gn)if(!q.good)q.t=Math.min(.5,q.t+dt*.22);
   if(!gn.some(q=>!q.good)&&(next-=dt)<=0){const pool=SIGNS().filter(s=>s!=want),three=[0,0,0].map(()=>pool.splice(Math.random()*pool.length|0,1)[0]);want=three[Math.random()*3|0];
     three.forEach((sym,i)=>{spawn('n');Object.assign(gn.at(-1),{sym,x0:CX+(i-1)*185*S,dir:i-1||(Math.random()<.5?-1:1)})});ask()}}
 function learnAt(x,y){if(cool[0]>0||!run)return;cool[0]=.4;if(want&&y<HOR*.95&&Math.abs(x-CX)<90*S)return ask();
   const q=gn.find(q=>{const p=pos(q);return!q.good&&Math.abs(p.x-x)<46*S&&y<p.y+14*S&&y>p.y-150*p.s});if(!q)return void poke(x,y);
   const p=pos(q);x=p.x;y=p.y-45*p.s;tilt[0]=Math.max(-.32,Math.min(.32,(x-CX)/W*.8));
-  if(q.sym!=want){q.hit=.3;tone(300,.2,'sine',.08,220);say(tr(`Це ${q.sym}. А де ${want}?`,`This is ${q.sym}. Where is ${want}?`));return}
+  if(q.sym!=want){q.hit=.3;tone(300,.2,'sine',.08,220);say(tr(`Це ${named(q.sym)}. А де ${named(want)}?`,`This is ${named(q.sym)}. Where is ${named(want)}?`));return}
   beams.push({...hornTip(),x,y,l:.3,w:3.6,me:1});burst(x,y,30,330);tune([523,659,784,1047],.08);found++;for(const q of gn)if(!q.good)turnGood(q,pos(q));next=1.2;hud();
   if(found>=LESSON){run=false;ptrs.clear();const k=learn;box(tr('Молодець!','Well done!'),tr(`Знайдено: ${found} з ${LESSON}.`,`Found: ${found} of ${LESSON}.`),tr('Ще раз','Again'),()=>lesson(k),tr('На початок','Home'),home)}}
-const board=(t,x,y,s)=>at(x,y,s,()=>{path('M-27 -25 L27 -25 L27 25 L-27 25Z','#fffaf0');g.font='800 38px system-ui,sans-serif';/* друковані літери: рукописна Л схожа на Λ */g.textAlign='center';g.textBaseline='middle';g.fillStyle='#3a1d5c';g.fillText(t,0,3)});
+const board=(t,x,y,s,word)=>at(x,y,s,()=>{path('M-27 -25 L27 -25 L27 25 L-27 25Z','#fffaf0');if(HUES[t]){elo(0,word?-5:0,17,word?15:17,t);if(!word)return;t=named(t)}g.font=`800 ${word&&t.length>2?10:38}px system-ui,sans-serif`;/* друковані літери: рукописна Л схожа на Λ */g.textAlign='center';g.textBaseline='middle';g.fillStyle='#3a1d5c';g.fillText(t,0,t.length>2?17:3,50)});
 
 /* ---------- бонус: 20 секунд лопаємо кульки ---------- */
 function balloons(){mode='pop';tm=0;run=true;next=0;pops=[];popped=0;beams=[];gn=[];mt=0;hud()}
@@ -865,7 +872,7 @@ function draw(){
     spr('gn'+JSON.stringify(o),GB,x,y-h,s*(q.hit>0?1.12:1),()=>gnome(o),q.good?Math.sin(q.a*8)*.2:q.k=='b'?Math.sin(q.a*v)*.14:0);g.globalAlpha=1;
     if(q.k=='k'&&!q.good&&!q.off){const w=60*s;g.fillStyle=INK;g.fillRect(x-w/2-2*S,y-h-122*s,w+4*S,10*S);g.fillStyle='#ff4d5e';g.fillRect(x-w/2,y-h-122*s+2*S,w*q.hp/KIND.k.hits,6*S)}});
   for(const b of balls)at(b.x,b.y,S*(.7+b.t),()=>{elo(0,0,13,13,'#fff');el(4,4,6,5,'#cfe4f2')});
-  if(mode=='learn'){for(const q of gn)if(!q.good){const p=pos(q);board(q.sym,p.x,p.y-132*p.s,S*.85)}if(want&&gn.some(q=>!q.good))board(want,CX,HOR*.6,S*1.7)}
+  if(mode=='learn'){for(const q of gn)if(!q.good){const p=pos(q);board(q.sym,p.x,p.y-132*p.s,S*.85)}if(want&&gn.some(q=>!q.good))board(want,CX,HOR*.6,S*1.7,true)}
   pops.forEach(balloon);
   if(bonus)gift(bonus.k,bonus.x,bonus.y);
   if(slow>0){g.fillStyle='#7ad7ff2e';g.fillRect(0,0,W,H)}

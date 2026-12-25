@@ -17,7 +17,7 @@ async function open(save = {}, keepSave) {
   const space = () => { w.dispatchEvent(new w.KeyboardEvent('keydown', { code: 'Space' })); w.dispatchEvent(new w.KeyboardEvent('keyup', { code: 'Space' })); };
   const play = (shooting = true, limit = 6000, until = () => false) => { let i = 0; for (; i < limit && /play|learn/.test(G.s.mode) && G.s.run && !until(); i++) { G.step(.05); if (i % 20 == 0) G.draw(); if (shooting && i % 7 == 0) space(); } return i; };
   const begin = lv => { G.start(lv); $('ok').click(); for (let i = 0; i < 24; i++) G.step(.05); };
-  const openLevels = () => { $('lv').click(); $('tabs').children[1].click(); const r = [...$('lvls').children, $('games').firstChild].map((b, i) => b.disabled ? 0 : i + 1).filter(Boolean).join(); $('map').close(); return r; };
+  const openLevels = () => { $('lv').click(); $('tabs').children[1].click(); const r = [...$('lvls').children, $('games').children[1]].map((b, i) => b.disabled ? 0 : i + 1).filter(Boolean).join(); $('map').close(); return r; };
   return { w, $, G, space, play, begin, openLevels };
 }
 
@@ -47,6 +47,9 @@ async function levels() {
   t.$('tabs').children[2].click(); t.$('mx').click(); check('the dot goes away once seen', !dot()); t = await open({}, true); check('and stays away', !dot());
   t.begin(0); t.play(); for (let i = 0; i < 90; i++) t.G.step(.05); check('won stars are shown big', t.$('stars').querySelectorAll('.on').length == t.G.s.stars[0] && !/★/.test(t.$('bp').textContent), t.$('stars').innerHTML);
   t.G.start(1); check('stars are hidden in other messages', t.$('stars').hidden);
+
+  t = await open({ 'veselka-v': '2', veselka2: '2', 'veselka-top': '2' }); t.$('lv').click(); t.$('tabs').children[1].click(); t.$('games').firstChild.click();
+  check('the main game comes first among the games', t.G.s.mode == 'ready' && t.G.s.lv == 2 && !t.G.s.duo && !t.G.s.learn, t.G.s.lv);
 
   t.begin(last); const seen = new Set(); // without shooting every friend gets a turn, unless the witch or gnomes finish first
   t.play(false, 6000, () => { if (t.G.s.shout) seen.add(t.G.s.shout); });
@@ -119,9 +122,10 @@ async function family() {
   fake('en-US'); t.G.start(0); check('Ukrainian is never read by a foreign voice', !said.length, said);
   fake('uk_UA'); t.G.start(0); check('level hints are read aloud', said.length == 1 && /Густий ліс/.test(said[0]), said);
   t.$('snd').click(); t.G.start(0); check('muting also stops reading', said.length == 1, said); t.$('snd').click();
+  t.G.lesson('hue'); t.$('ok').click(); t.play(false, 60); check('colours are asked for by name', /^Знайди [а-яії]+ колір$/.test(said.at(-1)), said); said.length = 1;
   t.$('gear').click(); t.$('aloud').click(); t.$('sx').click(); t.G.start(0); check('reading can be turned off', said.length == 1, said);
 
-  for (const kind of ['abc', 'num']) {
+  for (const kind of ['abc', 'num', 'hue']) {
     t.G.lesson(kind); t.$('ok').click(); t.play(false, 200); check(`${kind}: nothing is lost by waiting`, t.G.s.run && t.G.s.hp == 10 && t.G.s.want != '' && t.G.s.gn == 3, t.G.s);
     const f = t.G.s.found, seen = new Set(); t.play(true, 3000, () => { seen.add(t.G.s.want); }); check(`${kind}: ten finds finish the lesson`, f == 0 && t.G.s.found == 10 && !t.G.s.run && !t.$('box').hidden && seen.size > 3, t.G.s);
   }
@@ -150,7 +154,7 @@ async function family() {
   t = await open({ 'veselka-lang': 'en', 'veselka-v': '2', 'veselka-top': '13', 'veselka-met': 'nbsultk' });
   let ukrainian = [];
   for (const [b, d] of [['gear', 'set'], ['moveb', 'move']]) { t.$(b).click(); const s = t.$(d).innerText.replace('Українська', ''); if (/[а-яіїєґ]|undefined/i.test(s)) ukrainian.push(s); } t.$('move').close();
-  for (const k of ['abc', 'num']) { t.G.lesson(k); const s = t.$('box').innerText; if (/[а-яіїєґ]|undefined/i.test(s)) ukrainian.push(s); }
+  for (const k of ['abc', 'num', 'hue']) { t.G.lesson(k); const s = t.$('box').innerText; if (/[а-яіїєґ]|undefined/i.test(s)) ukrainian.push(s); }
   t.$('lv').click(); for (const b of [...t.$('tabs').children]) { b.click(); [...t.$('album').children].forEach(b => { b.click(); if (/[а-яіїєґ]/i.test(t.$('fact').textContent)) ukrainian.push(t.$('fact').textContent); }); if (/[а-яіїєґ]|undefined/i.test(t.$('map').innerText)) ukrainian.push(t.$('map').innerText); } t.$('map').close();
   for (let lv = 0; lv <= last + 1; lv++) { t.G.start(lv); const s = ['bt', 'bp', 'ok', 'left'].map(i => t.$(i).textContent).join(' '); if (/[а-яіїєґ]|undefined/i.test(s)) ukrainian.push(s); }
   check('English is complete', !ukrainian.length, ukrainian);
