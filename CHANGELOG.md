@@ -42,6 +42,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **Sticker animals:** all animals in the new games have a dark outline and a white edge, so they are easy to see on a small screen. The pictures on the main page show the same animals. The site's own icon is now a fox on four coloured squares.
 - **Learning with Zoryk and Nutty:** letters and colours with both, numbers with Zoryk, counting apples with Nutty. Difficulty and what the child knows are shared with Kitty and appear on her page for parents. Recordings of your own voice work too.
 - **Works as an app:** after the first visit to any page all games open without the internet, and each update refreshes them all. Grown-ups can install the games from the settings; saves of an installed app are protected from being cleared.
+- **A more natural voice:** the phone's best installed voice is chosen, sentences have pauses, and letters are read by their names (“бе”, “ел”). Questions sound the way people speak: “Поклади 3 яблука”.
 - **Settings for parents** are on the main page behind a gear held for 3 seconds: the child's progress and difficulty, daily play time, sound, language, reading aloud, and recording your own voice.
 - **"Desktop site" mode on a phone:** buttons and text grow to a normal size on every page.
 - You cannot lose in any of them. Language, sound and the daily play limit are shared.
@@ -124,7 +125,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
 - The code is split into readable files under `js/`; GitHub joins them into one page for players.
-- There are 424 automatic tests and a README. The site updates only when every test passes.
+- There are 427 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 

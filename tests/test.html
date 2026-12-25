@@ -470,6 +470,10 @@ async function garage() {
   }
   t = await page('garage/index.html', { 'veselka-limit': '15', 'veselka-played': JSON.stringify({ d: new Date().toDateString(), s: 900 }) }); t.$('learn').children[0].click(); check('learning keeps to the play time', /спати/.test(t.$('ct').textContent));
 
+  { t = await page('garage/index.html', { 'veselka-aloud': '1' }); const out = [], w = t.w; w.SpeechSynthesisUtterance = class { constructor(x) { this.text = x; } }; w.speechSynthesis.speak = u => out.push(u);
+    w.speechSynthesis.getVoices = () => [{ name: 'Lesya Compact', lang: 'uk-UA', localService: true }, { name: 'Online Natural Premium', lang: 'uk-UA', localService: false }, { name: 'Lesya (Enhanced)', lang: 'uk_UA', localService: true }, { name: 'Anna Premium', lang: 'de-DE', localService: true }];
+    w.say('Це лис. А де заєць?'); check('voice: the liveliest one on the phone, never an online one', out[0]?.voice.name == 'Lesya (Enhanced)', out.map(u => u.voice.name)); check('voice: sentence by sentence', out.map(u => u.text).join('|') == 'Це лис.|А де заєць?', out.map(u => u.text));
+    t.$('learn').children[0].click(); out.length = 0; t.$('ok').click(); await wait(60); check('voice: letters are read by their names', /^Знайди літеру (А|О|ем|У|те)\.$/.test(out.at(-1)?.text) && /літеру [А-Я]\.$/.test(t.$('live').textContent), [out.map(u => u.text), t.$('live').textContent]); }
   const cards = () => [...t.w.document.querySelectorAll('[data-game]')];
   t = await page('index.html', { 'veselka-stars': '[3,2]', zoryk: '{"done":[0,1,2]}', garage: '{oops' }); check('all games: every game with its progress', cards().map(a => a.querySelector('i').textContent).join('|') == 'Пройдено 3 з 8' + '|'.repeat(cards().length - 1) && cards().every(a => a.querySelector('b').textContent), cards().map(a => a.innerText));
   { const sw = await (await fetch('../sw.js')).text(), m = await (await fetch('../manifest.webmanifest')).json(), root = new URL('../', location), lost = [...cards()].filter(a => !sw.includes(`'${a.dataset.game}/'`)).map(a => a.href);

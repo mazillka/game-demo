@@ -50,17 +50,34 @@ const hush = () => {
   window.speechSynthesis?.cancel();
   stopClip();
 };
-const voice = () => window.speechSynthesis?.getVoices().find((v) => v.localService && (eng ? /^en/i : /^uk/i).test(v.lang));
+// голосів однієї мови буває кілька: беремо найживіший; лише встановлені на телефоні, бо онлайнові надсилали б текст у мережу
+const lively = (v) =>
+  /premium|преміум/i.test(v.name)
+    ? 3
+    : /enhanced|natural|neural|покращ|розшир/i.test(v.name)
+      ? 2
+      : /compact|espeak|eloquence/i.test(v.name + v.voiceURI)
+        ? 0
+        : 1;
+const voice = () =>
+  window.speechSynthesis
+    ?.getVoices()
+    .filter((v) => v.localService && (eng ? /^en/i : /^uk/i).test(v.lang))
+    .sort((a, b) => lively(b) - lively(a))[0];
 // asked: дитина сама натиснула «послухати», тож читаємо й тоді, коли читання вголос вимкнене
 function say(text, asked) {
   hush();
   const v = (aloud || asked) && !mute && voice();
   if (!v) return;
-  const u = new SpeechSynthesisUtterance(text);
-  u.voice = v;
-  u.lang = v.lang;
-  u.rate = 0.9;
-  speechSynthesis.speak(u);
+  // кожне речення окремо: так чути паузи й питальну інтонацію, і Chrome не обриває довгий текст
+  for (const s of String(text).match(/[^.!?…]+[.!?…]*[»”")]*/g) || []) {
+    if (!s.trim()) continue;
+    const u = new SpeechSynthesisUtterance(s.trim());
+    u.voice = v;
+    u.lang = v.lang;
+    u.rate = 0.92;
+    speechSynthesis.speak(u);
+  }
 }
 const today = () => new Date().toDateString();
 let played = json('veselka-played');

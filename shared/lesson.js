@@ -66,18 +66,26 @@ function pick() {
   ask();
   return pool;
 }
+// як літеру називають уголос: саме «В» голос прочитав би, як прийменник
+const NAMES = Object.fromEntries(
+  'Б бе,В ве,Г ге,Ґ ґе,Д де,Ж же,З зе,Й йот,К ка,Л ел,М ем,Н ен,П пе,Р ер,С ес,Т те,Ф еф,Х ха,Ц це,Ч че,Ш ша,Щ ща'
+    .split(',')
+    .map((s) => s.split(' ')),
+);
+const heard = (s) => (!eng && kind == 'abc' && NAMES[s]) || named(s);
 function ask() {
   if (clip && !clip.ended) return void (after = ask);
-  const text =
+  const apples = +want == 1 ? 'яблуко' : +want < 5 ? 'яблука' : 'яблук';
+  const words = (name) =>
     kind == 'cnt'
-      ? tr(`Скільки яблук покласти? ${want}`, `How many apples? ${want}`)
+      ? tr(`Поклади ${want} ${apples}.`, `Put in ${want} ${+want == 1 ? 'apple' : 'apples'}.`)
       : kind == 'hue'
-        ? tr(`Знайди колір: ${named(want)}`, `Find the colour ${named(want)}`)
+        ? tr(`Знайди ${named(want)} колір.`, `Find the colour ${named(want)}.`)
         : kind == 'num'
-          ? tr(`Знайди число ${want}`, `Find the number ${want}`)
-          : tr(`Знайди літеру ${want}`, `Find the letter ${want}`);
-  $('live').textContent = text;
-  if (!(kind == 'cnt' ? speak('num' + want) : speak('find', kind + want))) say(text);
+          ? tr(`Знайди число ${want}.`, `Find the number ${want}.`)
+          : tr(`Знайди літеру ${name}.`, `Find the letter ${name}.`);
+  $('live').textContent = words(want);
+  if (!(kind == 'cnt' ? speak('num' + want) : speak('find', kind + want))) say(words(heard(want)));
 }
 function miss(s) {
   if (T - lastMiss < 0.7) return;
@@ -85,14 +93,14 @@ function miss(s) {
   if (!slipped) grade(1);
   slipped = true;
   tone(300, 0.2, 'sine', 0.08, 220);
-  const text =
+  const words = (name) =>
     kind == 'cnt'
       ? tr(`У кузові ${s}. А треба ${want}.`, `There are ${s}. We need ${want}.`) +
         (+s > +want ? ' ' + tr('Торкнися кузова, щоб зняти зайве.', 'Tap the truck to take one off.') : '')
-      : tr(`Це ${named(s)}. А де ${named(want)}?`, `This is ${named(s)}. Where is ${named(want)}?`);
-  $('live').textContent = text;
+      : tr(`Це ${name(s)}. А де ${name(want)}?`, `This is ${name(s)}. Where is ${name(want)}?`);
+  $('live').textContent = words(named);
   if (speak('no')) after = ask;
-  else say(text);
+  else say(words(heard));
 }
 // правильно; true, якщо це було останнє
 function hit() {
