@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8">
 <title>Киця Веселка</title>
-<meta name="claude:search" content="A browser game for children in Ukrainian. A magic unicorn cat shoots rainbows from her horn at angry gnomes, frees nine animals turned to stone across nine places, one level after another, then turns a witch kind; opens with a short animated story and ends in an ice cream party with confetti and fireworks. Crayon-textured cartoon look with a boss power bar, tap or keyboard control, a casual arcade shooter.">
+<meta name="claude:search" content="A browser game for children in Ukrainian. A magic unicorn cat shoots rainbows from her horn at angry gnomes, frees eleven animals turned to stone across eleven places, one level after another, then turns a witch kind; opens with a short animated story and ends in an ice cream party with confetti and fireworks. Crayon-textured cartoon look with a boss power bar, tap or keyboard control, a casual arcade shooter.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preload" href="font-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#8fd3ff">
@@ -71,8 +71,8 @@ h1,h2{margin:0;font-weight:800;line-height:1.05}
 #cap.say::before{content:"";position:absolute;left:50%;top:-17px;margin-left:-13px;border:13px solid transparent;border-top:0;border-bottom:16px solid var(--ink)}
 #map{width:min(620px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;touch-action:pan-y;background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:24px;padding:16px;text-align:center}
 #map::backdrop{background:#2b1b5e99}
-#lvls{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:8px;margin:12px 0}
-#lvls button{padding:4px;font-size:15px;touch-action:pan-y}
+#lvls{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px;margin:12px 0}
+#lvls button{padding:4px 1px;font-size:14px;touch-action:pan-y}
 #lvls button:disabled{opacity:.45;cursor:default}
 #lvls span{display:block;color:#b86e00;letter-spacing:2px}
 #bp{white-space:pre-line}
@@ -117,6 +117,8 @@ const LV=[ // gnomes: скільки гномиків, every: пауза між 
  {k:'pen',en:{"name": "Penguin", "who": "the penguin", "place": "Icy Shore"},name:'Пінгвін',free:'вільний',place:'Крижаний берег',who:'пінгвіна',gnomes:26,every:1.2,run:5.6,small:.45,big:.12},
  {k:'tiger',en:{"name": "Tiger", "who": "the tiger", "place": "Jungle"},name:'Тигрик',free:'вільний',place:'Джунглі',who:'тигрика',gnomes:29,every:1.25,run:5.4,small:.2,big:.38},
  {k:'roo',en:{"name": "Kangaroo", "who": "the kangaroo", "place": "Australia", "hint": "The Gnome King is back! Hit him many times."},name:'Кенгуру',free:'вільний',place:'Австралія',who:'кенгуру',gnomes:32,every:1.1,run:5,small:.35,big:.25,king:1,hint:'Король гномів повернувся! Влучай у нього багато разів.'},
+ {k:'ele',en:{name:'Elephant',who:'the elephant',place:'Savanna'},name:'Слоник',free:'вільний',place:'Савана',who:'слоника',gnomes:33,every:1.1,run:5,small:.25,big:.35},
+ {k:'frog',en:{name:'Frog',who:'the frog',place:'Swamp',hint:'The last friend! The Gnome King is guarding the swamp.'},name:'Жабка',free:'вільна',place:'Болото',who:'жабку',gnomes:35,every:1.05,run:4.9,small:.45,big:.2,king:1,hint:'Остання подруга! Болото стереже Король гномів.'},
  {k:'witch',en:{"place": "The Witch's Castle"},place:'Замок відьми',gnomes:1e9,every:2,run:5.6,small:.25,big:.12}];
 /* ========================================================== */
 
@@ -142,6 +144,7 @@ function horn(x,y,h=34){
 const PAL={bear:['#a5683a','#e8c08f','#7d4a26'],hare:['#c9c3d6','#ffffff','#ffb3c7'],dog:['#e9b872','#fff3dc','#8a5530'],
  fox:['#ff8a3c','#fff4e4','#5a2b1c'],roo:['#c98452','#f3d2ab','#8f5630'],hog:['#f3cfa0','#ffe9cc','#7a5236'],
  owl:['#a0703f','#f3dcb0','#74492a'],pen:['#3c4a6b','#ffffff','#ff9d2e'],tiger:['#ffa033','#fff3dc','#3d2b2b']};
+Object.assign(PAL,{ele:['#9db4d6','#e4ecf7','#f2b8c9'],frog:['#6cc04a','#e6f6bd','#3f8f35']});
 const STONE=['#a9adb8','#c3c7d0','#858a98'];
 function animal(k,o={}){
   const [m,l,d]=o.stone?STONE:PAL[k],f={happy:o.happy,eye:o.stone?'#6b7080':INK,nose:o.stone?'#6b7080':INK};
@@ -153,6 +156,7 @@ function animal(k,o={}){
   if(k=='roo'){hy=-98;path('M18 -22 Q50 -14 78 -4 Q50 6 14 -4Z',m)}
   if(k=='hog'){const p=[];for(let i=0;i<=30;i++){const a=Math.PI*.86+i/30*Math.PI*1.28,r=i%2?1:.8;p.push([Math.cos(a)*54*r,-62+Math.sin(a)*66*r])}p.push([44,-8],[-44,-8]);poly(p,d,1)}
   for(const s of[-1,1]){g.save();g.scale(s,1);
+    if(k=='ele'){elo(38,hy+2,23,29,m,-.12);el(39,hy+4,14,20,d,-.12)}
     if(k=='bear'){elo(24,hy-24,13,13,m);el(24,hy-24,7,7,l)}
     if(k=='tiger'){elo(25,hy-22,12,12,m);el(25,hy-22,6,6,l)}
     if(k=='hog')elo(24,hy-16,8,8,m);
@@ -179,7 +183,10 @@ function animal(k,o={}){
   if(wing){for(const s of[-1,1])k=='owl'?elo(s*14,hy,15,16,l):el(s*12,hy+3,16,19,l);
     for(const s of[-1,1])if(o.happy){g.beginPath();g.arc(s*13,hy+2,6,Math.PI,TAU);g.stroke()}else{el(s*13,hy,5.4,6.4,f.eye);el(s*13+2,hy-2,2,2.2,'#fff')}
     path(`M-8 ${hy+8} L8 ${hy+8} L0 ${hy+20}Z`,beak)}
+  else if(k=='frog'){for(const s of[-1,1]){elo(s*18,hy-25,14,14,m);if(o.happy){g.beginPath();g.arc(s*18,hy-22,7,Math.PI,TAU);g.stroke()}else{el(s*18,hy-25,9,9,o.stone?l:'#fff');el(s*18,hy-24,5,6,f.eye);el(s*18+1.5,hy-26,1.7,1.9,'#fff')}el(s*4,hy-3,1.8,1.4,f.nose)}
+    g.beginPath();g.arc(0,hy-3,20,Math.PI*.15,Math.PI*.85);g.stroke()}
   else face(0,hy,f);
+  if(k=='ele')path(`M-10 ${hy+4} Q-13 ${hy+36} 7 ${hy+41} Q23 ${hy+41} 23 ${hy+27} L12 ${hy+27} Q11 ${hy+31} 7 ${hy+28} Q8 ${hy+18} 10 ${hy+4} Q0 ${hy-3} -10 ${hy+4}Z M-9 ${hy+14} L4 ${hy+14} M-8 ${hy+22} L4 ${hy+21}`,m);
   if(k=='dog'&&!o.stone&&o.happy)el(0,hy+22,4,6,'#ff6f8f');
   if(!o.stone){g.globalAlpha=.6;for(const s of[-1,1])el(s*(k=='roo'?17:25),hy+11,5.5,3.6,'#ff8fb0');g.globalAlpha=1}
   if(o.horn)horn(0,hy-(k=='roo'?24:28),28);
@@ -237,6 +244,8 @@ const PL={
  pen:{sky:['#1d3a7a','#a8e0ee'],gr:['#f2fbff','#a9d8ec'],far:'#cdeaf5',mid:'#e6f6fc'},
  tiger:{sky:['#3fb8a0','#dff5b0'],gr:['#4fa844','#226b36'],far:'#6cc48a',mid:'#3c9a5a'},
  roo:{sky:['#ff9e6b','#ffe3a1'],gr:['#e2773d','#b04a28'],far:'#d9825a',mid:'#c45f38'},
+ ele:{sky:['#ffbf57','#fff1cf'],gr:['#e2bb55','#a97c2e'],far:'#d8bd7c',mid:'#c8a24e'},
+ frog:{sky:['#79c6b6','#eaf7d2'],gr:['#69a662','#2d6350'],far:'#94c7a6',mid:'#5f9f76'},
  witch:{sky:['#2b1b5e','#a0528f'],gr:['#5d4a86','#33265c'],far:'#6a3f86',mid:'#4a2f74'},
  picnic:{sky:['#4fb4ff','#ffe9f3'],gr:['#96db5c','#4fae4d'],far:'#a9dfc0',mid:'#7fcf6a'}};
 function scene(k){
@@ -250,6 +259,7 @@ function scene(k){
   else if(k=='roo'){el(W*.8,HOR*.6,40*S,40*S,'#fff2b8')}
   else{el(W*.86,HOR*.36,30*S,30*S,'#fff2a8');for(let i=0;i<4;i++)cloud(W*(.08+i*.27),HOR*(.3+r()*.35),S*(.6+r()*.5))}
   if(k=='picnic'||k=='hare')rainbowArc(W*.5,HOR*1.12,Math.min(W*.46,HOR*.98),k=='picnic'?9*S:5*S,k=='picnic'?.85:.4);
+  if(k=='ele'){const x=W*.3,y=HOR+4*S;poly([[x-150*S,y],[x-34*S,y-104*S],[x+34*S,y-104*S],[x+150*S,y]],'#b99a8a');poly([[x-54*S,y-86*S],[x-34*S,y-104*S],[x+34*S,y-104*S],[x+54*S,y-86*S],[x+28*S,y-78*S],[x+8*S,y-90*S],[x-18*S,y-76*S]],'#fff')}
   hill(HOR-10*S,22*S,p.far,1,2.4);hill(HOR+2*S,12*S,p.mid,3,3);
   const edge=f=>{for(let i=0;i<=n;i++){const x=i/n*W+(r()-.5)*30*S;if(Math.abs(x-W/2)>90*S)f(x,HOR+8*S+r()*14*S,S*(.7+r()*.45),i)}};
   if(k=='bear')edge((x,y,s)=>pine(x,y,s*1.15,'#3d8a58','#2c6f48'));
@@ -266,6 +276,8 @@ function scene(k){
     g.fillStyle='#fff3dc';g.fillRect(bx-24*s,y-48*s,48*s,48*s);g.strokeStyle='#d6403a';g.lineWidth=5*s;g.strokeRect(bx-20*s,y-44*s,40*s,44*s);g.beginPath();g.moveTo(bx-20*s,y-44*s);g.lineTo(bx+20*s,y);g.moveTo(bx+20*s,y-44*s);g.lineTo(bx-20*s,y);g.stroke();
     for(const[hx,hs]of[[W*.82,1],[W*.93,.8]]){el(hx,y-18*s*hs,28*s*hs,22*s*hs,'#d99a2b');el(hx,y-18*s*hs,19*s*hs,15*s*hs,'#f0bd4f');el(hx,y-18*s*hs,9*s*hs,7*s*hs,'#d99a2b')}
     g.strokeStyle='#fff3dc';g.lineWidth=5*S;g.beginPath();for(let x=bx+80*S;x<W;x+=30*S){g.moveTo(x,HOR+22*S);g.lineTo(x,HOR-6*S)}g.moveTo(bx+66*S,HOR+2*S);g.lineTo(W,HOR+2*S);g.moveTo(bx+66*S,HOR+13*S);g.lineTo(W,HOR+13*S);g.stroke()}
+  if(k=='ele')edge((x,y,s,i)=>{if(i%2)return;g.strokeStyle='#6e4a2c';g.lineWidth=8*s;g.lineCap='round';g.beginPath();g.moveTo(x,y+6*s);g.lineTo(x+3*s,y-46*s);g.lineTo(x-26*s,y-78*s);g.moveTo(x+3*s,y-46*s);g.lineTo(x+30*s,y-80*s);g.stroke();el(x,y-88*s,62*s,15*s,'#6f9436');el(x+12*s,y-98*s,40*s,11*s,'#86ad45')});
+  if(k=='frog')edge((x,y,s,i)=>{for(let j=-2;j<3;j++){const a=x+j*13*s,h=(58+(i*7+j*j*11)%30)*s;g.strokeStyle='#3b7f45';g.lineWidth=3.5*s;g.lineCap='round';g.beginPath();g.moveTo(a,y+8*s);g.quadraticCurveTo(a+j*2*s,y-h*.5,a+j*5*s,y-h);g.stroke();el(a+j*5*s,y-h+6*s,4.5*s,13*s,'#7a4a2a',j*.08)}});
   if(k=='roo'){const x=W*.24,y=HOR+6*S;path2(`M${x-120*S} ${y} Q${x-105*S} ${y-58*S} ${x-60*S} ${y-60*S} L${x+50*S} ${y-64*S} Q${x+92*S} ${y-56*S} ${x+110*S} ${y}Z`,'#b5402c');path2(`M${x+10*S} ${y} Q${x+30*S} ${y-40*S} ${x+50*S} ${y-64*S} Q${x+92*S} ${y-56*S} ${x+110*S} ${y}Z`,'#93301f');
     for(const[tx,s]of[[W*.88,S*1.1],[W*.72,S*.7]]){g.strokeStyle='#6e4632';g.lineWidth=9*s;g.lineCap='round';g.beginPath();g.moveTo(tx,y+12*s);g.quadraticCurveTo(tx-6*s,y-40*s,tx+4*s,y-74*s);g.moveTo(tx,y-40*s);g.lineTo(tx-30*s,y-76*s);g.stroke();el(tx+6*s,y-90*s,44*s,16*s,'#7f9a45');el(tx-32*s,y-84*s,30*s,12*s,'#93ae52')}}
   if(k=='witch'){const x=W*.5,y=HOR+12*S,s=S*1.15,c='#251447',tw=(dx,w,h)=>{g.fillStyle=c;g.fillRect(x+dx*s-w*s,y-h*s,w*2*s,h*s);poly([[x+(dx-w-7)*s,y-h*s],[x+dx*s,y-(h+48)*s],[x+(dx+w+7)*s,y-h*s]],'#7a2b6d');el(x+dx*s,y-(h-20)*s,5*s,9*s,'#ffd34f')};
@@ -274,11 +286,13 @@ function scene(k){
   const gy=HOR+14*S;g.fillStyle=grad(gy,H,...p.gr);g.beginPath();g.moveTo(0,H);g.lineTo(0,gy);g.quadraticCurveTo(W/2,gy-16*S,W,gy);g.lineTo(W,H);g.fill();
   // стежка
   g.globalAlpha=.28;poly([[W/2-34*S,gy],[W/2+34*S,gy],[W/2+150*S,H],[W/2-150*S,H]],'#fff3cf');g.globalAlpha=1;
+  if(k=='frog')for(let i=0;i<Math.max(4,n);i++){const t=(i%4+.6)/4.6,x=W/2+(i%2?1:-1)*(125+r()*60+(i>>2)*150)*S,y=gy+30*S+t*(H-gy)*.8,s=S*(.6+t*.6);
+    el(x,y,74*s,20*s,'#3f8f9a');el(x,y-2*s,68*s,17*s,'#63b9c2');for(const[a,b]of[[-34,-3],[8,5],[38,-4]])el(x+a*s,y+b*s,15*s,5.5*s,'#4fa04a');for(let a=0;a<5;a++)el(x+(8+Math.cos(a*1.257)*5)*s,y+(1+Math.sin(a*1.257)*3)*s,4*s,3.5*s,'#ff9cc4');el(x+8*s,y+1*s,2.8*s,2.4*s,'#ffe04a')}
   for(let i=0;i<n*9;i++){const t=r(),y=gy+18*S+t*(H-gy),x=r()*W,s=S*(.4+t*.8);
     if(k=='hare'||k=='picnic'){for(let a=0;a<5;a++)el(x+Math.cos(a*1.257)*5*s,y+Math.sin(a*1.257)*5*s,4*s,4*s,['#ff7fb0','#fff','#ffe04a','#b48cff'][i%4]);el(x,y,3*s,3*s,'#ffb03c')}
     else if(k=='fox')el(x,y,7*s,3.5*s,['#ffc24a','#e2402f','#ffe08a'][i%3],r()*3);
     else if(k=='roo'){if(i%2)el(x,y,9*s,4*s,'#8f3a20');else{g.strokeStyle='#d6b254';g.lineWidth=2.4*s;g.beginPath();for(const q of[-6,0,6]){g.moveTo(x,y);g.lineTo(x+q*s,y-13*s)}g.stroke()}}
-    else{g.strokeStyle={bear:'#2a6d3d',dog:'#9c8430',witch:'#7a63ab',hog:'#4d9136',owl:'#4d9482',tiger:'#1d5e30',pen:'#ffffff'}[k];g.lineWidth=2.6*s;g.lineCap='round';g.beginPath();for(const q of[-6,0,6]){g.moveTo(x,y);g.lineTo(x+q*s,y-12*s)}g.stroke();if((k=='bear'||k=='hog')&&i%6==0){g.fillStyle='#fff0d8';g.fillRect(x+10*s,y-9*s,6*s,9*s);el(x+13*s,y-10*s,10*s,7*s,'#e2403a')}}}
+    else{g.strokeStyle={bear:'#2a6d3d',dog:'#9c8430',witch:'#7a63ab',hog:'#4d9136',owl:'#4d9482',tiger:'#1d5e30',pen:'#ffffff',ele:'#94702a',frog:'#2c7a52'}[k];g.lineWidth=2.6*s;g.lineCap='round';g.beginPath();for(const q of[-6,0,6]){g.moveTo(x,y);g.lineTo(x+q*s,y-12*s)}g.stroke();if((k=='bear'||k=='hog')&&i%6==0){g.fillStyle='#fff0d8';g.fillRect(x+10*s,y-9*s,6*s,9*s);el(x+13*s,y-10*s,10*s,7*s,'#e2403a')}}}
   g=old;
 }
 function path2(d,f){g.fillStyle=f;g.fill(new Path2D(d))}
@@ -316,10 +330,15 @@ let mode='title',lv=0,hp=HEALTH,T=0,tm=0,gn=[],beams=[],bits=[],made=0,done=0,ne
 let easy=false,maxHp=HEALTH,top=0; // top: найдальший відкритий рівень, більший за LAST після перемоги над відьмою
 const keep=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const store=v=>{saved=v;keep('veselka2',v)};
+// до слоника й жабки відьма була рівнем 10: переносимо її зірки, а хто вже переміг, той продовжує з нових друзів
+try{if(!localStorage.getItem('veselka-v')){
+  if(+localStorage.getItem('veselka-top')>9){let a=[];try{a=JSON.parse(localStorage.getItem('veselka-stars'))||[]}catch{}
+    a[LAST]=a[9]||1;a[9]=0;keep('veselka-stars',JSON.stringify(a));keep('veselka-top',9);if(!+localStorage.getItem('veselka2'))keep('veselka2',9)}
+  keep('veselka-v',2)}}catch{}
 try{const v=localStorage.getItem('veselka2');saved=v===null?[0,1,2,4,5,5,0][+localStorage.getItem('veselka')||0]:+v;if(!(saved>0&&saved<=LAST))saved=0;
   top=Math.max(saved,Math.min(LAST+1,+localStorage.getItem('veselka-top')||0));mute=localStorage.getItem('veselka-mute')=='1';easy=localStorage.getItem('veselka-easy')=='1';eng=localStorage.getItem('veselka-lang')=='en'}catch{}
 const pos=q=>{const e=q.t*q.t*.55+q.t*.45,z=q.k=='s'?Math.sin(q.a*5)*34*S*(1-e):0;return{x:q.x0+(CX-q.x0)*e+z,y:HOR+30*S+(CY-HOR-30*S)*e,s:S*(.5+.55*e)*KIND[q.k].size}};
-const FR=[['bear',-175,2],['hare',-124,8],['hog',-150,-44],['dog',124,8],['fox',175,2],['owl',-103,-46],['pen',150,-44],['tiger',-180,-86],['roo',180,-86]];
+const FR=[['bear',-175,2],['hare',-124,8],['hog',-150,-44],['dog',124,8],['fox',175,2],['owl',-103,-46],['pen',150,-44],['tiger',-180,-86],['roo',180,-86],['frog',103,-46],['ele',-132,-92]];
 const spread=()=>Math.min(1.7,W/S/400);
 
 function burst(x,y,n,sp=220,stone){if(calm)n=n>>2;for(let i=0;i<n;i++){const a=Math.random()*TAU,v=sp*S*(.3+Math.random());bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120*S,l:.7+Math.random()*.7,c:stone?STONE[i%3]:RB[i%6],r:(stone?9:5)*S*(.5+Math.random()),stone,a})}}
@@ -359,10 +378,10 @@ function texts(){document.documentElement.lang=tr('uk','en');document.title=docu
 $('lang').onclick=()=>{eng=!eng;keep('veselka-lang',eng?'en':'uk');texts()};
 $('easy').onclick=()=>{easy=!easy;keep('veselka-easy',+easy);easyText()};
 $('lv').onclick=()=>{
-  $('lvls').replaceChildren(...LV.map((L,i)=>{const b=document.createElement('button'),c=document.createElement('canvas'),old=g,won=i<top;
+  $('lvls').replaceChildren(...LV.map((L,i)=>{const b=document.createElement('button'),c=document.createElement('canvas'),old=g,won=i<top||stars[i]>0;
     c.width=c.height=144;g=c.getContext('2d');at(72,136,.8,()=>i==LAST?witch(won?{good:1}:{}):animal(L.k,won?{happy:1}:{stone:1}));g=old;
     const st=document.createElement('span');st.textContent=starText(stars[i]||0);st.setAttribute('aria-label',tr(`зірочок: ${stars[i]||0} з 3`,`${stars[i]||0} of 3 stars`));st.setAttribute('role','img');
-    b.append(c,`${i+1}. ${L.name?tx(L,'name'):tr('Відьма','Witch')}`,st);b.disabled=i>top;b.onclick=()=>{$('map').close();$('box').hidden=true;start(i)};return b}));
+    b.append(c,`${i+1}. ${L.name?tx(L,'name'):tr('Відьма','Witch')}`,st);b.disabled=i>top&&!won;b.onclick=()=>{$('map').close();$('box').hidden=true;start(i)};return b}));
   $('map').showModal()};
 $('mx').onclick=()=>$('map').close();
 function pause(){if(!run||mode!='play'&&mode!='intro')return;run=false;ptr=null;box(tr('Пауза','Paused'),tr('Веселка чекає на тебе.','Rainbow Kitty is waiting for you.'),tr('Грати далі','Keep playing'),()=>run=true,tr('На початок','Home'),home)}
@@ -373,7 +392,7 @@ const STORY=[ // з якої секунди, текст, чи це слова к
  [0,'Якось киця Веселка пішла в гості до друзів.',0,'One day Rainbow Kitty went to visit her friends.'],[3.6,'Аж раптом прилетіла зла відьма…',0,'Suddenly an evil witch flew in…'],[6.2,'…і перетворила всіх на камінь!',0,'…and turned everyone to stone!'],[9,'Відьма й гномики аж реготали.',0,'The witch and her gnomes roared with laughter.'],[12,'Друзі, я вас врятую!',1,'Friends, I will save you!']],STORYEND=16.5;
 const ha=()=>[720,640,720,600,680,540].forEach((f,i)=>tone(f,.12,'sawtooth',.045,f*.8,i*.13));
 function story(){mode='story';tm=0;run=true;bits=[];beams=[];gn=[];$('title').hidden=true;$('skip').hidden=$('cap').hidden=false;$('cap').textContent='';paint('hare')}
-const CROWD=FR.map(([k],i)=>({k,x:i<5?(i-2)*72:(i-6.5)*78,y:i<5?0:1}));
+const CROWD=FR.map(([k],i)=>({k,x:i<5?(i-2)*72:(i-7.5)*61,y:i<5?0:1}));
 const crowdY=r=>H*(r?.6:.5);
 function storyStep(o){const on=t=>o<t&&tm>=t;
   STORY.forEach(([t,x,say,en])=>{if(o<=t&&tm>t){$('cap').textContent=tr(x,en);$('cap').className=say?'say':''}});
@@ -452,7 +471,7 @@ function auto(){let b=null;for(const q of gn)if(!q.good&&!q.off&&(!b||q.t>b.t))b
 let stars=[],got=0; // зірочки: 3 за повне здоров'я наприкінці, 2 якщо лишилась хоча б половина здоров'я, інакше 1
 const starText=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 try{const a=JSON.parse(localStorage.getItem('veselka-stars'));if(Array.isArray(a))stars=a.map(n=>Math.max(0,Math.min(3,n|0)))}catch{}
-function win(){got=hp>=maxHp?3:hp>=maxHp/2?2:1;stars[lv]=Math.max(stars[lv]||0,got);keep('veselka-stars',JSON.stringify(stars));bonus=null;slow=0;mode='free';tm=0;ptr=null;gn.forEach(q=>{if(!q.good&&!q.off)turnGood(q,pos(q))});top=Math.max(top,lv+1);keep('veselka-top',top);store(lv<LAST?Math.max(saved,lv+1):0)}
+function win(){got=hp>=maxHp?3:hp>=maxHp/2?2:1;stars[lv]=Math.max(stars[lv]||0,got);keep('veselka-stars',JSON.stringify(stars));bonus=null;slow=0;mode='free';tm=0;ptr=null;gn.forEach(q=>{if(!q.good&&!q.off)turnGood(q,pos(q))});if(lv<=top)top=Math.max(top,lv+1);keep('veselka-top',top);store(lv<LAST?Math.max(saved,lv+1):saved==LAST?0:saved)}
 cv.addEventListener('pointerdown',e=>{if(mode=='end')return firework(e.clientX,e.clientY);ptr={x:e.clientX,y:e.clientY};shoot(ptr.x,ptr.y)});
 addEventListener('pointermove',e=>{if(ptr)ptr={x:e.clientX,y:e.clientY}});
 for(const n of['pointerup','pointercancel','blur'])addEventListener(n,()=>ptr=null);
@@ -505,7 +524,7 @@ function draw(){
   if(mode=='end'){const y=H*.56,s=Math.min(S,H/640);
     for(let i=0;i<8;i++){const x=W*(i+.5)/8,yy=HOR+24*S,h=Math.abs(Math.sin(T*5+i*.8))*18*S,o={k:i%3==1?'b':i%3?'s':'n',fr:Math.sin(T*5+i)>0?1:0,good:1,c:i%6},z=s*(i%3==1?.72:i%3?.5:.6);shade(x,yy,16*s);spr('gn'+JSON.stringify(o),GB,x,yy-h,z,()=>gnome(o),Math.sin(T*5+i*.8)*.25)}
     g.save();g.translate(CX,y);g.scale(1,.42);el(0,0,199*s,199*s,INK);el(0,0,195*s,195*s,'#ff6f8f');g.beginPath();g.arc(0,0,195*s,0,TAU);g.clip();g.fillStyle='#fff8';for(let i=-5;i<6;i+=2){g.fillRect(i*38*s-19*s,-200*s,38*s,400*s);g.fillRect(-200*s,i*38*s-19*s,400*s,38*s)}g.restore();
-    [['bear',-120,-40],['tiger',-42,-50],['witch',40,-50],['roo',120,-40],['owl',-168,8],['fox',168,8],['hare',-128,60],['hog',128,60],['dog',-78,86],['pen',78,86],['cat',0,92]].forEach(([k,x,dy],i)=>{const J=(T*.9)%11-i,jump=J>0&&J<1&&!calm,b=Math.abs(Math.sin(T*3+i))*4*s+(jump?Math.sin(J*Math.PI)*46*s:0),X=CX+x*s,Y=y+dy*s;shade(X,Y,26*s);
+    [['bear',-138,-32],['ele',-84,-52],['tiger',-29,-60],['witch',30,-60],['frog',84,-52],['roo',138,-32],['owl',-168,8],['fox',168,8],['hare',-128,60],['hog',128,60],['dog',-78,86],['pen',78,86],['cat',0,92]].forEach(([k,x,dy],i)=>{const J=(T*.9)%13-i,jump=J>0&&J<1&&!calm,b=Math.abs(Math.sin(T*3+i))*4*s+(jump?Math.sin(J*Math.PI)*46*s:0),X=CX+x*s,Y=y+dy*s;shade(X,Y,26*s);
       // їдять: кулька за кулькою, потім нова порція
       const eat=(T*.11+i*.17)%1,left=3-Math.floor(eat*4),lick=Math.max(0,Math.sin(T*3.4+i))*(left?1:0);
       if(k=='cat')drawCat(X,Y-b,s*.72,0);else if(k=='witch')hag({good:1,sit:1},X,Y-b,s*.64);else beast(k,{happy:1,horn:1},X,Y-b,s*.62);cone(X-((k=='cat'?30:23)-lick*11)*s,Y-((k=='cat'?20:20)+lick*9)*s-b,s*.66*(eat<.05?eat*20:1),i,left)});confetti();bitsDraw();return}
