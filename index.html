@@ -2,7 +2,8 @@
 <html lang="uk"><head><meta charset="utf-8">
 <title>Киця Веселка</title>
 <meta name="claude:search" content="A browser game for children in Ukrainian. A magic unicorn cat shoots rainbows from her horn at angry gnomes, frees nine animals turned to stone across nine places, one level after another, then turns a witch kind; opens with a short animated story and ends in an ice cream party with confetti and fireworks. Crayon-textured cartoon look with a boss power bar, tap or keyboard control, a casual arcade shooter.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preload" href="font-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#8fd3ff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -17,9 +18,9 @@
 <style>
 @font-face{font-family:"Shantell Sans";font-weight:500 800;font-display:swap;src:url(font-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Shantell Sans";font-weight:500 800;font-display:swap;src:url(font-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
-:root{color-scheme:light;--ink:#3a1d5c;--pink:#ff4f93;--paper:#fffaf0}
+:root{--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);color-scheme:light;--ink:#3a1d5c;--pink:#ff4f93;--paper:#fffaf0}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 body{margin:0;background:#8fd3ff;color:var(--ink);font:500 17px/1.4 "Shantell Sans","Comic Sans MS",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 canvas{display:block}
 #c{position:fixed;inset:0;width:100%;height:100%}
@@ -34,7 +35,7 @@ h1,h2{margin:0;font-weight:800;line-height:1.05}
 <canvas id="c" aria-label="Поле гри"></canvas>
 
 <style>
-#hud{position:fixed;inset:10px 12px auto;display:flex;gap:10px;align-items:center;pointer-events:none}
+#hud{position:fixed;inset:calc(10px + var(--st)) calc(12px + var(--sr)) auto calc(12px + var(--sl));display:flex;gap:10px;align-items:center;pointer-events:none}
 #hud button{pointer-events:auto;padding:0;width:46px;flex:none;display:grid;place-items:center}
 #hud svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #hp{display:flex;gap:3px;flex:0 1 240px;height:26px;padding:3px;background:var(--ink);border-radius:9px}
@@ -49,22 +50,22 @@ h1,h2{margin:0;font-weight:800;line-height:1.05}
 </div>
 
 <style>
-#title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(3vh,12px) 16px max(2.5vh,12px);text-align:center;pointer-events:none}
+#title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(max(3vh,12px) + var(--st)) calc(16px + var(--sr)) calc(max(2.5vh,12px) + var(--sb)) calc(16px + var(--sl));text-align:center;pointer-events:none}
 #title>*{pointer-events:auto}
 #title h1{font-size:clamp(38px,9vmin,64px);color:#fff;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill}
-#boss{position:fixed;top:66px;left:50%;transform:translateX(-50%);width:min(460px,calc(100% - 24px));display:flex;align-items:center;pointer-events:none}
+#boss{position:fixed;top:calc(66px + var(--st));left:50%;transform:translateX(-50%);width:min(460px,calc(100% - 24px));display:flex;align-items:center;pointer-events:none}
 #boss canvas{width:52px;height:52px;border-radius:50%;background:#c9b3e8;border:3px solid var(--ink);z-index:1;flex:none}
 #bar{flex:1;height:26px;margin-left:-10px;border:3px solid var(--ink);border-radius:0 13px 13px 0;overflow:hidden;background:linear-gradient(90deg,#f0475f,#ff8f3a,#fbd02c,#6cc52f,#1f8fe8,#7a4fbd)}
 #power{height:100%;width:100%;background:#4b2a7a;border-right:3px solid var(--ink);transition:width .2s}
 #btns div{display:flex;gap:12px}
 #btns{display:flex;flex-direction:column;gap:12px;align-items:center;margin-bottom:3vh}
-@media(max-height:460px){#btns{flex-flow:row wrap;justify-content:center;margin:0}#title h1{font-size:34px}#boss{top:8px;left:270px;right:130px;width:auto;transform:none}#boss:not([hidden])~*{--x:0}body:has(#boss:not([hidden])) #left{visibility:hidden}}
+@media(max-height:460px){#btns{flex-flow:row wrap;justify-content:center;margin:0}#title h1{font-size:34px}#boss{top:calc(8px + var(--st));left:calc(270px + var(--sl));right:calc(130px + var(--sr));width:auto;transform:none}#boss:not([hidden])~*{--x:0}body:has(#boss:not([hidden])) #left{visibility:hidden}}
 #box{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 32px));background:var(--paper);border:4px solid var(--ink);border-radius:24px;padding:20px 22px;text-align:center;box-shadow:0 8px 0 var(--ink)}
-#box.low{top:auto;bottom:22px;transform:translateX(-50%);padding:12px 20px 16px}
+#box.low{top:auto;bottom:calc(22px + var(--sb));transform:translateX(-50%);padding:12px 20px 16px}
 #box.high{top:41%}
-@media(max-height:460px){#box.low{left:auto;right:12px;bottom:14px;transform:none;width:232px;padding:10px 12px 12px;font-size:15px}#box.low .go{font-size:18px;padding:8px 20px}#box.low h2{font-size:21px}}
-#skip{position:fixed;top:10px;right:12px;font-size:16px}
-#cap{position:fixed;left:50%;bottom:max(12px,1.5vh);transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);min-height:20px;background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:9px 18px;font-size:clamp(17px,2.6vmin,24px);text-align:center;text-wrap:balance}
+@media(max-height:460px){#box.low{left:auto;right:calc(12px + var(--sr));bottom:calc(14px + var(--sb));transform:none;width:232px;padding:10px 12px 12px;font-size:15px}#box.low .go{font-size:18px;padding:8px 20px}#box.low h2{font-size:21px}}
+#skip{position:fixed;top:calc(10px + var(--st));right:calc(12px + var(--sr));font-size:16px}
+#cap{position:fixed;left:50%;bottom:calc(max(12px,1.5vh) + var(--sb));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);min-height:20px;background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:9px 18px;font-size:clamp(17px,2.6vmin,24px);text-align:center;text-wrap:balance}
 #cap:empty{visibility:hidden}
 #cap.say{background:var(--pink);color:#fff;font-weight:800;font-size:clamp(22px,4vmin,34px)}
 #cap.say::before{content:"";position:absolute;left:50%;top:-17px;margin-left:-13px;border:13px solid transparent;border-top:0;border-bottom:16px solid var(--ink)}
@@ -91,7 +92,7 @@ h1,h2{margin:0;font-weight:800;line-height:1.05}
 <script>
 {
 const $=i=>document.getElementById(i),cv=$('c'),TAU=Math.PI*2;
-let g=cv.getContext('2d'),W,H,S,HOR,CX,CY,DPR;
+let g=cv.getContext('2d',{alpha:false}),W,H,S,HOR,CX,CY,DPR;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const RB=['#ff4d5e','#ff9a3c','#ffe04a','#4fd06b','#3fa9ff','#9a5cff'],INK='#463a52';
 
@@ -293,7 +294,7 @@ function spr(key,b,x,y,s,fn,r=0,sx=1){
   let c=cache[key];const q=S*DPR*1.25;
   if(!c){c=cache[key]=document.createElement('canvas');c.width=Math.ceil(b[2]*q);c.height=Math.ceil(b[3]*q);const old=g;g=c.getContext('2d');g.setTransform(q,0,0,q,-b[0]*q,-b[1]*q);g.lineWidth=3;g.strokeStyle=INK;g.lineJoin=g.lineCap='round';fn();crayon(g,c.width,c.height,.34);g=old}
   g.save();g.translate(x,y);g.rotate(r);g.scale(s*sx,s);g.drawImage(c,b[0],b[1],b[2],b[3]);g.restore()}
-const AB=[-84,-168,168,186];
+const AB=[-84,-168,168,186],GB=[-46,-120,92,128];
 const beast=(k,o,x,y,s,r)=>spr(k+JSON.stringify(o),AB,x,y,s,()=>animal(k,o),r);
 const hag=(o,x,y,s,r)=>spr('hag'+JSON.stringify(o),[-76,-150,184,166],x,y,s,()=>witch(o),r);
 const CATS=['front','back'].map(n=>{const i=new Image();i.src=$('cat-'+n).textContent.trim();return i});
@@ -317,7 +318,14 @@ const FR=[['bear',-175,2],['hare',-124,8],['hog',-150,-44],['dog',124,8],['fox',
 const spread=()=>Math.min(1.7,W/S/400);
 
 function burst(x,y,n,sp=220,stone){if(calm)n=n>>2;for(let i=0;i<n;i++){const a=Math.random()*TAU,v=sp*S*(.3+Math.random());bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120*S,l:.7+Math.random()*.7,c:stone?STONE[i%3]:RB[i%6],r:(stone?9:5)*S*(.5+Math.random()),stone,a})}}
-function resize(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;S=Math.min(W/400,H/620);HOR=H*.38;CX=W/2;CY=H*.94;cache={};paint(key())}
+function resize(){const d=Math.min(2,devicePixelRatio||1);if(d==DPR&&W==innerWidth&&H==innerHeight)return;DPR=d;W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;S=Math.min(W/400,H/620);HOR=H*.38;CX=W/2;CY=H*.94;cache={};paint(key());drawn=false;if(mode!='title')warmUp()}
+// малюнки рівня готуються наперед, по одному за кадр, щоб гра не смикалась, коли хтось з'являється вперше
+let warm=[],drawn=false; // drawn: нерухомий кадр уже намальовано
+function warmUp(){const L=LV[lv],w=warm=[],add=(k,o)=>w.push(()=>beast(k,o,-999,-999,.01)),gn=o=>w.push(()=>spr('gn'+JSON.stringify(o),GB,-999,-999,.01,()=>gnome(o)));
+  for(const k of['n',...(L.big?['b']:[]),...(L.small?['s']:[])])for(const fr of[0,1])for(let h=0;h<KIND[k].hits;h++)gn({k,fr,h});
+  if(lv<LAST){for(let c=0;c<5;c++)add(L.k,{stone:1,crack:c});add(L.k,{stone:1,crack:5});add(L.k,{happy:1,up:1})}
+  else{for(const o of[{},{good:1}])w.push(()=>hag(o,-999,-999,.01));for(const[k]of FR){add(k,{horn:1});add(k,{horn:1,happy:1,up:1})}}
+  for(const k of['n',...(L.big?['b']:[]),...(L.small?['s']:[])])for(const fr of[0,1])for(let c=0;c<6;c++)gn({k,fr,good:1,c})}
 const paint=k=>{scene(k);crayon(bg.getContext('2d'),bg.width,bg.height,/owl|witch|pen/.test(k)?.1:.24)};
 const key=()=>mode=='title'||mode=='story'?'hare':mode=='end'?'picnic':LV[lv].k;
 const HP=$('hp');
@@ -329,7 +337,7 @@ let onOk,onAlt;
 function box(t,p,ok,f,alt,fa,cls=''){$('bt').textContent=t;$('bp').textContent=p;$('ok').textContent=ok;onOk=f;$('alt').hidden=!alt;$('alt').textContent=alt||'';onAlt=fa;$('box').className=cls;$('box').hidden=false;$('ok').focus({preventScroll:true})}
 $('ok').onclick=()=>{$('box').hidden=true;onOk()};$('alt').onclick=()=>{$('box').hidden=true;onAlt()};
 function home(){mode='title';run=true;gn=[];beams=[];bits=[];$('hud').hidden=$('boss').hidden=true;$('title').hidden=false;$('cont').hidden=!saved;$('cont').textContent=`Продовжити: рівень ${saved+1}`;$('play').className=saved?'':'go';paint('hare')}
-function start(i){$('skip').hidden=$('cap').hidden=true;lv=i;mode='ready';run=false;hp=maxHp=easy?EASY.health:HEALTH;HP.innerHTML='<i></i>'.repeat(maxHp);mt=0;gn=[];beams=[];bits=[];made=done=0;next=.4;wh=WITCH;rage=0;wp=0;tm=0;ptr=null;hurt=0;tilt=0;$('title').hidden=true;$('hud').hidden=false;paint(LV[i].k);hud();
+function start(i){$('skip').hidden=$('cap').hidden=true;lv=i;mode='ready';run=false;hp=maxHp=easy?EASY.health:HEALTH;HP.innerHTML='<i></i>'.repeat(maxHp);mt=0;gn=[];beams=[];bits=[];made=done=0;next=.4;wh=WITCH;rage=0;wp=0;tm=0;ptr=null;hurt=0;tilt=0;$('title').hidden=true;$('hud').hidden=false;paint(LV[i].k);hud();warmUp();
   const L=LV[i],go=()=>{mode='intro';tm=0;run=true;tune([523,784],.12)};
   box(`Рівень ${i+1}. ${L.place}`,i==LAST?'У всіх друзів тепер є веселкова суперсила! Влучайте разом у відьму, щоб вона стала доброю.':`Відьма перетворила ${L.who} на камінь. ${L.hint||'Прожени злих гномиків!'}`,'Уперед!',go,'',null,'high')}
 const fresh=()=>{store(0);story()};
@@ -368,7 +376,7 @@ function storyDraw(){
   g.globalAlpha=dark*.42;g.fillStyle='#2b1b5e';g.fillRect(0,0,W,H);g.globalAlpha=1;
   // гномики визирають ззаду
   const gu=ease((tm-7)/.8)*(1-ease((tm-12)/.7));
-  if(gu>0)[-162,-84,84,162].forEach((x,i)=>{const y=HOR+16*S+(1-gu)*30*S,h=Math.abs(Math.sin(T*9+i))*(laugh?13:4)*S,o={k:i%3?'n':'b',fr:Math.sin(T*9+i)>0?1:0,h:0};g.globalAlpha=gu;shade(CX+x*S,y,18*S);spr('gn'+JSON.stringify(o),[-46,-120,92,128],CX+x*S,y-h,S*(i%3?.72:.9),()=>gnome(o),laugh?Math.sin(T*9+i)*.12:0);g.globalAlpha=1;if(laugh)bubble(CX+x*S*.96,y-92*S-h,'Хі-хі!',i%2?.12:-.12)});
+  if(gu>0)[-162,-84,84,162].forEach((x,i)=>{const y=HOR+16*S+(1-gu)*30*S,h=Math.abs(Math.sin(T*9+i))*(laugh?13:4)*S,o={k:i%3?'n':'b',fr:Math.sin(T*9+i)>0?1:0,h:0};g.globalAlpha=gu;shade(CX+x*S,y,18*S);spr('gn'+JSON.stringify(o),GB,CX+x*S,y-h,S*(i%3?.72:.9),()=>gnome(o),laugh?Math.sin(T*9+i)*.12:0);g.globalAlpha=1;if(laugh)bubble(CX+x*S*.96,y-92*S-h,'Хі-хі!',i%2?.12:-.12)});
   // відьма прилітає, чаклує, сміється й тікає
   if(tm>3.6&&tm<14){const a=ease((tm-3.6)/1.6),b=ease((tm-12.2)/1.4),x=CX+(1-a)*(W/2+110*S)-b*(W/2+130*S),y=HOR-6*S+Math.sin(T*3)*7*S-b*60*S;hag(laugh?{laugh:1}:{},x,y-(laugh?Math.abs(Math.sin(T*12))*7*S:0),S*.95,laugh?Math.sin(T*12)*.07:0);if(laugh)bubble(x+4*S,y-160*S,'Ха-ха-ха!',-.06);
     if(tm>5.6&&tm<6.5){g.lineCap='round';for(const c of CROWD){g.globalAlpha=.75;g.strokeStyle=['#8a4bd6','#7fd13b'][Math.random()*2|0];g.lineWidth=3.5*S;g.beginPath();const X=CX+c.x*S,Y=crowdY(c.y)-50*S;g.moveTo(x-20*S,y-40*S);g.lineTo((x+X)/2+(Math.random()-.5)*34*S,(y+Y)/2);g.lineTo(X,Y);g.stroke()}g.globalAlpha=1}}
@@ -463,7 +471,7 @@ function draw(){
   if(mode=='title'){const s=Math.min(S*1.75,H/390),y=H*.66;burstRays(CX,y-72*s,s*1.02);shade(CX,y,50*s);drawCat(CX,y,s,0);return}
   if(mode=='story')return storyDraw();
   if(mode=='end'){const y=H*.56,s=Math.min(S,H/640);
-    for(let i=0;i<8;i++){const x=W*(i+.5)/8,yy=HOR+24*S,h=Math.abs(Math.sin(T*5+i*.8))*18*S,o={k:i%3==1?'b':i%3?'s':'n',fr:Math.sin(T*5+i)>0?1:0,good:1,c:i%6},z=s*(i%3==1?.72:i%3?.5:.6);shade(x,yy,16*s);spr('gn'+JSON.stringify(o),[-46,-120,92,128],x,yy-h,z,()=>gnome(o),Math.sin(T*5+i*.8)*.25)}
+    for(let i=0;i<8;i++){const x=W*(i+.5)/8,yy=HOR+24*S,h=Math.abs(Math.sin(T*5+i*.8))*18*S,o={k:i%3==1?'b':i%3?'s':'n',fr:Math.sin(T*5+i)>0?1:0,good:1,c:i%6},z=s*(i%3==1?.72:i%3?.5:.6);shade(x,yy,16*s);spr('gn'+JSON.stringify(o),GB,x,yy-h,z,()=>gnome(o),Math.sin(T*5+i*.8)*.25)}
     g.save();g.translate(CX,y);g.scale(1,.42);el(0,0,199*s,199*s,INK);el(0,0,195*s,195*s,'#ff6f8f');g.beginPath();g.arc(0,0,195*s,0,TAU);g.clip();g.fillStyle='#fff8';for(let i=-5;i<6;i+=2){g.fillRect(i*38*s-19*s,-200*s,38*s,400*s);g.fillRect(-200*s,i*38*s-19*s,400*s,38*s)}g.restore();
     [['bear',-120,-40],['tiger',-42,-50],['witch',40,-50],['roo',120,-40],['owl',-168,8],['fox',168,8],['hare',-128,60],['hog',128,60],['dog',-78,86],['pen',78,86],['cat',0,92]].forEach(([k,x,dy],i)=>{const J=(T*.9)%11-i,jump=J>0&&J<1&&!calm,b=Math.abs(Math.sin(T*3+i))*4*s+(jump?Math.sin(J*Math.PI)*46*s:0),X=CX+x*s,Y=y+dy*s;shade(X,Y,26*s);
       // їдять: кулька за кулькою, потім нова порція
@@ -477,7 +485,7 @@ function draw(){
   else{const good=fr&&tm>1.5;if(wflash>0)g.globalAlpha=.55;hag(good?{good:1}:{},wx,wy,S*.95,Math.sin(T*2)*.06);g.globalAlpha=1}
   gn.map(q=>q.good?{q,x:q.gx,y:q.gy,s:q.gs}:{q,...pos(q)}).sort((a,b)=>a.y-b.y).forEach(({q,x,y,s})=>{const v=q.k=='b'?5:q.k=='s'?17:11,h=Math.abs(Math.sin(q.a*(q.good?8:v)))*(q.good?16:6)*s,o={k:q.k,fr:Math.sin(q.a*v)>0?1:0};if(q.good){o.good=1;o.c=q.c}else o.h=KIND[q.k].hits-q.hp;
     shade(x,y,22*s);if(q.off){g.globalAlpha=Math.max(0,1-q.ga*1.7);y-=q.ga*60*S}
-    spr('gn'+JSON.stringify(o),[-46,-120,92,128],x,y-h,s*(q.hit>0?1.12:1),()=>gnome(o),q.good?Math.sin(q.a*8)*.2:q.k=='b'?Math.sin(q.a*v)*.14:0);g.globalAlpha=1});
+    spr('gn'+JSON.stringify(o),GB,x,y-h,s*(q.hit>0?1.12:1),()=>gnome(o),q.good?Math.sin(q.a*8)*.2:q.k=='b'?Math.sin(q.a*v)*.14:0);g.globalAlpha=1});
   if(lv==LAST)friends().reverse().map((p,i)=>({...p,i})).sort((a,b)=>a.y-b.y).forEach(({k,x,y,i})=>{shade(x,y,20*S);beast(k,fr?{horn:1,happy:1,up:1}:{horn:1},x,y-Math.abs(Math.sin(T*3+i))*3*S,S*.54)});
   // киця: обличчям на початку й наприкінці, спинкою під час гри
   let back=1,sx=1,x=CX,y=CY,ray=0;
@@ -493,7 +501,9 @@ function draw(){
 function bitsDraw(){for(const b of bits){g.globalAlpha=Math.min(1,b.l*2);g.fillStyle=b.c;g.beginPath();if(b.stone)g.rect(b.x-b.r,b.y-b.r*.7,b.r*2,b.r*1.4);else for(let i=0;i<10;i++){const a=b.a+b.l*4+i*TAU/10,r=i%2?b.r*.7:b.r*1.7;g.lineTo(b.x+Math.cos(a)*r,b.y+Math.sin(a)*r)}g.fill()}g.globalAlpha=1}
 
 addEventListener('resize',resize);
-let last=0;const loop=n=>{const dt=Math.min(.05,(n-last)/1000||0);last=n;step(dt);draw();requestAnimationFrame(loop)};
+let last=0;const loop=n=>{const dt=Math.min(.05,(n-last)/1000||0);last=n;step(dt);warm.shift()?.();
+  // на паузі кадр не змінюється: не малюємо, щоб берегти батарею
+  const still=!run&&/play|intro/.test(mode)&&hurt<=0&&!beams.length&&!bits.length||$('map').open;if(!still||!drawn)draw();drawn=still;requestAnimationFrame(loop)};
 window.game={step,draw,start,get s(){return{mode,lv,hp,done,wh,run,saved,gn:gn.length}}};
 const boot=d=>{if(d?.lv>=0)start(d.lv);else home()};
 resize();face0();window.claude?.hot?.snapshot?.(()=>/play|ready|intro/.test(mode)?{lv}:{});
