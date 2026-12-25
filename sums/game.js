@@ -142,8 +142,10 @@ function deal() {
     a = plus ? all - k : all;
     b = plus ? k : -k;
   } while (`${a},${b}` == was);
-  const near = [1, -1, 2, -2, 3, -3].map((d) => total() + d).filter((n) => n > 0 && n <= 10);
-  picks = [total(), ...near.slice(0, Math.min(4, amount(3)) - 1)].sort((x, y) => x - y);
+  // числа поспіль; де серед них правильне, вирішує випадок, інакше досить тиснути на середню кнопку
+  const n = Math.min(4, amount(3)),
+    low = Math.max(1, Math.min(11 - n, total() - Math.floor(Math.random() * n)));
+  picks = Array.from({ length: n }, (_, i) => low + i);
   gone = [];
   misses = t0 = good = 0;
   counting = -1;

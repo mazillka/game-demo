@@ -52,6 +52,7 @@ function moreButton() {
 // наступне завдання одразу, без картки; чи не скінчився час гри, перевіряємо й тут
 function another() {
   LEVELS.free = LEVELS.endless(++lap);
+  slips = 0; // кожне завдання рахує свої помилки
   if (asleep()) return begin('free');
   start('free');
   mode = 'play';
