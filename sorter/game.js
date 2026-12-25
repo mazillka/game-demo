@@ -75,6 +75,32 @@ const ALL = Object.values(SETS).flat(),
     return s[0].toUpperCase() + s.slice(1);
   },
   TINT = { red: '#ef4b45', yellow: '#ffd23f', green: '#58b56c', blue: '#4d9fe0', orange: '#ff9a3c' };
+const HUED = {
+    red: ['apple', 'strawberry', 'tomato', 'cherry'],
+    yellow: ['banana', 'lemon', 'cheese', 'chick'],
+    green: ['cucumber', 'frog', 'cabbage'],
+    blue: ['whale', 'dolphin'],
+    orange: ['carrot', 'orange', 'fox'],
+  },
+  some = (list, n) => shuffled(list).slice(0, n);
+LEVELS.endless = (n) => ({
+  ...(n % 3 == 1
+    ? { kind: 'hue', what: some(Object.keys(HUED), n > 4 ? 3 : 2).map((k) => `${k}: ${some(HUED[k], n > 4 ? 2 : 3).join(', ')}`) }
+    : n % 3 == 2 && n < 6
+      ? { kind: 'size', what: ['0.55', '0.8', '1.1'] }
+      : {
+          kind: 'shade',
+          // тіні кольорів і цифр не впізнати
+          what: some(
+            Object.entries(SETS)
+              .filter(([k]) => !/colours|digits/.test(k))
+              .flatMap(([, s]) => s.map((c) => c[1])),
+            Math.min(6, 3 + (n >> 1)),
+          ),
+        }),
+  name: ['Сортер без кінця', 'The Endless Sorter'],
+  ask: ['Клади речі на місця, скільки хочеш!', 'Put things in their places as long as you like!'],
+});
 let holes = [], // {k, x, y}
   things = [], // {k, to: номер місця, s: власний розмір, x, y, hx, hy, done}
   misses = 0,

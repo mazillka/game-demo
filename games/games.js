@@ -25,6 +25,8 @@ const ABOUT = {
   garland: ['Продовж візерунок і засвіти ялинку', 'Continue the pattern and light the tree'],
   words: ['Склади слово з літер', 'Build a word from letters'],
   trace: ['Проведи друга пальчиком до мети', 'Lead a friend along the path'],
+  sums: ['Рахуй яблука: стало більше чи менше?', 'Count the apples: more or fewer?'],
+  fishing: ['Лови рибок, яких просить ведмедик', 'Catch the fish that Bear asks for'],
 };
 document.documentElement.lang = tr('uk', 'en');
 document.title = document.querySelector('h1').textContent = tr('Усі ігри', 'All games');
@@ -133,6 +135,45 @@ $('kidsb').onclick = () => {
   keep('veselka-kids', (kidCount() % KIDS.length) + 1);
   kidText();
 };
+/* ---------- перенесення на інший телефон: успіхи всіх дітей їдуть у тому самому файлі, що й записи голосу ---------- */
+const SAVED = [...Object.keys(STAGES), 'veselka-steps', 'veselka-learn'];
+// f бачить збереження кожної дитини по черзі
+function everyKid(f) {
+  const now = kid;
+  for (kid = 0; kid < KIDS.length; kid++) f(kid);
+  kid = now;
+}
+const done = (saves, n) => [
+  ...new Set(saves.flatMap((o) => o?.done ?? []).filter((i) => Number.isInteger(i) && i >= 0 && i < n)),
+];
+const plain = (v) => (v && typeof v == 'object' && !Array.isArray(v) ? v : null);
+function savesOut() {
+  const out = { kids: kidCount(), all: KIDS.map(() => ({})) };
+  everyKid((i) => SAVED.forEach((k) => plain(json(k)) && (out.all[i][k] = json(k))));
+  return out.all.some((o) => Object.keys(o).length) ? out : null;
+}
+// нічого не стираємо: пройдене на обох телефонах складається докупи, а решту лишаємо, як на цьому
+function savesIn(d) {
+  let n = 0;
+  if (!Array.isArray(d?.all)) return n;
+  everyKid((i) =>
+    SAVED.forEach((k) => {
+      const was = plain(json(k)),
+        add = plain(plain(d.all[i])?.[k]);
+      if (!add) return;
+      const v = { ...add, ...was };
+      if (STAGES[k]) v.done = done([was, add], STAGES[k]);
+      keep(k, JSON.stringify(v));
+      n++;
+    }),
+  );
+  if (d.kids > kidCount()) keep('veselka-kids', Math.min(KIDS.length, d.kids | 0));
+  if (!n) return n;
+  wiped = true; // сторінка перечитає все, коли налаштування закриють
+  Object.assign(steps, json('veselka-steps')); // щоб кнопки складності не записали старе поверх нового
+  Object.assign(known, json('veselka-learn'));
+  return n;
+}
 /* ---------- QR-код сайту: відкрити ігри на іншому телефоні ---------- */
 $('qrb').textContent = tr('QR-код гри', 'QR code');
 $('qrt').textContent = tr('Ігри на іншому телефоні', 'Play on another phone');
@@ -253,9 +294,45 @@ $('againb').onclick = () => {
   $('again').showModal();
 };
 $('agx').onclick = () => $('again').close();
-$('again').addEventListener('close', () => wiped && location.reload());
+for (const id of ['again', 'set']) $(id).addEventListener('close', () => wiped && location.reload());
 $('set').addEventListener('close', () => kid >= kidCount() && location.reload());
 kidText();
+/* ---------- стиль малюнків: його читає кожна гра, коли відкривається ---------- */
+const LOOKS = {
+  sticker: ['Наліпки', 'Stickers'],
+  fur: ['Як справжні', 'Lifelike'],
+  clay: ['Пластилін', 'Clay'],
+  crayon: ['Олівці', 'Crayons'],
+  water: ['Акварель', 'Watercolour'],
+  paper: ['Аплікація', 'Paper craft'],
+  knit: ['В’язані', 'Knitted'],
+  wood: ['Дерев’яні', 'Wooden'],
+  glass: ['Вітраж', 'Stained glass'],
+  balloon: ['Надувні', 'Balloons'],
+  felt: ['Фетр', 'Felt'],
+  mosaic: ['Мозаїка', 'Mosaic'],
+  stitch: ['Вишивка', 'Embroidery'],
+  comic: ['Комікс', 'Comic'],
+  bricks: ['Кубики', 'Bricks'],
+  rainbow: ['Веселкові', 'Rainbow'],
+};
+const lookText = () => {
+  const now = LOOKS[read('veselka-look')] ? read('veselka-look') : 'sticker';
+  $('lookb').textContent = tr(`Малюнки: ${LOOKS[now][0].toLowerCase()}`, `Pictures: ${LOOKS[now][1].toLowerCase()}`);
+  for (const b of $('looks').children) {
+    b.querySelector('b').textContent = tr(...LOOKS[b.dataset.look]);
+    b.setAttribute('aria-pressed', b.dataset.look == now);
+    b.onclick = () => {
+      keep('veselka-look', b.dataset.look);
+      lookText();
+    };
+  }
+};
+lookText();
+$('lookt').textContent = tr('Які будуть малюнки?', 'Which pictures?');
+$('lookx').textContent = tr('Готово', 'Done');
+$('lookb').onclick = () => $('look').showModal();
+$('lookx').onclick = () => $('look').close();
 $('lang').textContent = tr('English', 'Українська');
 $('lang').onclick = () => {
   keep('veselka-lang', eng ? 'uk' : 'en');
@@ -293,6 +370,12 @@ $('app').onclick = async () => {
   await e?.prompt();
   appText();
 };
+[
+  ['Дитина', 'The child'],
+  ['Звук і голос', 'Sound and voice'],
+  ['Телефон і телевізор', 'Phone and TV'],
+  ['Про ігри', 'About the games'],
+].forEach((t, i) => ($('set').querySelectorAll('summary')[i].textContent = tr(...t)));
 grownUps(() => {
   for (const f of [kidText, voiceText, report, limitText, soundText, musicText, aloudText, recText, fileText, appText]) f();
   $('fs').textContent = $('ups').textContent = '';

@@ -216,6 +216,31 @@ const SCENES = [
   },
 ];
 LEVELS.draw = (i) => at(-52, -52, 104 / 300, SCENES[i]);
+// щоразу нова картинка з шести випадкових малюнків; розміри ростуть, як у рівнях
+const SKIES = [
+  ['#bfe6fb', '#a5d987', '#86c96a'],
+  ['#ffd9b8', '#e9b872', '#d79a55'],
+  ['#d6ccf5', '#b9a3e3', '#9d84d1'],
+  ['#dff0fb', '#ffffff', '#e6eef8'],
+];
+LEVELS.endless = (n) => {
+  const { c, r } = LEVELS[Math.max(0, Math.min(LEVELS.length - 1, n + save.skill))],
+    sky = shuffled(SKIES)[0],
+    pics = shuffled(['animals', 'zoo', 'birds', 'garden', 'toys', 'food', 'transport', 'bugs'].flatMap((k) => SETS[k])).slice(
+      0,
+      5,
+    );
+  SCENES.free = () => {
+    ground(...sky);
+    pics.forEach((p, i) => at([64, 236, 150, 62, 238][i], [66, 62, 140, 226, 226][i], [0.9, 0.9, 1.15, 1.2, 1.2][i], p[2]));
+  };
+  return {
+    c,
+    r,
+    name: ['Пазл без кінця', 'The Endless Jigsaw'],
+    ask: ['Складай картинки, скільки хочеш! Щоразу буде нова.', 'Put pictures together as long as you like! Each one is new.'],
+  };
+};
 let bits4 = [], // шматочки
   misses = 0,
   pic4 = null, // готова картинка на окремому полотні

@@ -4,8 +4,8 @@ cd "$(dirname "$0")/.." || exit 1
 CHROME=${CHROME:-$(command -v google-chrome || echo "/c/Program Files/Google/Chrome/Application/chrome.exe")}
 PY=$(command -v python3 >/dev/null && python3 -c '' 2>/dev/null && echo python3 || echo python)
 site=$(mktemp -d)
-cp -r ./*.* js shared games shots voice zoryk garage wash choir stars umbrella paint order hide nanny flower rocket garland cards puzzle tidy dress tales rainbow album ark bible piano sorter words trace tests "$site" && "$PY" inline.py > "$site/index.html" && "$PY" inline.py kitty.html > "$site/kitty.html" || exit 1
-for f in zoryk garage wash choir stars umbrella paint order hide nanny flower rocket garland cards puzzle tidy dress tales rainbow album ark bible piano sorter words trace; do "$PY" inline.py $f/index.html > "$site/$f/index.html" || exit 1; done
+cp -r ./*.* js shared games shots voice zoryk garage wash choir stars umbrella paint order hide nanny flower rocket garland cards puzzle tidy dress tales rainbow album ark bible piano sorter words trace sums fishing tests "$site" && "$PY" inline.py > "$site/index.html" && "$PY" inline.py kitty.html > "$site/kitty.html" || exit 1
+for f in zoryk garage wash choir stars umbrella paint order hide nanny flower rocket garland cards puzzle tidy dress tales rainbow album ark bible piano sorter words trace sums fishing; do "$PY" inline.py $f/index.html > "$site/$f/index.html" || exit 1; done
 # the usual "python -m http.server" keeps only 5 connections waiting: four browsers at once got refused
 "$PY" -c 'import sys, functools, http.server as h
 h.ThreadingHTTPServer.request_queue_size = 128

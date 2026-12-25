@@ -160,11 +160,15 @@ async function saveFile(f) {
   setTimeout(() => URL.revokeObjectURL(a.href), 9000);
 }
 let group = 0;
-// записи у файл і назад: { veselka: 1, clips: { ключ: data-адреса } }
+// записи у файл і назад: { veselka: 1, clips: { ключ: data-адреса } }; головна сторінка додає туди й успіхи (savesOut, savesIn)
 const fileText = () => {
-  $('fsave').textContent = tr('Зберегти записи у файл', 'Save recordings to a file');
-  $('fload').textContent = tr('Додати записи з файлу', 'Add recordings from a file');
-  $('fsave').disabled = !Object.keys(clips).length;
+  $('fsave').textContent = self.savesOut
+    ? tr('Зберегти успіхи у файл', 'Save progress to a file')
+    : tr('Зберегти записи у файл', 'Save recordings to a file');
+  $('fload').textContent = self.savesOut
+    ? tr('Додати успіхи з файлу', 'Add progress from a file')
+    : tr('Додати записи з файлу', 'Add recordings from a file');
+  $('fsave').disabled = !Object.keys(clips).length && !self.savesOut?.();
 };
 const dataUrl = (b) =>
   new Promise((ok, no) => {
@@ -179,8 +183,15 @@ async function saveClips() {
       b = await clipStore('readonly', (s) => s.getAll()),
       out = {};
     for (let i = 0; i < k.length; i++) out[k[i]] = await dataUrl(b[i]);
-    await saveFile(new File([JSON.stringify({ veselka: 1, clips: out })], 'veselka-voice.json', { type: 'application/json' }));
-    $('fs').textContent = tr(`У файлі записів: ${k.length}.`, `Recordings in the file: ${k.length}.`);
+    const saves = self.savesOut?.();
+    await saveFile(
+      new File([JSON.stringify({ veselka: 1, clips: out, saves })], self.savesOut ? 'kids-games.json' : 'veselka-voice.json', {
+        type: 'application/json',
+      }),
+    );
+    $('fs').textContent =
+      (saves ? tr('У файлі успіхи й наліпки. ', 'The file has the progress and stickers. ') : '') +
+      tr(`У файлі записів: ${k.length}.`, `Recordings in the file: ${k.length}.`);
   } catch {
     $('fs').textContent = tr('Не вдалося зберегти файл.', 'Could not save the file.');
   }
@@ -189,10 +200,12 @@ async function saveClips() {
 async function loadClips(f) {
   try {
     const d = JSON.parse(await f.text()),
-      good = Object.entries(d.clips)
+      good = Object.entries(d.clips ?? {})
         .filter(([k, u]) => /^[a-z]+[^\s]{0,20}$/.test(k) && /^data:audio\/[^,]*;base64,./.test(u))
         .slice(0, 200);
-    if (d.veselka != 1 || !good.length) throw 0;
+    if (d.veselka != 1) throw 0;
+    const levels = self.savesIn?.(d.saves);
+    if (!good.length && !levels) throw 0;
     const add = [];
     for (const [k, u] of good) if (!clips[k]) add.push([k, await (await fetch(u)).blob()]);
     if (add.length)
@@ -203,6 +216,7 @@ async function loadClips(f) {
       });
     for (const [k, b] of add) setClip(k, b);
     $('fs').textContent =
+      (levels ? tr('Успіхи додано, те, що було, лишилося. ', 'Progress added, what was here is kept. ') : '') +
       tr(`Додано записів: ${add.length}.`, `Recordings added: ${add.length}.`) +
       (add.length < good.length ? tr(' Ті, що вже були, лишилися.', ' The ones already here were kept.') : '');
   } catch {

@@ -32,6 +32,8 @@ const PAGES = [
     'sorter/',
     'words/',
     'trace/',
+    'sums/',
+    'fishing/',
   ].map((p) => HOME + p),
 ];
 

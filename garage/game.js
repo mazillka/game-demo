@@ -861,6 +861,8 @@ let mode = 'title', // title, card, build, paint, choose, drive, joy
   hop = 0,
   up = 0,
   apples = [],
+  sights = [], // що трапляється на безкінечній дорозі: {k, x, half, who, on}
+  met = 0, // скільки їх уже було
   eaten = 0,
   free = false, // безкінечна дорога: без кількості яблук і без кінця
   shade = 0, // де їдемо: ціле число це місце з PLACES, дріб це перехід
@@ -932,6 +934,7 @@ function fit(p, s) {
 }
 function cans() {
   $('bar').hidden = false;
+  $('bar').className = 'side'; // на широкому екрані праворуч, щоб не закривати машинку
   $('ride').textContent = tr('Поїхали!', 'Let’s go!');
   $('cans').replaceChildren(
     ...COLORS.map((c, i) => {
@@ -976,6 +979,8 @@ $('ride').onclick = () => {
   mode = 'drive';
   tm = road = hop = up = eaten = shade = 0;
   apples = [];
+  sights = [];
+  met = 0;
   cv.focus({ preventScroll: true });
   tune([392, 523, 659]);
 };
@@ -1019,6 +1024,7 @@ function step(dt) {
       if (free && asleep()) return void rest(); // у звичайних рівнях час перевіряє початок рівня
       apples.push({ x: (apples.at(-1)?.x ?? road + 260) + 400 });
     }
+    if (free) along();
     if (free) shade = Math.min((eaten / 10) | 0, shade + dt / 2);
     apples = apples.filter((a) => {
       const d = a.x - road;
@@ -1058,6 +1064,7 @@ const lift = () => (up ? Math.sin(Math.min(1, hop) * Math.PI) * 120 : 0),
 
 /* ---------- кадр ---------- */
 function car(L, c, put = () => true, roll = 0) {
+  if (art && glue != 3) return volume(() => car(L, c, put, roll));
   L.body(c);
   for (const s of L.slots) if (put(s)) at(s[1], s[2], 1, () => PART[s[0]](roll / (s[0] == 'big' ? 50 : 34)));
 }
@@ -1128,6 +1135,82 @@ function buildDraw() {
       k = calm ? 1 : Math.min(1, ((T % 2.4) / 1.6) ** 1.5);
     at(p.hx + (q.x - p.hx) * k + 14, p.hy + (q.y - p.hy) * k + 20, Math.max(0.55, Z * 0.7), hand);
   }
+}
+/* ---------- пригоди безкінечної дороги: бризки, друзі, мости й тунелі; чіпати їх не треба, і заважати вони не можуть ---------- */
+const SIGHTS = [
+    ['puddle', 80],
+    ['friend', 60],
+    ['bridge', 380],
+    ['puddle', 80],
+    ['friend', 60],
+    ['tunnel', 520],
+  ],
+  FRIENDS = ['hare', 'bear', 'fox', 'sheep', 'lion', 'mouse', 'elephant', 'raccoon'];
+function along() {
+  const last = sights.at(-1),
+    end = last ? last.x + last.half : road + 300;
+  if (end < road + 1500) {
+    const [k, half] = SIGHTS[met % SIGHTS.length];
+    sights.push({ k, half, x: end + 380 + half, who: FRIENDS[((met / 3) | 0) % FRIENDS.length], on: false });
+    met++;
+  }
+  sights = sights.filter((s) => s.x + s.half > road - 1400);
+  for (const s of sights) {
+    if (s.on || Math.abs(s.x - road) > s.half + (s.k == 'friend' ? 200 : 60)) continue;
+    if (s.k == 'puddle' && lift() > 30) continue; // перестрибнули
+    s.on = true;
+    const x = driveX() + (s.x - road) * Z;
+    if (s.k == 'puddle') {
+      tone(900, 0.25, 'sine', 0.06, 200);
+      burst(x, groundY(), 26, ['#8fd0ff', '#d4ecff', '#6fb6ff']);
+    }
+    if (s.k == 'friend') {
+      // друг махає, машинка вітається: бі-біп!
+      for (const w of [0, 220]) setTimeout(() => mode == 'drive' && tone(440, 0.13, 'square', 0.03), w);
+      burst(x, groundY() - 190 * Z, 8, ['#ff6f91', AMBER]);
+    }
+    if (s.k == 'bridge') tone(150, 0.5, 'triangle', 0.08, 110);
+    if (s.k == 'tunnel') tune([392, 330, 392], 0.12);
+  }
+}
+const seen = (k) => sights.filter((s) => s.k == k && Math.abs(driveX() + (s.x - road) * Z - W / 2) < W / 2 + (s.half + 90) * Z);
+// те, що за дорогою
+function farSights(y) {
+  const x = driveX();
+  for (const s of seen('bridge'))
+    at(x + (s.x - road) * Z, y, Z, () => {
+      const h = (H - y) / Z + 20;
+      P(`M-400 -28 L400 -28 L350 ${h} L-350 ${h}Z`, '#6fb6ff');
+      for (let i = 0; i < 9; i++) {
+        const d = calm ? 0 : Math.sin(T * 2 + i) * 10;
+        P(`M${-300 + ((i * 173) % 560) + d} ${70 + ((i * 47) % 150)} q14 -10 28 0 t28 0`, null, '#d4ecff', 5);
+      }
+      for (const p of [-250, 0, 250]) P(`M${p} 40 L${p} ${h}`, null, '#a8937c', 30);
+    });
+  for (const s of seen('tunnel'))
+    at(x + (s.x - road) * Z, y, Z, () => {
+      const top = -Math.min(384, y / Z - 24); // лампи видно й на низькому екрані
+      P('M-640 -10 Q-600 -420 -380 -470 Q0 -640 380 -470 Q600 -420 640 -10Z', '#8d7a6b');
+      P('M-520 0 L-520 -250 Q-520 -400 -360 -400 L360 -400 Q520 -400 520 -250 L520 0Z', '#4a4058');
+      for (let i = -2; i <= 2; i++) (E(i * 200, top + 6, 70, 44, '#ffd23f22'), E(i * 200, top, 22, 12, '#ffe9a8'));
+    });
+  for (const s of seen('friend')) {
+    const hi = s.on && !calm;
+    at(x + (s.x - road) * Z, y - (14 + (hi ? Math.abs(Math.sin(T * 7)) * 26 : 0)) * Z, Z * 0.55, () =>
+      beast(s.who, hi ? 1 : 0, true),
+    );
+  }
+}
+// те, що на дорозі
+function nearSights(y) {
+  const x = driveX();
+  for (const s of seen('puddle'))
+    at(x + (s.x - road) * Z, y + 14 * Z, Z, () => (E(0, 0, 84, 15, '#6fb6ff'), E(-20, -4, 34, 5, '#d4ecff')));
+  for (const s of seen('bridge'))
+    at(x + (s.x - road) * Z, y, Z, () => {
+      P('M-400 -58 L400 -58', null, '#b8643c', 10);
+      for (let i = -4; i <= 4; i++) P(`M${i * 100} -62 L${i * 100} -16`, null, '#b8643c', 10);
+    });
 }
 // місця на дорозі; dots це зорі або сніжинки, а де їх нема, вони кольору неба
 const PLACES = [
@@ -1213,10 +1296,6 @@ function driveDraw() {
     x = driveX(),
     m = road * Z;
   meadow(y - 24 * Z, m);
-  g.fillStyle = '#8a8fa3';
-  g.fillRect(0, y - 16 * Z, W, 62 * Z);
-  g.fillStyle = '#fff8ea';
-  for (let i = -1; i < W / (90 * Z) + 1; i++) g.fillRect(i * 90 * Z - (m % (90 * Z)), y + 12 * Z, 46 * Z, 7 * Z);
   for (let i = 0; i < 8; i++) {
     const w = W + 160,
       q = ((((i * w) / 8 - m) % w) + w) % w;
@@ -1226,6 +1305,12 @@ function driveDraw() {
       E(0, 0, 5, 5, '#f0a91b');
     });
   }
+  farSights(y);
+  g.fillStyle = '#8a8fa3';
+  g.fillRect(0, y - 16 * Z, W, 62 * Z);
+  g.fillStyle = '#fff8ea';
+  for (let i = -1; i < W / (90 * Z) + 1; i++) g.fillRect(i * 90 * Z - (m % (90 * Z)), y + 12 * Z, 46 * Z, 7 * Z);
+  nearSights(y);
   for (const a of apples) at(x + (a.x - road) * Z, y - (290 + (calm ? 0 : Math.sin(T * 3 + a.x) * 6)) * Z, Z * 1.5, apple);
   const bump = calm || up ? 0 : Math.abs(Math.sin(road / 34)) * 4;
   E(x, y + 2 * Z, (170 - lift() * 0.4) * Z, 10 * Z, '#0002');
@@ -1296,7 +1381,10 @@ const clear = () => {
   bits = [];
   free = false;
   shade = 0;
+  sights = [];
+  met = 0;
   $('bar').hidden = $('cars').hidden = true;
+  $('bar').className = '';
 };
 function home() {
   mode = 'title';
@@ -1364,6 +1452,7 @@ function begin(i) {
 }
 /* ---------- безкінечна дорога: обери машинку й фарбу та їдь, скільки хочеш ---------- */
 const ROAD = ['Безкінечна дорога', 'The Endless Road'];
+CARS.face = (i) => at(0, 44, 0.3, () => car(CARS[i], save.colors[i] || CARS[i].paint));
 function tile(i, c) {
   const b = document.createElement('button'),
     p = document.createElement('canvas'),
@@ -1488,7 +1577,7 @@ window.garage = {
   lesson: (k) => lesson(k),
   bed: () => bed(),
   get s() {
-    return { cargo, free, shade, apples, road, mode, lv, parts, color, eaten, held, W, H };
+    return { cargo, free, shade, apples, sights, road, mode, lv, parts, color, eaten, held, W, H };
   },
 };
 run();

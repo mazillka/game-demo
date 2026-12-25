@@ -70,6 +70,16 @@ const ALL = Object.values(SETS).flat(),
   find = (k) => ALL.find((c) => c[1] == k),
   spell = (k) => [...tr(find(k)[0], find(k)[1]).toUpperCase()],
   PAINT = ['#ffb35c', '#8fd0ff', '#a5dd8a', '#ffa3bf', '#c9a8f0', '#ffe07a'];
+// щоразу слова трохи довші; лишаємо ті, що складаються з літер, які є в абетці
+LEVELS.endless = (n) => ({
+  what: shuffled(
+    ALL.map((c) => c[1]).filter(
+      (k) => spell(k).length > 2 && spell(k).length <= 4 + n && spell(k).every((c) => LETTERS().includes(c)),
+    ),
+  ).slice(0, 3),
+  name: ['Слова без кінця', 'Endless Words'],
+  ask: ['Складай слова з літер, скільки хочеш!', 'Build words from letters as long as you like!'],
+});
 let round = 0, // котре слово рівня
   slots = [], // {ch, x, y, on}
   tiles = [], // {ch, x, y, hx, hy, on, color}

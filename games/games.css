@@ -238,6 +238,85 @@ body {
 #who[hidden] {
   display: none;
 }
+#set details {
+  margin-top: 8px;
+  border-radius: 22px;
+}
+#set details[open] {
+  padding: 0 8px 8px;
+  border: 2px solid #e6d9c3;
+}
+#set summary {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border-radius: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+#set summary::-webkit-details-marker {
+  display: none;
+}
+#set summary::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+#set details:not([open]) summary {
+  background: #f1e4c8;
+}
+#set details[open] summary {
+  padding: 0 8px;
+}
+#set details[open] summary::after {
+  transform: rotate(-135deg);
+}
+#set summary:focus-visible {
+  outline: 4px solid #ffd23f;
+}
+#look {
+  touch-action: pan-y;
+  text-align: center;
+}
+#looks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+#looks button {
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 6px 2px;
+  font-size: clamp(11px, 3.4vw, 15px);
+}
+#looks img {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+}
+#looks [aria-pressed='true'] {
+  outline: 4px solid #b8430f;
+  outline-offset: -2px;
+}
+@media (orientation: landscape) {
+  #look {
+    width: min(620px, 100% - 24px);
+  }
+  #looks {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  #looks button {
+    font-size: 12px;
+  }
+}
 #set .two {
   display: flex;
   gap: 8px;

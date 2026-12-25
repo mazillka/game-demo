@@ -98,9 +98,12 @@ body {
 }
 /* на широкому екрані вибір праворуч, щоб не закривав машинку */
 @media (orientation: landscape) {
-  #bar:has(#cars:not([hidden])) {
+  #bar.side {
     left: 57%;
   }
+}
+#more {
+  font-size: 20px;
 }
 #learn .road {
   width: 78px;
@@ -256,6 +259,18 @@ h1 {
   grid-template: repeat(2, 52px) / none;
   grid-auto-columns: 52px;
   max-width: min(100vw - 24px, 760px);
+}
+/* малюнки замість номерів; закриті лишаються блідими */
+#pick.faces {
+  grid-template-rows: repeat(2, 60px);
+  grid-auto-columns: 60px;
+}
+#pick.faces button {
+  width: 60px;
+  height: 60px;
+  padding: 3px;
+  border-radius: 18px;
+  line-height: 0;
 }
 #pick.many {
   grid-template-columns: repeat(5, min(60px, 15.5vw));

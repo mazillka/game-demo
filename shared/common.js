@@ -4,7 +4,7 @@ const $ = (i) => document.getElementById(i);
 for (const type of ['contextmenu', 'dragstart']) addEventListener(type, (e) => e.preventDefault());
 // у телефоні може гратися кілька дітей. Перша має давні ключі, у решти перед ключем номер; налаштування дорослих спільні
 const kidCount = () => Math.max(1, Math.min(4, read('veselka-kids') | 0)),
-  shared = /^veselka-(lang|mute|aloud|voice|music|limit|tab|tv|kids?)$/,
+  shared = /^veselka-(lang|mute|aloud|voice|music|limit|tab|tv|look|kids?)$/,
   own = (k) => (shared.test(k) || !kid ? k : `${kid}/${k}`);
 let kid = 0;
 const read = (k) => {
@@ -91,7 +91,7 @@ const voice = () =>
 /* Записані голоси: voice/<ім'я>/<частина>.bin. Кожна гра має свою частину; shared — спільні фрази, names — назви карток. Гра
    одразу бере лише свої частини, решта завантажується тихо, щоб усе звучало й без інтернету. На початку файлу чотири байти
    довжини, далі { речення: [звідки, скільки] } і самі mp3. */
-const VOICE = '?4'; // після перезапису голосів збільшити
+const VOICE = '?5'; // після перезапису голосів збільшити
 let who = read('veselka-voice') || 'siren', // siren, boyd або phone: голос самого телефона
   pack = null, // { речення: звук }
   jobs = [], // завантаження, що тривають, одне за одним
@@ -272,6 +272,8 @@ const STAGES = {
   sorter: 8,
   words: 8,
   trace: 8,
+  sums: 8,
+  fishing: 8,
 };
 const TITLES = {
   zoryk: ['Зорик-копач', 'Zoryk the Digger'],
@@ -299,6 +301,8 @@ const TITLES = {
   garland: ['Святкова гірлянда', 'The Party Garland'],
   words: ['Букви тікають', 'Runaway Letters'],
   trace: ['Доріжки', 'Little Paths'],
+  sums: ['Додай і забери', 'Add and Take'],
+  fishing: ['Риболовля', 'Gone Fishing'],
 };
 const passed = (k) => new Set([].concat(json(k)?.done ?? []).filter((i) => Number.isInteger(i) && i >= 0 && i < STAGES[k])).size,
   STICKERS = Object.values(STAGES).reduce((a, b) => a + b),

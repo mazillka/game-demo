@@ -1,4 +1,5 @@
 /* Перебіг рівнів: титул, картка з проханням, гра, радість, картка «дякую».
+   Гра з LEVELS.endless(n) має ще й безкінечний режим: n-те завдання живе під ключем 'free', поза списком рівнів, і наліпок не дає.
    Гра має LEVELS ({name, ask, end}), start(i), play(dt), place(), scene(), portrait(i, done), REST і наприкінці кличе levels('ключ'). */
 let mode = 'title', // title, card, play, joy
   lv = 0,
@@ -34,6 +35,27 @@ function home() {
   $('title').hidden = false;
   $('home').hidden = true;
   picker(LEVELS, save.done, begin);
+  if (LEVELS.endless) moreButton();
+  resize();
+}
+let lap = 0; // котре завдання безкінечного режиму
+function moreButton() {
+  const b = $('more') ?? document.createElement('button');
+  b.id = 'more';
+  b.textContent = tr('Без кінця', 'Endless');
+  b.onclick = () => {
+    LEVELS.free = LEVELS.endless((lap = 0));
+    begin('free');
+  };
+  $('play').after(b);
+}
+// наступне завдання одразу, без картки; чи не скінчився час гри, перевіряємо й тут
+function another() {
+  LEVELS.free = LEVELS.endless(++lap);
+  if (asleep()) return begin('free');
+  start('free');
+  mode = 'play';
+  idle = tm = 0;
   resize();
 }
 function begin(i) {
@@ -77,7 +99,7 @@ function begin(i) {
 function win(quiet) {
   mode = 'joy';
   tm = 0;
-  mark(save.done, lv);
+  if (lv != 'free') mark(save.done, lv);
   weigh();
   keep(KEY, JSON.stringify(save));
   if (!quiet) tune([523, 659, 784, 1047, 784, 1047], 0.13);
@@ -100,7 +122,8 @@ function step(dt) {
   if (mode == 'joy') {
     if (Math.random() < dt * 9)
       burst(Math.random() * W, H * 0.4 * Math.random(), 8, ['#ffd23f', '#ff6f91', '#6fb6ff', '#58b56c']);
-    if (tm > 2.8) finished();
+    if (lv == 'free' && tm > 1.6) another();
+    else if (tm > 2.8) finished();
   }
 }
 function draw() {

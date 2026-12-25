@@ -143,6 +143,11 @@ LEVELS.draw = (i) => {
 const ALL = Object.values(SETS).flat(),
   word = (c) => tr(c[0], c[1]),
   big = (s) => s[0].toUpperCase() + s.slice(1);
+LEVELS.endless = () => ({
+  bg: '#e6dcfa',
+  name: ['Картки без кінця', 'Endless Cards'],
+  ask: ['Послухай і знайди картинку. Грай, скільки хочеш!', 'Listen and find the picture. Play as long as you like!'],
+});
 let phase = 'learn', // learn: гортаємо картки, quiz: шукаємо одну з чотирьох
   deck = [],
   n = 0, // котра картка або запитання
