@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<title>Одягни звірят</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffdce8">
+<meta name="description" content="Одягни тваринок для снігу, дощу, моря, сну та свята. Безкоштовна гра для дітей.">
+<link rel="preload" href="../font-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="../shared/base.css">
+</head><body>
+<canvas id="c" tabindex="0"></canvas>
+<p id="live" aria-live="polite"></p>
+<button id="home" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12L12 5l8 7M7 10v9h10v-9"/></svg></button>
+<button id="snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path id="wave" d="M16 9q2 3 0 6M19 6q4 6 0 12"/></svg></button>
+<main id="title"><h1></h1><div id="low"><button class="go" id="play"></button><div id="pick"></div></div>
+  <a id="hub" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#ff6f91"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#ffc62b"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#58b56c"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#6fb6ff"/></svg></a></main>
+<dialog id="card" aria-labelledby="ct"><canvas id="pic" width="300" height="200" aria-hidden="true"></canvas><h2 id="ct"></h2><p id="cp"></p><button class="go" id="ok"></button><button id="alt"></button></dialog>
+<dialog id="oops" aria-labelledby="ot"><h2 id="ot"></h2><p id="op"></p><button class="go" id="ob"></button></dialog>
+<script src="../js/crash.js"></script>
+<script src="../shared/common.js"></script>
+<script src="../shared/learn.js"></script>
+<script src="../shared/base.js"></script>
+<script src="../shared/levels.js"></script>
+<script src="../shared/pets.js"></script>
+<script src="../shared/pics.js"></script>
+<script src="game.js"></script>
+</body></html>

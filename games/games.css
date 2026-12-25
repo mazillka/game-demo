@@ -3,25 +3,29 @@ body {
   overflow-y: auto;
   touch-action: pan-y;
 }
+/* малюнки плитками, бо дитина ще не читає і вибирає очима; двох стовпчиків вистачає і на 320 пікселів */
 #all {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
   gap: 12px;
-  width: min(460px, 100%);
+  width: min(900px, 100%);
   min-height: 100%;
   margin: auto;
-  padding: calc(66px + var(--st)) 16px calc(20px + var(--sb));
+  padding: calc(66px + var(--st)) calc(12px + var(--sr)) calc(20px + var(--sb)) calc(12px + var(--sl));
   align-content: center;
+}
+#all h1 {
+  grid-column: 1 / -1;
 }
 #all a {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: 14px;
-  align-items: center;
-  padding: 10px 12px;
+  justify-items: center;
+  align-content: start;
+  padding: 10px 6px;
   border-radius: 26px;
   background: var(--paper);
   color: var(--ink);
+  text-align: center;
   text-decoration: none;
   box-shadow: 0 5px 0 #0002;
 }
@@ -30,46 +34,42 @@ body {
   box-shadow: 0 1px 0 #0002;
 }
 #all img {
-  grid-row: 1 / 4;
-  width: 84px;
-  height: 84px;
+  width: min(116px, 100%);
+  aspect-ratio: 1;
   border-radius: 24px;
 }
 #all b {
-  align-self: end;
-  font-size: min(22px, 6vw);
+  margin-top: 6px;
+  font-size: min(17px, 4.3vw);
   line-height: 1.1;
 }
 #all span {
-  font-size: 16px;
+  display: none;
+  font-size: 15px;
   line-height: 1.25;
 }
 #all i {
-  align-self: start;
+  font-size: 14px;
   font-style: normal;
   font-weight: 800;
+  white-space: nowrap;
   color: #965800;
+}
+/* опис ігор: на комп'ютері, де є місце */
+@media (min-width: 600px) and (hover: hover) {
+  #all span {
+    display: block;
+  }
 }
 @media (max-height: 460px) {
   #all {
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    width: min(820px, 100%);
-    gap: 12px;
+    padding-top: calc(12px + var(--st));
   }
   #all h1 {
-    grid-column: 1 / -1;
     font-size: 32px;
   }
-  #all a {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    align-content: start;
-    text-align: center;
-  }
   #all img {
-    grid-row: auto;
     width: 88px;
-    height: 88px;
   }
 }
 #gear {
@@ -114,4 +114,10 @@ body {
 }
 #set p:empty {
   display: none;
+}
+/* на широкому екрані літери більші, і довга назва має вміститися в плитку */
+@media (min-width: 440px) {
+  #all {
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  }
 }

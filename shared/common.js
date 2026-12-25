@@ -51,9 +51,10 @@ const hush = () => {
   stopClip();
 };
 const voice = () => window.speechSynthesis?.getVoices().find((v) => v.localService && (eng ? /^en/i : /^uk/i).test(v.lang));
-function say(text) {
+// asked: дитина сама натиснула «послухати», тож читаємо й тоді, коли читання вголос вимкнене
+function say(text, asked) {
   hush();
-  const v = aloud && !mute && voice();
+  const v = (aloud || asked) && !mute && voice();
   if (!v) return;
   const u = new SpeechSynthesisUtterance(text);
   u.voice = v;
@@ -107,3 +108,10 @@ function fitUI() {
 }
 addEventListener('resize', fitUI);
 fitUI();
+
+/* ---------- застосунок: копія ігор для роботи без інтернету, хоч із якої сторінки почали ---------- */
+const installed = () => navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+if (!/^(localhost|127\.)/.test(location.hostname))
+  navigator.serviceWorker?.register(new URL('sw.js', document.querySelector('[rel=manifest]').href)).catch(() => {});
+// у встановлених іграх просимо телефон не стирати збережене, коли бракує місця
+if (installed()) navigator.storage?.persist?.().catch(() => {});

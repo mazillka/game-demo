@@ -121,6 +121,51 @@ const shuffled = (a) =>
     .map((v) => [Math.random(), v])
     .sort((a, b) => a[0] - b[0])
     .map((v) => v[1]);
+// титул гри, де теми вибирають картинками: малюнки віялом між назвою і кнопками, якщо є місце
+function fan(list) {
+  const y = document.querySelector('h1').getBoundingClientRect().bottom,
+    h = $('low').getBoundingClientRect().top - y;
+  if (W > H || h < 110 * U) return;
+  const s = Math.min(h / 240, W / 330);
+  list.forEach((i, j) =>
+    at(
+      W / 2 + (j - (list.length - 1) / 2) * 62 * s,
+      y + h / 2,
+      s * (list.length > 1 ? 0.8 : 1),
+      () => at(-150, -100, 1, () => portrait(i, true)),
+      (j - (list.length - 1) / 2) * 0.16,
+    ),
+  );
+}
+// перетягування: grab(x, y) дає річ під пальцем, drop(річ) вирішує, що далі
+let held = null;
+function dragging(grab, drop) {
+  let id = -1,
+    dx = 0,
+    dy = 0;
+  cv.addEventListener('pointerdown', (e) => {
+    if (mode != 'play' || held || !(held = grab(e.clientX, e.clientY))) return;
+    id = e.pointerId;
+    dx = held.x - e.clientX;
+    dy = held.y - e.clientY;
+    idle = 0;
+    tone(420, 0.08, 'sine', 0.06, 520);
+  });
+  addEventListener('pointermove', (e) => {
+    if (!held || e.pointerId != id) return;
+    held.x = e.clientX + dx;
+    held.y = e.clientY + dy;
+    idle = 0;
+  });
+  const end = (e) => {
+    if (!held || e.pointerId != id) return;
+    const p = held;
+    held = null;
+    if (mode == 'play' && e.type == 'pointerup') drop(p);
+  };
+  addEventListener('pointerup', end);
+  addEventListener('pointercancel', end);
+}
 // без миші: пробіл або Enter робить наступну потрібну дію
 function keys(f) {
   addEventListener('keydown', (e) => {

@@ -3,7 +3,12 @@
 <title>Усі ігри</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#cfe8ff">
-<meta name="description" content="Безкоштовні ігри для дітей українською, без реклами: Зорик-копач, Гараж Гайки.">
+<meta name="description" content="19 безкоштовних ігор для дітей 3–8 років українською: картки, пазли, казки, лічба, літери. Без реклами й без інтернету.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ігри для малят">
+<meta property="og:description" content="19 безкоштовних ігор українською. Без реклами, програти не можна.">
+<meta property="og:url" content="https://mazillka.github.io/game-demo/">
+<meta property="og:image" content="https://mazillka.github.io/game-demo/shots/cover.jpg">
 <link rel="preload" href="font-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -15,6 +20,12 @@
 <main id="all"><h1>Усі ігри</h1>
   <a href="zoryk/" data-game="zoryk"><img src="zoryk/icon.svg" alt=""><b></b><span></span><i></i></a>
   <a href="garage/" data-game="garage"><img src="garage/icon.svg" alt=""><b></b><span></span><i></i></a>
+  <a href="rainbow/" data-game="rainbow"><img src="rainbow/icon.svg" alt=""><b></b><span></span><i></i></a>
+  <a href="tales/" data-game="tales"><img src="tales/icon.svg" alt=""><b></b><span></span><i></i></a>
+  <a href="cards/" data-game="cards"><img src="cards/icon.svg" alt=""><b></b><span></span><i></i></a>
+  <a href="puzzle/" data-game="puzzle"><img src="puzzle/icon.svg" alt=""><b></b><span></span><i></i></a>
+  <a href="tidy/" data-game="tidy"><img src="tidy/icon.svg" alt=""><b></b><span></span><i></i></a>
+  <a href="dress/" data-game="dress"><img src="dress/icon.svg" alt=""><b></b><span></span><i></i></a>
   <a href="wash/" data-game="wash"><img src="wash/icon.svg" alt=""><b></b><span></span><i></i></a>
   <a href="choir/" data-game="choir"><img src="choir/icon.svg" alt=""><b></b><span></span><i></i></a>
   <a href="stars/" data-game="stars"><img src="stars/icon.svg" alt=""><b></b><span></span><i></i></a>
@@ -33,6 +44,7 @@
   <div class="two"><button id="snd2"></button><button id="lang"></button></div>
   <button id="aloud"></button><button id="recb"></button>
   <div class="two"><button id="fsave"></button><button id="fload"></button></div><input id="ffile" type="file" accept=".json,application/json" hidden><p id="fs" role="status"></p>
+  <button id="app" hidden></button><p id="appt" hidden></p>
   <button class="go" id="sx"></button></dialog>
 <dialog id="report" aria-labelledby="qt"><h2 id="qt"></h2><p id="qp"></p><div id="ql"></div><button class="go" id="qx"></button></dialog>
 <dialog id="rec" aria-labelledby="rt"><h2 id="rt"></h2><p id="rp"></p><div id="rtabs"><button></button><button></button><button></button><button></button></div><div id="rl"></div><p id="rs" role="status"></p><button class="go" id="rx"></button></dialog>
@@ -40,5 +52,4 @@
 <script src="shared/learn.js"></script>
 <script src="shared/parents.js"></script>
 <script src="games/games.js"></script>
-<script>if(!/^(localhost|127\.)/.test(location.hostname))navigator.serviceWorker?.register('sw.js').catch(()=>{})</script>
 </body></html>

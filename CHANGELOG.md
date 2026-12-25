@@ -11,7 +11,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 | Bosses | Witch | Witch and Gnome King |
 | Languages | Ukrainian | Ukrainian and English |
 | Works offline / installs as an app | No | Yes |
-| Games | 1 | 14 (one is hidden), with a page to choose from |
+| Games | 1 | 20 (one is hidden), with a page to choose from |
 | Game file | 175 KB | 336 KB, and under 70 KB for each new game |
 
 ## New games
@@ -31,8 +31,17 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **Medicine for the Mouse:** find the flower that matches the picture by petals, colour and shape. 7 levels.
 - **Ready for Lift-off:** count stars into the rocket, up to 5 and 4 at once, and press the red button. 8 levels.
 - **The Party Garland:** continue the pattern of toys and the tree lights up. 7 levels.
+- **Picture Cards:** 132 cards in 16 topics: animals, birds, insects, water and sea animals, food, fruit and vegetables, clothes, toys, things at home, transport, nature, colours, numbers from 0 to 9 and shapes. First look through the cards, then choose the right picture out of 4. The last level mixes all topics. A speaker button reads the name aloud where the device has a voice.
+- **Rainbow Rescuers:** grumpy clouds hide a friend; tap them and a rainbow cheers them up. The friend you save becomes the hero of the next level. 8 levels, bonuses, a big rainbow after five hits in a row, and nobody can lose.
+- **A new Zoryk:** the mole now stands up, wears overalls and has a lamp on a headband.
+- **Zoryk’s Tales:** a picture book with six stories of our own about the mole and his friends, five pages each. A grown-up reads, or the phone reads aloud when the speaker button is pressed.
+- **Main page as picture tiles:** two columns on a phone, so a child who cannot read yet finds a game by its picture.
+- **Dress the Animals:** 8 levels. Choose clothes for snow, rain, the seaside, bed, the kitchen, a match and a party, and make your own outfit at the fashion show.
+- **Jigsaw:** 8 pictures cut into 4 to 16 pieces. Drag the pieces into place; a wrong piece goes back to the box.
+- **The Tidy Room:** put toys, clothes, books, food and rubbish where they belong, then wipe up the stains. 7 levels.
 - **Sticker animals:** all animals in the new games have a dark outline and a white edge, so they are easy to see on a small screen. The pictures on the main page show the same animals. The site's own icon is now a fox on four coloured squares.
 - **Learning with Zoryk and Nutty:** letters and colours with both, numbers with Zoryk, counting apples with Nutty. Difficulty and what the child knows are shared with Kitty and appear on her page for parents. Recordings of your own voice work too.
+- **Works as an app:** after the first visit to any page all games open without the internet, and each update refreshes them all. Grown-ups can install the games from the settings; saves of an installed app are protected from being cleared.
 - **Settings for parents** are on the main page behind a gear held for 3 seconds: the child's progress and difficulty, daily play time, sound, language, reading aloud, and recording your own voice.
 - **"Desktop site" mode on a phone:** buttons and text grow to a normal size on every page.
 - You cannot lose in any of them. Language, sound and the daily play limit are shared.
@@ -105,7 +114,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 
 ## App and website
 
-- It has an app icon, installs as an app, opens full screen and plays offline.
+- It has an app icon, installs as an app, opens full screen and plays offline. Opening any page once saves all the games on the phone (about 1.5 MB).
 - Updates show on the first launch when online.
 - The font is included, so the game no longer contacts Google.
 - Shared links have a picture and description.
@@ -115,7 +124,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
 - The code is split into readable files under `js/`; GitHub joins them into one page for players.
-- There are 360 automatic tests and a README. The site updates only when every test passes.
+- There are 424 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 

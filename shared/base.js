@@ -167,15 +167,29 @@ function picker(levels, done, begin, extra = () => '') {
     any = done.length > 0;
   $('play').textContent = n < 0 ? tr('Грати ще', 'Play again') : any ? tr('Далі', 'Next') : tr('Грати', 'Play');
   $('play').onclick = () => begin(n < 0 ? 0 : n);
-  $('pick').hidden = !any;
+  // гра з levels.draw(i) показує теми картинками, і всі вони відкриті одразу
+  $('pick').hidden = !any && !levels.draw;
+  $('pick').className = levels.draw ? (levels.length > 16 ? 'pics many' : 'pics') : '';
   $('pick').replaceChildren(
     ...levels.map((L, i) => {
       const b = document.createElement('button');
       b.textContent = i + 1;
-      b.disabled = i > 0 && !done.includes(i - 1) && !done.includes(i);
+      b.disabled = !levels.draw && i > 0 && !done.includes(i - 1) && !done.includes(i);
       b.className = done.includes(i) ? 'done' : '';
-      b.setAttribute('aria-label', `${i + 1}. ${tr(...L.name)}${extra(L, i)}`);
+      b.setAttribute(
+        'aria-label',
+        `${i + 1}. ${tr(...L.name)}${done.includes(i) ? tr(', пройдено', ', done') : ''}${extra(L, i)}`,
+      );
       b.onclick = () => begin(i);
+      if (levels.draw) {
+        const c = document.createElement('canvas'),
+          old = g;
+        c.width = c.height = 160;
+        g = c.getContext('2d');
+        at(80, 80, 1.4, () => levels.draw(i));
+        g = old;
+        b.replaceChildren(c);
+      }
       return b;
     }),
   );

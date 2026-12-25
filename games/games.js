@@ -14,6 +14,28 @@ const GAMES = {
     tr('Склади машинку, пофарбуй і поїхали!', 'Build a car, paint it and off you go!'),
     done('garage', 6),
   ],
+  rainbow: [
+    tr('Веселкові рятівники', 'Rainbow Rescuers'),
+    tr('Розвеселяй хмаринки веселкою й рятуй друзів', 'Cheer up the clouds with a rainbow and save your friends'),
+    done('rainbow', 8),
+  ],
+  tales: [tr('Казки Зорика', 'Zoryk’s Tales'), tr('Шість історій із малюнками', 'Six stories with pictures'), done('tales', 6)],
+  cards: [
+    tr('Картки', 'Picture Cards'),
+    tr('Тварини, комахи, речі, кольори, цифри й фігури', 'Animals, insects, things, colours, numbers and shapes'),
+    done('cards', 17),
+  ],
+  puzzle: [tr('Пазл', 'Jigsaw'), tr('Склади картинку зі шматочків', 'Put the picture together'), done('puzzle', 8)],
+  tidy: [
+    tr('Чиста кімната', 'The Tidy Room'),
+    tr('Розклади речі по місцях і витри плями', 'Put things away and wipe up the stains'),
+    done('tidy', 7),
+  ],
+  dress: [
+    tr('Одягни звірят', 'Dress the Animals'),
+    tr('Добери одяг до снігу, дощу, моря і свята', 'Choose clothes for snow, rain, the sea and a party'),
+    done('dress', 8),
+  ],
   wash: [
     tr('Лазня Бульки', 'Bubbles’ Bathhouse'),
     tr('Намиль, сполосни й витри замурзаних звірят', 'Soap, rinse and dry the muddy animals'),
@@ -97,8 +119,35 @@ $('snd2').onclick = () => {
   keep('veselka-mute', +mute);
   soundText();
 };
+// встановлення на телефон: Android дає вікно, на iPhone це робиться лише через «Поділитися»
+let offer = null;
+const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform == 'MacIntel' && navigator.maxTouchPoints > 1);
+const appText = () => {
+  $('app').hidden = !offer || installed();
+  $('app').textContent = tr('Встановити на телефон', 'Install on this phone');
+  $('appt').hidden = !apple || installed();
+  $('appt').textContent = tr(
+    'Щоб ігри були на екрані телефона: «Поділитися», далі «На початковий екран».',
+    'To put the games on your home screen: Share, then Add to Home Screen.',
+  );
+};
+addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); // вікно встановлення не вискакує перед дитиною
+  offer = e;
+  appText();
+});
+addEventListener('appinstalled', () => {
+  offer = null;
+  appText();
+});
+$('app').onclick = async () => {
+  const e = offer;
+  offer = null; // те саме вікно вдруге не відкриється
+  await e?.prompt();
+  appText();
+};
 grownUps(() => {
-  for (const f of [report, limitText, soundText, aloudText, recText, fileText]) f();
+  for (const f of [report, limitText, soundText, aloudText, recText, fileText, appText]) f();
   $('fs').textContent = '';
   $('set').showModal();
 });

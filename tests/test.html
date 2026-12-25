@@ -353,7 +353,7 @@ check('zoryk: leads to all games', new URL(t.$('hub').href).pathname == '/');
 }
 
 // games with the shared level flow (shared/levels.js); each is played the way a child plays it
-async function small() {
+async function small(half) {
   const page = async (path, save = {}, keepSave) => {
     if (!keepSave) { localStorage.clear(); for (const k in save) localStorage.setItem(k, save[k]); }
     frame?.remove(); frame = document.createElement('iframe'); frame.style.cssText = 'width:360px;height:745px'; frame.src = '../' + path + '/index.html';
@@ -361,11 +361,18 @@ async function small() {
     const w = frame.contentWindow, $ = i => w.document.getElementById(i), M = w.level, run = (n, until = () => false) => { for (let i = 0; i < n && !until(); i++) { M.step(.05); if (i % 15 == 0) M.draw(); } };
     const at = (type, x, y) => $('c').dispatchEvent(new w.PointerEvent(type, { bubbles: true, pointerId: 7, clientX: x, clientY: y })), tap = (x, y) => { at('pointerdown', x, y); at('pointerup', x, y); };
     const space = () => $('c').dispatchEvent(new w.KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true }));
-    return { w, $, M, run, at, tap, space, won: () => M.s.mode == 'joy' };
+    const drag = (p, x, y) => { const px = p.x, py = p.y; at('pointerdown', px, py); at('pointermove', (px + x) / 2, (py + y) / 2); at('pointermove', x, y); at('pointerup', x, y); };
+    return { w, $, M, run, at, tap, space, drag, won: () => M.s.mode == 'joy' };
   };
   const answer = t => { for (let i = 0; i < 40 && !t.won(); i++) { const s = t.M.s; if (!s.busy && s.good >= 0) t.tap(s.spots[s.good].x, s.spots[s.good].y); t.run(4, t.won); } };
   const PLAY = {
     hide(t) { for (const s of [...t.M.s.spots]) t.tap(s.x, s.y - 40 * t.M.s.S); t.run(40, t.won); },
+    rainbow(t) { for (let k = 0; k < 900 && !t.won(); k++) { t.run(6); const c = t.M.s.clouds.sort((a, b) => b.z - a.z)[0]; if (c) t.tap(c.x, c.y); } },
+    dress(t) { for (const c of [...t.M.s.clothes].filter(c => t.M.s.need.includes(c.k))) t.drag(c, t.M.s.P0.x, t.M.s.P0.y - 100 * t.M.s.P0.s); },
+    tales(t) { for (let k = 0; k < 9 && t.M.s.mode == 'play'; k++) { t.run(2); t.$('next').click(); } },
+    puzzle(t) { for (const p of [...t.M.s.pieces]) t.drag(p, p.tx + 6, p.ty - 5); },
+    tidy(t) { for (const q of [...t.M.s.things]) { const b = t.M.s.boxes.find(b => b.kind == q.kind); t.drag(q, b.x, b.y); } for (const d of t.M.s.dirt) { t.at('pointerdown', d.x, d.y); for (let k = 0; k < 40 && d.left; k++) t.at('pointermove', d.x + (k % 2 ? 1 : -1) * d.r * .6, d.y); t.at('pointerup', d.x, d.y); } },
+    cards(t) { for (let i = 0; i < 90 && !t.won(); i++) { const s = t.M.s; if (!s.busy) t.tap(s.spots[s.good].x, s.spots[s.good].y); t.run(s.busy ? 5 : 1, t.won); } },
     nanny: answer, flower: answer, garland: answer,
     rocket(t) { for (let i = 0; i < 30 && !t.won(); i++) { const s = t.M.s, k = s.full ? s.spots.length - 1 : s.load[0] < s.want[0] ? 0 : 1; t.tap(s.spots[k].x, s.spots[k].y); t.run(s.full ? 60 : 10, t.won); } },
     wash(t) { for (let k = 0; k < 3; k++) for (const p of t.M.s.spots) { const s = t.M.s, x = s.X + p.x * s.S, y = s.Y + p.y * s.S; t.at('pointerdown', x, y); t.run(12); t.at('pointerup', x, y); } },
@@ -375,8 +382,8 @@ async function small() {
     paint(t) { for (let y = -140; y < 146; y += 9) for (let x = -146; x < 150; x += 9) { const s = t.M.s; if (s.fills.every(f => f != null)) break; const n = s.fills.filter(f => f != null).length % 8; if (s.color != n) t.tap(s.pots[n].x, s.pots[n].y); t.tap(s.X + x * s.S, s.Y + y * s.S); } t.run(60, t.won); },
     order(t) { for (let k = 0; k < 6 && !t.won(); k++) { const s = t.M.s, p = s.tiles[s.cards.indexOf(s.put)]; if (p) t.tap(p.x, p.y); t.run(12, t.won); } },
   };
-  for (const game in PLAY) {
-    let t = await page(game); const n = t.M.LEVELS.length; check(game + ': a new player sees only Play', t.$('pick').hidden && t.$('play').textContent == 'Грати' && /[а-яі]/.test(t.w.document.title));
+  for (const [turn, game] of Object.keys(PLAY).entries()) { if (turn % 2 != half) continue;
+    let t = await page(game); const n = t.M.LEVELS.length; t.M.draw(); check(game + ': a new player sees only Play', (t.M.LEVELS.draw ? t.$('pick').children.length == n && !t.$('pick').querySelector(':disabled') : t.$('pick').hidden) && t.$('play').textContent == 'Грати' && /[а-яі]/.test(t.w.document.title));
     const stuck = []; t.$('play').click();
     for (let i = 0; i < n; i++) { const card = t.$('card').open; t.$('ok').click(); PLAY[game](t); const joy = t.won(); t.run(80); if (!card || !joy || !t.$('card').open) { stuck.push([i, card, joy, t.M.s.mode]); break; } t.$('ok').click(); if (i == n - 1) await wait(120); }
     check(`${game}: all ${n} levels are played by finger`, !stuck.length && t.M.s.mode == 'title', stuck);
@@ -386,10 +393,25 @@ async function small() {
     t = await page(game, { 'veselka-lang': 'en' }); const bad = []; for (let i = 0; i < n; i++) { t.M.begin(i); if (/[а-яіїєґ]|undefined/i.test(t.$('card').innerText)) bad.push(i); if (t.M.LEVELS[i].end.length != 2) bad.push(i); } check(game + ': English has no Ukrainian left', !bad.length && !/[а-яіїєґ]/i.test(t.w.document.title + t.$('play').textContent), bad);
     t = await page(game, { 'veselka-limit': '15', 'veselka-played': JSON.stringify({ d: new Date().toDateString(), s: 900 }) }); t.$('play').click(); check(game + ': play time for today is over', t.M.s.mode == 'title' && t.$('card').open && /досить/.test(t.$('cp').textContent));
   }
+  if (!half) return;
   let t = await page('choir'); t.M.begin(0); t.$('ok').click();
   for (let k = 0; k < 2; k++) { t.run(300, () => t.M.s.phase == 'sing'); const s = t.M.s, f = s.frogs[(s.song[0] + 1) % 3]; t.tap(f.x, f.y - 45 * s.S); } check('choir: a mistake only repeats the song', t.M.s.phase == 'listen' && t.M.s.misses == 2 && t.M.s.part == 1, t.M.s);
   t = await page('stars'); t.M.begin(0); t.$('ok').click(); { const p = t.M.s.spot(2); t.tap(p.x, p.y); } check('stars: numbers go in order', t.M.s.n == 0);
   t = await page('order'); t.M.begin(0); t.$('ok').click(); { const s = t.M.s, p = s.tiles[s.cards.indexOf(3)]; t.tap(p.x, p.y); } check('order: a wrong card stays', t.M.s.put == 0 && t.M.s.misses == 1);
+  t = await page('cards'); { const bad = []; for (let k = 0; k < 51; k++) { t.M.begin(k % 17); t.$('ok').click(); for (let i = 0; i < 12 && t.M.s.phase == 'learn'; i++) t.space(); const s = t.M.s; if (s.phase != 'quiz' || new Set(s.four.map(c => c[0])).size != 4 || s.good < 0 || s.deck.length != (k % 17 == 16 ? 10 : 6)) bad.push([k % 17, s.phase, s.four.map(c => c[0])]); }
+    check('cards: four different pictures, one is right', !bad.length, bad);
+    const all = t.w.eval('Object.values(SETS)'), same = l => all.some(s => new Set(s.map(c => c[l])).size != s.length); check('cards: 132 cards, names in a topic differ', all.flat().length == 132 && !same(0) && !same(1) && all.flat().every(c => c[0] && c[1] && c[2]), all.flat().length);
+    t.M.begin(1); t.$('ok').click(); t.space(); const s0 = t.M.s; t.tap(s0.spots[0].x, s0.spots[0].y); check('cards: the back arrow turns back', t.M.s.n == 0 && t.M.s.phase == 'learn', t.M.s.n);
+    for (let i = 0; i < 8; i++) t.space(); const s = t.M.s, w = (s.good + 1) % 4; t.tap(s.spots[w].x, s.spots[w].y); t.run(20); check('cards: a wrong picture is named and the question stays', t.M.s.n == 0 && t.M.s.misses == 1 && t.M.s.mode == 'play' && /^Це .+ Де .+\?$/.test(t.$('live').textContent), t.$('live').textContent); }
+  t = await page('tales'); { const long = t.M.LEVELS.flatMap(l => l.pages.flatMap(p => [p[0], p[1]])).filter(s => !s || s.length > 185); check('tales: every page has a short text in both languages', !long.length && t.M.LEVELS.every(l => l.pages.length == 5), long);
+    t.M.begin(0); t.$('ok').click(); t.run(3); const a = t.M.s.words; t.$('next').click(); t.run(30); const b = t.M.s.words; t.$('prev').click(); t.run(30); check('tales: pages turn both ways', a && b && a != b && t.M.s.words == a && t.$('prev').disabled, [a, b]); }
+  t = await page('rainbow'); t.M.begin(0); t.$('ok').click(); { let wet = 0; for (let k = 0; k < 90; k++) { t.run(30); wet = Math.max(wet, t.M.s.wet); } const s = t.M.s; check('rainbow: nobody loses, a cloud only splashes and runs back', wet > 0 && s.mode == 'play' && s.clouds.length == 8 && s.won == 0, [wet, s.mode, s.clouds.length]);
+    t.M.begin(2); t.$('ok').click(); let u; for (let k = 0; k < 400 && !u; k++) { t.run(6); u = t.M.s.clouds.find(c => c.k == 'u'); const c = t.M.s.clouds.find(c => c.k != 'u'); if (c && !u) t.tap(c.x, c.y); } t.tap(u.x, u.y); check('rainbow: an umbrella takes the first hit', t.M.s.clouds.some(c => c.k == 'u' && c.hp == 1), u); }
+  t = await page('dress'); t.M.begin(0); t.$('ok').click(); { const c = t.M.s.clothes.find(c => !t.M.s.need.includes(c.k)); t.drag(c, t.M.s.P0.x, t.M.s.P0.y - 100 * t.M.s.P0.s); check('dress: summer things stay off in the snow, with a tip', !c.on && t.M.s.misses == 1 && /сніг/.test(t.$('live').textContent), t.$('live').textContent);
+    t.M.begin(7); t.$('ok').click(); for (const k of ['crown', 'cone']) t.drag(t.M.s.clothes.find(c => c.k == k), t.M.s.P0.x, t.M.s.P0.y - 100 * t.M.s.P0.s); check('dress: one thing in one place', t.M.s.worn.join() == 'cone', t.M.s.worn); }
+  t = await page('puzzle'); t.M.begin(4); t.$('ok').click(); { const p = t.M.s.pieces.find(p => !p.r && !p.c), q = t.M.s.pieces.find(q => q.r == 2 && q.c == 2); t.drag(p, q.tx, q.ty); const no = !p.done && t.M.s.misses == 1; t.run(60); check('puzzle: a wrong piece goes back to the box', no && Math.hypot(p.x - p.hx, p.y - p.hy) < 2, [p.x, p.hx]);
+    const L = t.M.LEVELS, odd = []; for (let i = 0; i < L.length; i++) { t.M.begin(i); t.$('card').close(); const s = t.M.s.pieces, at = (r, c) => s.find(p => p.r == r && p.c == c); if (s.length != L[i].r * L[i].c) odd.push(i); for (const p of s) { const e = at(p.r, p.c + 1), d = at(p.r + 1, p.c); if ((e ? p.edge[1] + e.edge[3] : p.edge[1]) || (d ? p.edge[2] + d.edge[0] : p.edge[2])) odd.push([i, p.r, p.c]); } } check('puzzle: the edges of neighbours match', !odd.length, odd); }
+  t = await page('tidy'); t.M.begin(0); t.$('ok').click(); { const q = t.M.s.things[0], b = t.M.s.boxes.find(b => b.kind != q.kind); t.drag(q, b.x, b.y); check('tidy: a thing in a wrong place comes back with a tip', !q.in && t.M.s.misses == 1 && /^Це /.test(t.$('live').textContent), t.$('live').textContent); }
   t = await page('hide'); t.M.begin(0); t.$('ok').click(); { const s = t.M.s.spots.find(s => !s.who); t.tap(s.x, s.y - 40 * t.M.s.S); } check('hide: an empty place is not a loss', t.M.s.found == 0 && t.M.s.misses == 1 && t.M.s.mode == 'play');
   for (const [g, key] of [['nanny', 'need'], ['flower', 'round'], ['garland', 'put']]) { t = await page(g); t.M.begin(0); t.$('ok').click(); const s = t.M.s, p = s.spots[(s.good + 1) % s.spots.length]; t.tap(p.x, p.y); t.run(20); check(g + ': a wrong answer only repeats the question', t.M.s[key] == 0 && t.M.s.misses == 1 && t.M.s.mode == 'play', t.M.s); }
   t = await page('flower'); { const bad = []; for (let k = 0; k < 40; k++) { const i = k % 7; t.M.begin(i); t.$('card').close(); const o = t.M.s.opts.map(f => f.join()); if (new Set(o).size != o.length || o.length != t.M.LEVELS[i].n || t.M.s.good < 0) bad.push([i, o]); } check('flower: exactly one flower matches', !bad.length, bad); }
@@ -450,7 +472,14 @@ async function garage() {
 
   const cards = () => [...t.w.document.querySelectorAll('[data-game]')];
   t = await page('index.html', { 'veselka-stars': '[3,2]', zoryk: '{"done":[0,1,2]}', garage: '{oops' }); check('all games: every game with its progress', cards().map(a => a.querySelector('i').textContent).join('|') == 'Пройдено 3 з 8' + '|'.repeat(cards().length - 1) && cards().every(a => a.querySelector('b').textContent), cards().map(a => a.innerText));
-  const dead = []; for (const a of cards()) { const r = await fetch(a.href); if (!r.ok || !/<canvas/.test(await r.text())) dead.push(a.href); } check('all games: every card opens a game', cards().length == 13 && !dead.length, dead);
+  { const sw = await (await fetch('../sw.js')).text(), m = await (await fetch('../manifest.webmanifest')).json(), root = new URL('../', location), lost = [...cards()].filter(a => !sw.includes(`'${a.dataset.game}/'`)).map(a => a.href);
+    for (const f of [...m.icons, ...m.screenshots, ...m.shortcuts].map(o => o.src || o.url)) if (!(await fetch(new URL(f, root))).ok) lost.push(f); check('app: every game works offline, the manifest is complete', !lost.length, lost);
+    const kept = sw.match(/'[^' ]+'/g).map(s => s.slice(1, -1)), out = []; // published pages may load only what sw.js keeps
+    for (const p of ['', ...cards().map(a => a.dataset.game + '/')]) { const s = await (await fetch('../' + p)).text();
+      for (const [, u] of s.matchAll(/(?:<(?:script|img|source|audio)[^>]* src="|<link rel="(?:stylesheet|preload|manifest)"[^>]* href="|url\(["']?)(?!data:|#)([^"')]+)/g)) { const f = new URL(u, new URL(p, root)).href; if (!f.startsWith(root.href) || !kept.includes(f.slice(root.href.length))) out.push(p + ' ' + u); } }
+    check('offline: no page needs a file that is not kept on the phone', !out.length, out);
+    const ev = new t.w.Event('beforeinstallprompt', { cancelable: true }); let asked = 0; ev.prompt = async () => { asked++; }; const hid = t.$('app').hidden; t.w.dispatchEvent(ev); const seen = !t.$('app').hidden; t.$('app').click(); await wait(30); check('app: install button works once and only after an offer', hid && ev.defaultPrevented && seen && asked == 1 && t.$('app').hidden, [hid, seen, asked]); }
+  const dead = []; for (const a of cards()) { const r = await fetch(a.href); if (!r.ok || !/<canvas/.test(await r.text())) dead.push(a.href); } check('all games: every card opens a game', cards().length == 19 && !dead.length, dead);
   t = await page('index.html', { 'veselka-lang': 'en' }); check('all games: English is complete', !/[а-яіїєґ]/i.test(t.w.document.body.innerText), t.w.document.body.innerText);
   // settings for parents on the main page
   t = await page('index.html', { 'veselka-learn': '{"num2":-1,"num3":2}', 'veselka-played': JSON.stringify({ d: new Date().toDateString(), s: 130 }) });
@@ -466,13 +495,13 @@ async function garage() {
   t = await page('garage/index.html', {}, true); check('parents: the games follow the settings', t.$('play').textContent == 'Play' && t.$('snd').getAttribute('aria-pressed') == 'false');
   t = await page('index.html');
   check('all games: the letters come with the game', (await t.w.document.fonts.load('16px "Shantell Sans"', 'Гg')).length > 0);
-  for (const p of ['', 'zoryk/', 'garage/', 'wash/', 'choir/', 'stars/', 'umbrella/', 'paint/', 'order/', 'hide/', 'nanny/', 'flower/', 'rocket/', 'garland/', 'manifest.webmanifest']) { const s = await (await fetch('../' + p)).text(); check('hidden game is not shown on /' + p, !/href="[^"]*kitty|<title>Киця|"name": "Киця|kitty-192/.test(s)); }
+  for (const p of ['', 'zoryk/', 'garage/', 'wash/', 'choir/', 'stars/', 'umbrella/', 'paint/', 'order/', 'hide/', 'nanny/', 'flower/', 'rocket/', 'garland/', 'cards/', 'puzzle/', 'tidy/', 'tales/', 'dress/', 'rainbow/', 'manifest.webmanifest']) { const s = await (await fetch('../' + p)).text(); check('hidden game is not shown on /' + p, !/href="[^"]*kitty|<title>Киця|"name": "Киця|kitty-192/.test(s)); }
   for (const p of ['kitty.html', 'garage/index.html']) { t = await page(p); check('all games: opens from ' + p, new URL(t.$('hub').href).pathname == '/'); }
 }
 
 (async () => {
   if (!['localhost', '127.0.0.1'].includes(location.hostname)) return log.textContent = 'These tests clear saved progress, so they only run on a local server.';
-  try { for (const [i, part] of [[levels, extras], [family, walk, second, digger, garage], [small]].entries()) if (!location.hash || location.hash == '#' + (i + 1)) for (const f of part) await f(); } catch (e) { failed++; log.textContent += 'FAIL ' + e.stack + '\n'; }
+  try { for (const [i, part] of [[levels, extras], [family, walk, second, digger, garage], [() => small(0)], [() => small(1)]].entries()) if (!location.hash || location.hash == '#' + (i + 1)) for (const f of part) await f(); } catch (e) { failed++; log.textContent += 'FAIL ' + e.stack + '\n'; }
   localStorage.clear(); frame?.remove();
   log.textContent += failed ? `RESULT: ${failed} FAILED` : 'RESULT: ALL PASSED';
 })();

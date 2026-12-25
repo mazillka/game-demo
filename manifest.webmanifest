@@ -1,17 +1,119 @@
 {
   "name": "Ігри для дітей",
   "short_name": "Ігри",
-  "description": "Копай ходи із Зориком і складай машинки з Гайкою",
+  "description": "Ігри для дітей українською: картки, розмальовки, лічба, літери, хованки. Без реклами й без інтернету",
   "lang": "uk",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
-  "background_color": "#8fd3ff",
-  "theme_color": "#8fd3ff",
+  "background_color": "#cfe8ff",
+  "theme_color": "#cfe8ff",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "any",
+  "categories": [
+    "games",
+    "kids",
+    "education"
+  ],
+  "shortcuts": [
+    {
+      "name": "Картки",
+      "url": "cards/",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Зорик-копач",
+      "url": "zoryk/",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Гараж Гайки",
+      "url": "garage/",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "shots/1.webp",
+      "sizes": "540x1170",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Усі ігри"
+    },
+    {
+      "src": "shots/9.webp",
+      "sizes": "540x1170",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Веселкові рятівники"
+    },
+    {
+      "src": "shots/5.webp",
+      "sizes": "540x1170",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Казки Зорика"
+    },
+    {
+      "src": "shots/6.webp",
+      "sizes": "540x1170",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Одягни звірят"
+    },
+    {
+      "src": "shots/2.webp",
+      "sizes": "540x1170",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Картки"
+    },
+    {
+      "src": "shots/7.webp",
+      "sizes": "540x1170",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Пазл"
+    }
   ]
 }
