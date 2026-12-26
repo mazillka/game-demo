@@ -216,7 +216,7 @@ function tap(i) {
     misses++;
     slips++;
     mouth[i] = 0.5;
-    tone(170, 0.25, 'triangle', 0.1, 130);
+    nope();
     tell(tr('Ква? Послухай ще раз.', 'Croak? Listen again.'));
     return listen(1.1);
   }

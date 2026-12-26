@@ -206,7 +206,7 @@ function choose(i) {
   misses++;
   slips++;
   counting = 0;
-  tone(230, 0.15, 'sine', 0.07, 180);
+  nope();
   const t = Array.from({ length: total() }, (_, j) => num(j + 1)[0].toUpperCase() + num(j + 1).slice(1) + '.').join(' ');
   tell(t);
   say(t);

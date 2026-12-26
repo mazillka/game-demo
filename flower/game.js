@@ -203,7 +203,7 @@ function pick(i) {
     misses++;
     slips++;
     shake = { i, t: 0.5 };
-    tone(230, 0.18, 'sine', 0.08, 180);
+    nope();
     return tell(tr('Схожа, але не така.', 'Similar, but not the same.'));
   }
   misses = 0;

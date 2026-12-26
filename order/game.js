@@ -331,7 +331,7 @@ function pick(j) {
     misses++;
     slips++;
     shake = { j, t: 0.5 };
-    tone(220, 0.18, 'sine', 0.08, 180);
+    nope();
     tell(tr('Це буде пізніше.', 'That comes later.'));
     return;
   }

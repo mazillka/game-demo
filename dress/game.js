@@ -364,7 +364,7 @@ dragging(
     misses++;
     slips++;
     no = 1;
-    tone(230, 0.18, 'sine', 0.08, 180);
+    nope();
     const s = tr(...lvl().tip);
     tell(s);
     say(s);

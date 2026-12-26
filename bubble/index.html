@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<title>Тихі бульбашки</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#cfe8ff">
+<meta name="description" content="Гра без завдань: лопай бульбашки, малюй вогниками й пальцем на піску. Безкоштовно для дітей.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Тихі бульбашки">
+<meta property="og:description" content="Гра без завдань: лопай бульбашки, малюй вогниками й пальцем на піску. Безкоштовно для дітей.">
+<meta property="og:url" content="https://mazillka.github.io/kids-games/bubble/">
+<meta property="og:image" content="https://mazillka.github.io/kids-games/shots/og/bubble.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preload" href="../font-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  #name { position: fixed; inset: auto 0 calc(96px + var(--sb)); margin: 0; font-size: 20px; text-align: center; pointer-events: none; opacity: 0; }
+  #hub, #snd { position: fixed; }
+  #toys { position: fixed; inset: auto 0 calc(14px + var(--sb)); display: flex; justify-content: center; gap: 16px; }
+  #toys button { width: 72px; height: 72px; padding: 6px; border-radius: 50%; }
+  #toys canvas { display: block; width: 100%; }
+  #toys [aria-pressed='true'] { box-shadow: 0 0 0 5px var(--go); }
+</style>
+</head><body>
+<canvas id="c" tabindex="0"></canvas>
+<button id="home" hidden></button><button id="snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path id="wave" d="M16 9q2 3 0 6M19 6q4 6 0 12"/></svg></button>
+<a id="hub" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#ff6f91"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#ffc62b"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#58b56c"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#6fb6ff"/></svg></a>
+<h1 id="name"></h1>
+<div id="toys"></div>
+<div id="title" hidden><button id="play"></button><div id="pick"></div></div>
+<dialog id="card" aria-labelledby="ct"><canvas id="pic" width="300" height="200" aria-hidden="true"></canvas><h2 id="ct"></h2><p id="cp"></p><button class="go" id="ok"></button><button id="alt"></button></dialog>
+<dialog id="oops" aria-labelledby="ot"><h2 id="ot"></h2><p id="op"></p><button class="go" id="ob"></button></dialog>
+<script src="../js/crash.js"></script>
+<script src="../shared/common.js"></script>
+<script src="../shared/learn.js"></script>
+<script src="../shared/looks.js"></script>
+<script src="../shared/base.js"></script>
+<script src="game.js"></script>
+</body></html>

@@ -436,3 +436,20 @@ button:disabled {
     transform: scale(1.06);
   }
 }
+
+/* спокійний режим із налаштувань */
+.quiet * {
+  animation: none !important;
+  transition: none !important;
+}
+#alt:empty {
+  display: none;
+}
+/* скоро час відпочити */
+#soon {
+  position: fixed;
+  top: calc(16px + var(--st));
+  right: calc(70px + var(--sr));
+  font: 28px/1 sans-serif;
+  pointer-events: none;
+}

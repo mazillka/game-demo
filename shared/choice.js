@@ -59,7 +59,7 @@ function yes(x, y) {
 function no(taken) {
   misses++;
   slips++;
-  tone(230, 0.15, 'sine', 0.07, 180);
+  nope();
   const t = [taken, tr(...(Q.again ?? Q.say))].filter(Boolean).join(' ');
   tell(t);
   say(t, true);

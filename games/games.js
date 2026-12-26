@@ -29,6 +29,7 @@ const ABOUT = {
   fishing: ['Лови рибок, яких просить ведмедик', 'Catch the fish that Bear asks for'],
   clock: ['Дізнайся, коли що буває, і постав годинник', 'Learn when things happen and set the clock'],
   ears: ['Слухай: хто це каже й де гучніше?', 'Listen: who says that, and which is louder?'],
+  bubble: ['Без завдань: бульбашки, вогники й пісок', 'No tasks: bubbles, lights and sand'],
 };
 document.documentElement.lang = tr('uk', 'en');
 document.title = document.querySelector('h1').textContent = tr('Усі ігри', 'All games');
@@ -90,6 +91,39 @@ $('music').onclick = () => {
   keep('veselka-music', +music);
   musicText();
 };
+/* ---------- спокій і підказки в картинках: для кожної дитини свої ---------- */
+let talks = read('veselka-talk') == '1'; // чи стоять картки для розмови на головній сторінці
+const calmText = () => {
+  $('calmb').textContent = tr(`Спокійний режим: ${quiet ? 'так' : 'ні'}`, `Calm mode: ${quiet ? 'on' : 'off'}`);
+  $('remindb').textContent = tr(
+    `Нагадувати, коли думає: ${remind ? 'так' : 'ні'}`,
+    `Hints while thinking: ${remind ? 'on' : 'off'}`,
+  );
+  $('talkb').textContent = tr(`Картки «Хочу, досить»: ${talks ? 'так' : 'ні'}`, `“I want, stop” cards: ${talks ? 'on' : 'off'}`);
+  $('talkl').hidden = !talks;
+};
+$('calmb').onclick = () => {
+  quiet = !quiet;
+  keep('veselka-calm', +quiet);
+  quietly();
+  calmText();
+};
+$('remindb').onclick = () => {
+  remind = !remind;
+  keep('veselka-remind', +remind);
+  calmText();
+};
+$('talkb').onclick = () => {
+  talks = !talks;
+  keep('veselka-talk', +talks);
+  calmText();
+};
+$('planb').textContent = tr('Скласти план у картинках', 'Make a picture plan');
+$('planb').onclick = () => (location.href = 'plan/#edit');
+$('planl').hidden = !json('veselka-plan')?.do?.length;
+$('planl').querySelector('b').textContent = tr('Мій план', 'My plan');
+$('talkl').querySelector('b').textContent = tr('Сказати', 'Tell');
+calmText();
 $('gear').setAttribute('aria-label', tr('Налаштування для батьків', 'Settings for parents'));
 $('st').textContent = tr('Для батьків', 'For parents');
 $('sx').textContent = tr('Готово', 'Done');
@@ -385,9 +419,11 @@ $('app').onclick = async () => {
   ['Звук і голос', 'Sound and voice'],
   ['Телефон і телевізор', 'Phone and TV'],
   ['Про ігри', 'About the games'],
+  ['Спокій і підказки', 'Calm and visual help'],
 ].forEach((t, i) => ($('set').querySelectorAll('summary')[i].textContent = tr(...t)));
 grownUps(() => {
-  for (const f of [kidText, voiceText, report, limitText, soundText, musicText, aloudText, recText, fileText, appText]) f();
+  for (const f of [kidText, voiceText, report, limitText, soundText, musicText, calmText, aloudText, recText, fileText, appText])
+    f();
   $('fs').textContent = $('ups').textContent = '';
   $('set').showModal();
 });

@@ -37,6 +37,9 @@ const PAGES = [
     'clock/',
     'ears/',
     'print/',
+    'bubble/',
+    'plan/',
+    'talk/',
   ].map((p) => HOME + p),
 ];
 

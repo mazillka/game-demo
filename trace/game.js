@@ -164,7 +164,7 @@ function follow(x, y) {
   const away = Math.hypot(X(pts[pos]) - x, Y(pts[pos]) - y) > slack() * 1.7;
   if (away && !lost) {
     slips++;
-    tone(260, 0.12, 'sine', 0.05, 210);
+    nope();
     tell(tr('Повернися на доріжку.', 'Come back to the path.'));
   }
   lost = away;

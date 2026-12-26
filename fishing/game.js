@@ -211,7 +211,7 @@ function reached(f) {
   slips++;
   f.shake = 0.6;
   f.v = -f.v * 1.6; // злякалася й попливла геть
-  tone(230, 0.15, 'sine', 0.07, 180);
+  nope();
   const t = tr('Ця хай пливе далі. ', 'Let this one swim on. ') + request(want());
   tell(t);
   say(t);

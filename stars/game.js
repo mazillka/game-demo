@@ -361,7 +361,7 @@ cv.addEventListener('pointerdown', (e) => {
   const wrong = LEVELS[lv].pts.findIndex((_, i) => i > n && Math.hypot(spot(i).x - e.clientX, spot(i).y - e.clientY) < 22 * S);
   put(e);
   if (wrong < 0) return;
-  tone(260, 0.2, 'sine', 0.07, 210);
+  nope();
   const t = tr(`Спочатку ${n + 1}`, `First ${n + 1}`);
   tell(t);
   say(t);

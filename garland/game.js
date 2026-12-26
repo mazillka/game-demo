@@ -181,7 +181,7 @@ function pick(i) {
     misses++;
     slips++;
     shake = { i, t: 0.5 };
-    tone(230, 0.18, 'sine', 0.08, 180);
+    nope();
     return tell(tr('Подивись на початок гірлянди.', 'Look at the start of the garland.'));
   }
   misses = 0;

@@ -117,7 +117,7 @@ function step(dt) {
   confetti(dt);
   if (mode == 'play') {
     tick(dt);
-    idle += save.skill < 0 ? dt * 1.6 : dt; // кому важко, тому рука підкаже раніше
+    if (remind) idle += save.skill < 0 ? dt * 1.6 : dt; // кому важко, тому рука підкаже раніше
     play(dt);
   }
   if (mode == 'joy') {

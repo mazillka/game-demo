@@ -49,6 +49,19 @@ function rows(s, from, size, step) {
     for (let x = 90 + w / 2; x + w / 2 <= 1150; x += w) hollow(s, x, y, size);
   }
 }
+// вісім карток, щоб вирізати
+const deck = (s) =>
+  s.forEach((c, i) => {
+    const x = 60 + (i % 2) * 560,
+      y = 57 + ((i / 2) | 0) * 410;
+    g.setLineDash([14, 12]);
+    g.lineWidth = 3;
+    g.strokeStyle = '#9aa3b5';
+    g.strokeRect(x, y, 560, 410);
+    g.setLineDash([]);
+    at(x + 280, y + 165, 2.7, c[2]);
+    text(big(called(c)), x + 280, y + 370, 48);
+  });
 const KINDS = {
   colour: {
     name: ['Розмальовки', 'Colouring'],
@@ -92,18 +105,12 @@ const KINDS = {
     pages: things.map(
       ([, s]) =>
         () =>
-          s.slice(0, 8).forEach((c, i) => {
-            const x = 60 + (i % 2) * 560,
-              y = 57 + ((i / 2) | 0) * 410;
-            g.setLineDash([14, 12]);
-            g.lineWidth = 3;
-            g.strokeStyle = '#9aa3b5';
-            g.strokeRect(x, y, 560, 410);
-            g.setLineDash([]);
-            at(x + 280, y + 165, 2.7, c[2]);
-            text(big(called(c)), x + 280, y + 370, 48);
-          }),
+          deck(s.slice(0, 8)),
     ),
+  },
+  asks: {
+    name: ['План і прохання', 'Plan and requests'],
+    pages: [ASKS, Object.values(DOINGS)].flatMap((s) => parts(s, 8)).map((s) => () => deck(s)),
   },
 };
 let kind = 'colour',

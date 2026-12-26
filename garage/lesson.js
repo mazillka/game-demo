@@ -55,7 +55,7 @@ function tapLoad(e) {
   if (e.clientY < FLOOR - 210 * Z) return ask();
   if (kind != 'cnt' || !cargo.length || Math.abs(e.clientX - b.x) > 110 * Z || Math.abs(e.clientY - b.y) > 90 * Z) return;
   cargo.pop();
-  tone(280, 0.15, 'sine', 0.1, 220);
+  nope();
   tell(String(cargo.length));
 }
 function counted() {

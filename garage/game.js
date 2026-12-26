@@ -64,7 +64,7 @@ function drop(p) {
   if (kind) return loadUp(p);
   const s = freeSlots(p.k).find((s) => Math.hypot(spotOf(s).x - p.x, spotOf(s).y - p.y) < 62 * Z + 14);
   if (s) return fit(p, s);
-  if (Math.hypot(p.x - p.hx, p.y - p.hy) > 40) tone(260, 0.16, 'sine', 0.06, 220);
+  if (Math.hypot(p.x - p.hx, p.y - p.hy) > 40) nope();
 }
 function fit(p, s) {
   p.slot = s;
@@ -150,7 +150,7 @@ function step(dt) {
   confetti(dt);
   if (mode == 'build' || mode == 'load') {
     tick(dt);
-    idle += dt;
+    if (remind) idle += dt;
     for (const p of parts) {
       if (p == held) continue;
       const to = p.slot ? spotOf(p.slot) : { x: p.hx, y: p.hy },
@@ -161,7 +161,7 @@ function step(dt) {
   }
   if (mode == 'drive') {
     tick(dt);
-    idle += dt;
+    if (remind) idle += dt;
     road += dt * 260;
     if (up) {
       hop += dt / 0.8;

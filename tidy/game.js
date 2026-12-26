@@ -273,7 +273,7 @@ dragging(
     if (b.kind == t.kind) return store(t);
     misses++;
     slips++;
-    tone(230, 0.18, 'sine', 0.08, 180);
+    nope();
     const s = tr(...HOME4[t.kind].tip);
     tell(s);
     say(s);

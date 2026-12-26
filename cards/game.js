@@ -246,7 +246,7 @@ function choose(i) {
     slips++;
     gone.push(i);
     shake = { i, t: 0.5 };
-    tone(230, 0.18, 'sine', 0.08, 180);
+    nope();
     // помилка теж учить: називаємо, що на картці
     const t = tr(`Це ${full(four[i])}. ${question()}`, `This is ${full(four[i])}. ${question()}`);
     tell(t);

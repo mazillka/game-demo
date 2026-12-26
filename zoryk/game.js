@@ -561,7 +561,7 @@ function step(dt) {
   }
   if (mode == 'dig') {
     tick(dt);
-    idle += dt;
+    if (remind) idle += dt;
     if (me.t < 1) {
       me.t += dt / me.d;
       if (me.t >= 1) {

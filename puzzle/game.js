@@ -401,7 +401,7 @@ dragging(
     if (p.x > bx && p.x < bx + B && p.y > by && p.y < by + B) {
       misses++;
       slips++;
-      tone(230, 0.15, 'sine', 0.07, 180);
+      nope();
       tell(tr('Сюди не підходить.', 'It does not fit here.'));
     }
   },

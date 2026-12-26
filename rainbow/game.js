@@ -296,7 +296,7 @@ function play(dt) {
         c.back = true;
         wet = 1.2;
         row = 0;
-        tone(260, 0.3, 'sine', 0.07, 160);
+        nope();
         tell(tr('Кап-кап! Хмаринка побризкала й утекла.', 'Drip drop! The cloud splashed and ran away.'));
       }
     }

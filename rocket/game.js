@@ -136,7 +136,7 @@ function add(k) {
     misses++;
     slips++;
     puffs = 0.8;
-    tone(200, 0.25, 'sine', 0.09, 140);
+    nope();
     const t = tr(`Досить! Треба ${want()[k]}.`, `Enough! It needs ${want()[k]}.`);
     tell(t);
     return say(t);

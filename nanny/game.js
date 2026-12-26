@@ -239,7 +239,7 @@ function pick(i) {
     misses++;
     slips++;
     shake = { i, t: 0.5 };
-    tone(230, 0.18, 'sine', 0.08, 180);
+    nope();
     tell(tr(...now()[2]));
     return say(tr(...now()[2]));
   }

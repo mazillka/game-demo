@@ -157,7 +157,7 @@ function fits(t, s) {
 function wrong(t) {
   misses++;
   slips++;
-  tone(230, 0.15, 'sine', 0.07, 180);
+  nope();
   tell(tr(`Літера ${t.ch} не сюди.`, `Letter ${t.ch} does not go here.`));
 }
 function play(dt) {

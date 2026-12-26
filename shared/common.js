@@ -34,6 +34,12 @@ const json = (k) => {
 
 kid = Math.max(0, Math.min(kidCount() - 1, read('veselka-kid') | 0));
 
+/* ---------- спокій: дітям, яким забагато руху, звуків чи нагадувань; для кожної дитини своє ---------- */
+let quiet = read('veselka-calm') == '1', // без конфеті, гойдання та звуку помилки, усе вдвічі тихіше
+  remind = read('veselka-remind') != '0'; // чи підказувати, коли дитина просто думає
+const quietly = () => document.documentElement.classList.toggle('quiet', quiet);
+quietly();
+
 /* ---------- з «Кицею Веселкою» спільні: мова, звук, читання вголос, час гри на день ---------- */
 const eng = read('veselka-lang') == 'en',
   tr = (uk, en) => (eng ? en : uk);
@@ -58,13 +64,15 @@ function tone(f, t = 0.14, type = 'triangle', v = 0.1, to = f, when = 0) {
     o.type = type;
     o.frequency.setValueAtTime(f, n);
     o.frequency.exponentialRampToValueAtTime(to, n + t);
-    a.gain.setValueAtTime(v, n);
+    a.gain.setValueAtTime(quiet ? v / 2 : v, n);
     a.gain.exponentialRampToValueAtTime(0.001, n + t);
     o.connect(a).connect(AC.destination);
     o.start(n);
     o.stop(n + t);
   } catch {}
 }
+// взято не те
+const nope = () => quiet || tone(230, 0.16, 'sine', 0.08, 180);
 const tune = (a, d = 0.12) => a.forEach((f, i) => tone(f, 0.3, 'sine', 0.13, f, i * d));
 const hush = () => {
   sayNo++;
@@ -91,7 +99,7 @@ const voice = () =>
 /* Записані голоси: voice/<ім'я>/<частина>.bin. Кожна гра має свою частину; shared — спільні фрази, names — назви карток. Гра
    одразу бере лише свої частини, решта завантажується тихо, щоб усе звучало й без інтернету. На початку файлу чотири байти
    довжини, далі { речення: [звідки, скільки] } і самі mp3. */
-const VOICE = '?7'; // після перезапису голосів збільшити
+const VOICE = '?8'; // після перезапису голосів збільшити
 let who = read('veselka-voice') || 'siren', // siren, boyd або phone: голос самого телефона
   pack = null, // { речення: звук }
   jobs = [], // завантаження, що тривають, одне за одним
@@ -135,7 +143,13 @@ function moreVoice(...parts) {
 function startVoice() {
   const here = location.pathname.split('/').at(-2);
   pack = null;
-  moreVoice(...['shared', STAGES[here] && here, /cards|ark|album|sorter|words|ears/.test(here) && 'names'].filter(Boolean));
+  moreVoice(
+    ...[
+      'shared',
+      (STAGES[here] || /plan|talk|bubble/.test(here)) && here,
+      /cards|ark|album|sorter|words|ears/.test(here) && 'names',
+    ].filter(Boolean),
+  );
   if (here == 'cards') moreVoice('quiz');
   if (here == 'words') moreVoice('letters');
   return jobs.at(-1);
@@ -232,10 +246,15 @@ document.addEventListener('visibilitychange', () => document.hidden || spread())
 
 const asleep = () => limit > 0 && played.d == today() && played.s >= limit * 60;
 function tick(dt) {
-  const o = played.s;
+  const o = played.s,
+    left = limit * 60 - 120;
   if (played.d != today()) played = { d: today(), s: 0 };
   played.s += dt;
   if (((o / 5) | 0) != ((played.s / 5) | 0)) keep('veselka-played', JSON.stringify(played));
+  // гра не обривається раптово: за дві хвилини кажемо й ставимо пісочний годинник
+  if (!limit || played.s < left || $('soon')) return;
+  document.body.insertAdjacentHTML('beforeend', '<i id="soon" aria-hidden="true">⏳</i>');
+  say(tr('Ще дві хвилини гри, а потім відпочинок.', 'Two more minutes of play, and then a rest.'));
 }
 
 // як літеру називають уголос: саме «В» голос прочитав би, як прийменник
@@ -307,6 +326,7 @@ const TITLES = {
   fishing: ['Риболовля', 'Gone Fishing'],
   clock: ['День Бульки', 'Bubbles’ Day'],
   ears: ['Вушка на маківці', 'Listening Ears'],
+  bubble: ['Тихі бульбашки', 'Quiet Bubbles'], // рівнів тут немає, тож і наліпок теж
 };
 const passed = (k) => new Set([].concat(json(k)?.done ?? []).filter((i) => Number.isInteger(i) && i >= 0 && i < STAGES[k])).size,
   STICKERS = Object.values(STAGES).reduce((a, b) => a + b),

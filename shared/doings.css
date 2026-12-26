@@ -1,0 +1,106 @@
+/* Сторінки з картками справ і прохань: plan/ і talk/ */
+html,
+body {
+  position: static;
+  height: auto;
+  min-height: 100%;
+  overflow: auto;
+  touch-action: pan-y;
+  background: #e3f1e6;
+}
+main {
+  max-width: 760px;
+  margin: auto;
+  padding: calc(16px + var(--st)) 10px calc(20px + var(--sb));
+  text-align: center;
+}
+h1 {
+  min-height: 48px;
+  margin: 0 60px 12px;
+  font-size: min(34px, 9vw);
+}
+#hub,
+#snd {
+  position: absolute;
+}
+#all,
+#steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(108px, 27vw), 1fr));
+  gap: 10px;
+}
+#steps {
+  grid-template-columns: repeat(2, minmax(0, 200px));
+  justify-content: center;
+}
+@media (orientation: landscape) {
+  #steps {
+    grid-template-columns: repeat(4, minmax(0, 200px));
+  }
+}
+#all button,
+#steps button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  min-width: 0;
+  padding: 8px 4px 10px;
+  border-radius: 20px;
+  font-size: min(17px, 4.2vw);
+  line-height: 1.2;
+}
+#steps button {
+  font-size: 20px;
+}
+#all canvas,
+#steps canvas {
+  width: 100%;
+  max-width: 150px;
+}
+#steps .now,
+#all .now {
+  box-shadow: 0 0 0 5px var(--go);
+}
+#steps .done {
+  opacity: 0.5;
+}
+#steps .done::after {
+  content: '✓';
+  position: absolute;
+  top: 0;
+  right: 10px;
+  color: #1f7a3d;
+  font-size: 52px;
+  line-height: 1.1;
+}
+#say {
+  margin: 14px 0;
+  font-size: 22px;
+}
+body:not(.edit) .edits {
+  display: none !important;
+}
+@page {
+  size: A4;
+  margin: 12mm;
+}
+@media print {
+  html,
+  body {
+    background: #fff;
+  }
+  #hub,
+  #snd,
+  #say,
+  .edits {
+    display: none !important;
+  }
+  #steps {
+    grid-template-columns: 1fr 1fr;
+  }
+  #steps button {
+    border: 2px dashed #9aa3b5;
+    box-shadow: none;
+  }
+}

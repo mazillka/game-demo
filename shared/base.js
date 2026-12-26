@@ -1,12 +1,13 @@
 /* Спільне для всіх ігор, крім «Киці Веселки». Кожна гра сама має функції home(), step(dt), draw() і resize(). */
 const cv = $('c'),
   TAU = Math.PI * 2,
-  calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  calm = quiet || matchMedia('(prefers-reduced-motion:reduce)').matches;
 let g = cv.getContext('2d', { alpha: false }),
   bits = []; // папірці, що розлітаються
 /* ---------- малювання: паперова аплікація ---------- */
 let W, H, C, DPR; // C: одиниця розміру, від неї рахують усе інше
 function burst(x, y, n, colors) {
+  if (quiet) return;
   for (let i = 0; i < (calm ? n >> 2 : n); i++) {
     const a = Math.random() * TAU,
       v = C * (1 + Math.random() * 3);
