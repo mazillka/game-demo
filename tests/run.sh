@@ -16,12 +16,11 @@ trap 'kill $server; rm -rf "$profile" "$site"' EXIT
 curl -s --retry 20 --retry-connrefused --retry-delay 1 -o /dev/null http://127.0.0.1:8124/
 # five parts at the same time, each in its own browser; its clock runs ahead while a page waits for a file, so the real limit is timeout
 part() { timeout 420 "$CHROME" --headless=new --no-first-run --user-data-dir="$profile/$1" --window-size=800,900 --virtual-time-budget=1000000000 --dump-dom "http://127.0.0.1:8124/tests/test.html#$1" 2>/dev/null | sed -n '/<pre/,/<\/pre>/p' > "$profile/$1.txt"; }
-part 1 & a=$!
-part 2 & b=$!
-part 3 & c=$!
-part 4 & d=$!
-part 5 & wait $a $b $c $d $!
-out=$(cat "$profile"/[12345].txt)
+parts=${*:-1 2 3 4 5} # bash tests/run.sh 4 repeats only the fourth
+jobs=
+for i in $parts; do part "$i" & jobs="$jobs $!"; done
+wait $jobs
+out=$(for i in $parts; do cat "$profile/$i.txt"; done)
 grep -v '^RESULT' <<<"$out"
-for i in 1 2 3 4 5; do [ -s "$profile/$i.txt" ] || echo "FAIL part $i did not finish in 7 minutes"; done
-[ "$(grep -c 'RESULT: ALL PASSED' <<<"$out")" = 5 ] && echo "RESULT: ALL PASSED" || { echo "RESULT: FAILED"; exit 1; }
+for i in $parts; do [ -s "$profile/$i.txt" ] || echo "FAIL part $i did not finish in 7 minutes"; done
+[ "$(grep -c 'RESULT: ALL PASSED' <<<"$out")" = $(wc -w <<<"$parts") ] && echo "RESULT: ALL PASSED" || { echo "RESULT: FAILED"; exit 1; }

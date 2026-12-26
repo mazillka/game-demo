@@ -33,7 +33,7 @@ Free browser games for young children (about 3 to 8), played mostly on phones. L
 | `shared/choice.js` | a question with answers below, four in a level; `clock/` and `ears/` only supply `deal(level)` |
 | `shared/pics.js` | 132 named pictures by topic (`SETS`): cards, jigsaw, tidy room |
 | `shared/mole.js` | Zoryk and his friends, for the digging game and the tales |
-| `shared/book.js` | the picture book reader for `tales/` and `bible/` |
+| `shared/book.js` | the picture book reader for `tales/` and `bible/`: marks the word being read (`sounding` in `shared/common.js`), turns pages itself |
 | `shared/people.js` | people, the ark and the dove for `ark/`, `bible/` and `deeds/` |
 | `shared/scenes.js` | landscapes for the books, people and things of the Bible stories; `bible/` and `deeds/` share the same eight stories in the same order. God is never drawn, only light |
 | `shared/pets.js` | animals shared by several games: `beast('fox', joy, bow)` |
@@ -62,6 +62,7 @@ There is no build step for local work: `python -m http.server 8123`.
 - A new flat style is a row in `FLAT` (`shared/looks.js`), a name in `LOOKS` (`games/games.js` and `sw.js`) and a sample in `games/look/`.
 - Wrap a hero in `living(seed, draw)` so it breathes and blinks. Every animation must stop when `calm` is true (or in CSS under `prefers-reduced-motion: no-preference`).
 - Keep code simple: repeated markup goes into a template, repeated functions into a table of data.
+- On the title count heights from `TH`, not `H`: it keeps the picture above the big button.
 - `LEVELS.shelf = true` turns the title into a shelf of big covers with names; then `LEVELS.draw(i)` fills a 360×300 field.
 - Speech and recordings go through the one player `playerOf()`: iPhone lets only the player started by a touch speak. No `new Audio()` in games.
 - `LEVELS.endless(n)` gives a game on `shared/levels.js` its endless mode; it must return a level like the others.
@@ -69,7 +70,7 @@ There is no build step for local work: `python -m http.server 8123`.
 
 ## Before you finish
 
-1. `bash tests/run.sh` must end with `RESULT: ALL PASSED` (about a minute and a half; one copy at a time). New behaviour needs a check in `tests/test.html`. Then `npx -y -p typescript@5.9.3 node tests/types.mjs` must find 0 mistakes, and `node tests/iphone.mjs` 0 problems (skill `check-iphone`).
+1. `bash tests/run.sh` must end with `RESULT: ALL PASSED` (about a minute and a half; one copy at a time; `bash tests/run.sh 4` repeats one of its five parts). New behaviour needs a check in `tests/test.html`. Then `npx -y -p typescript@5.9.3 node tests/types.mjs` must find 0 mistakes, and `node tests/iphone.mjs` 0 problems (skill `check-iphone`).
 2. Look at the changed screen at 360×745, 320×568, 780×340 and 980×2123.
 3. Update `CHANGELOG.md` in plain words and run `python tests/docs.py`; the skill `update-docs` covers all the .md files.
 4. Pushing to `main` publishes the site, so push only when asked.

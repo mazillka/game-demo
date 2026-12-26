@@ -151,6 +151,9 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **Settings are for grown-ups.** Hold the gear for three seconds to open them. They are split into Game, Voice and Parents.
 - **Crashes have a way out.** An "Oops!" window restarts the game with its progress.
 
+- **Books are easier to read:** bigger letters and buttons, and the word being read is marked. The ▶ button makes the book read and turn its pages by itself; the screen stays on meanwhile.
+- **Back to a favourite in one touch:** the last two games stand on top of the main page, with one to try next beside them, marked with a star.
+- On start screens the big button no longer covers the heroes, and levels still closed are one row of dots.
 - **Every start screen is simpler.** The big button has a ▶, endless play is a small ∞ beside it, the next level is outlined and closed levels are only dots.
 - **Stories stand on a shelf.** Zoryk's Tales, the Bible stories and the Bible games show big covers with names on one screen. A star marks what is done, an arrow what comes next.
 - **One big button in every task window.** The way back is a small house in the corner.
@@ -183,7 +186,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - It has a public GitHub repo and a live page.
 - Pages of all games share one template, and picture styles are described in one table. The main page became 40% smaller.
 - The code is split into readable files under `js/`; GitHub joins them into one page for players.
-- There are 718 automatic tests and a README. The site updates only when every test passes.
+- There are 727 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 
