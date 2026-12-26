@@ -46,7 +46,34 @@ for (const a of document.querySelectorAll('[data-game]')) {
   a.querySelector('i').textContent = n ? tr(`Пройдено ${n} з ${STAGES[k]}`, `${n} of ${STAGES[k]} done`) : '';
 }
 
-// групи: дев'ятнадцять ігор разом забагато, тож видно одну; яку, сторінка пам'ятає
+// зверху: дві останні гри дитини й одна нова на пробу, зі світлою зірочкою
+const recent = []
+    .concat(json('veselka-last') ?? [])
+    .filter((k, i, a) => Object.hasOwn(TITLES, k) && $('all').querySelector(`[data-game="${k}"]`) && a.indexOf(k) == i),
+  // нова з тієї самої групи, де дитина грала востаннє; коли все вже пробували, та, де пройдено найменше
+  untried = () => {
+    const home = $('all').querySelector(`[data-game="${recent[0]}"]`).parentElement,
+      part = (e) => passed(e.dataset.game) / STAGES[e.dataset.game];
+    return [...home.children, ...document.querySelectorAll('[data-game]')]
+      .filter((e) => STAGES[e.dataset.game] && !recent.includes(e.dataset.game))
+      .sort((a, b) => part(a) - part(b))[0]?.dataset.game;
+  };
+document.addEventListener('click', (e) => {
+  const k = e.target.closest('[data-game], #lately a')?.getAttribute('href')?.slice(0, -1);
+  if (k) keep('veselka-last', JSON.stringify([k, ...recent.filter((r) => r != k)].slice(0, 6)));
+});
+if (recent.length) {
+  $('lately').hidden = false;
+  $('lately').setAttribute('aria-label', tr('Грали нещодавно', 'Played lately'));
+  const next = untried();
+  $('lately').innerHTML = [...recent.slice(0, 2), ...(next ? [next] : [])]
+    .map(
+      (k) => `<a href="${k}/"${k == next ? ' class="try"' : ''}><img src="${k}/icon.svg" alt=""><b>${tr(...TITLES[k])}</b></a>`,
+    )
+    .join('');
+}
+
+// групи: усі ігри разом забагато, тож видно одну; яку, сторінка пам'ятає
 const TABS = [
   ['Граємо', 'Play'],
   ['Вчимося', 'Learn'],

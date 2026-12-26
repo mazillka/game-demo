@@ -69,6 +69,60 @@ body {
 #tabs .new i {
   background: var(--go);
 }
+#all h1 {
+  margin-inline: auto;
+}
+#lately {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  max-width: 480px;
+  margin: 8px auto 12px;
+}
+#lately[hidden] {
+  display: none;
+}
+#lately a {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 150px;
+  padding: 8px 4px;
+  border-radius: 22px;
+  background: #ffe9a8;
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 4px 0 #0002;
+}
+#lately img {
+  display: block;
+  width: 72px;
+  aspect-ratio: 1;
+  margin: 0 auto 4px;
+  border-radius: 18px;
+}
+#lately b {
+  display: block;
+  font-size: min(14px, 3.6vw);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+#lately .try {
+  background: #d9f2dc;
+}
+#lately .try::after {
+  content: '★';
+  position: absolute;
+  top: -6px;
+  right: -2px;
+  width: 28px;
+  border-radius: 50%;
+  background: var(--go);
+  color: #fff;
+  font-size: 17px;
+  line-height: 28px;
+}
 .tiles a {
   display: grid;
   justify-items: center;
