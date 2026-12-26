@@ -94,7 +94,7 @@ function show(first) {
   rest = 0;
   $('words').scrollTop = 0;
   $('prev').disabled = !sheet;
-  $('ear').disabled = $('auto').disabled = !reads() || mute;
+  $('ear').disabled = $('auto').disabled = mute;
   if (!first) tone(520, 0.12, 'sine', 0.05, 700);
   say(tr(uk, en), auto);
 }

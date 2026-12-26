@@ -50,7 +50,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **Learning with Zoryk and Nutty:** letters and colours with both, numbers with Zoryk, counting apples with Nutty. Difficulty and what the child knows are shared with Kitty and appear on her page for parents. Recordings of your own voice work too.
 - **Works as an app:** after the first visit to any page all games open without the internet, and each update refreshes them all. Grown-ups can install the games from the settings; saves of an installed app are protected from being cleared.
 - **A more natural voice:** the phone's best installed voice is chosen, sentences have pauses, and letters are read by their names (“бе”, “ел”). Questions sound the way people speak: “Поклади 3 яблука”.
-- **Recorded voices:** a grown-up can choose a woman’s or a man’s voice that sounds the same on every phone, or the phone’s own voice. It works offline once downloaded.
+- **Recorded voices:** a woman’s voice for Ukrainian and one for English sound the same on every phone. A grown-up can choose the phone’s own voice instead. They work offline once downloaded.
 - **Settings for parents** are on the main page behind a gear held for 3 seconds: the child's progress and difficulty, daily play time, sound, language, reading aloud, and recording your own voice.
 - **"Desktop site" mode on a phone:** buttons and text grow to a normal size on every page.
 - **The Sorter:** put shapes into their windows, things into baskets by colour, bears by size, animals and vehicles onto their shadows. 8 levels. A wrong place only sends the piece back.
@@ -186,7 +186,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - It has a public GitHub repo and a live page.
 - Pages of all games share one template, and picture styles are described in one table. The main page became 40% smaller.
 - The code is split into readable files under `js/`; GitHub joins them into one page for players.
-- There are 727 automatic tests and a README. The site updates only when every test passes.
+- There are 756 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 

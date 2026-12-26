@@ -176,7 +176,6 @@ function card(title, text, ok, f, alt, fa, pic) {
   $('ok').focus();
   tone(520, 0.12, 'sine', 0.05, 700); // поява картки чутна завжди
   cardText = `${title}. ${text}`;
-  hear.hidden = !reads();
   say(cardText);
 }
 // гра, до якої кличемо після останнього рівня: спершу та, якої дитина ще не пробувала

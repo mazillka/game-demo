@@ -49,4 +49,4 @@ For `/`, `/zoryk/` and `/garage/` run `tests/layout-games.js` instead. On `/` it
 - Files in `js/` share one set of names and run in the order listed in `kitty.html`. Do not reuse a name, and do not call `top`, `window` or `location` your own variables.
 - Every text needs both languages: `tr('українською', 'in English')`.
 - Players' saves must survive. Never rename a `veselka-…` key, and never change the order or width of the fields in `js/progress-code.js`: old codes would stop working.
-- Reading aloud is on by default (off only in the hidden Kitty game), and every sentence needs both recorded voices.
+- Reading aloud is on by default (off only in the hidden Kitty game), and every sentence needs a recording in both languages.

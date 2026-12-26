@@ -119,19 +119,18 @@ const voice = () =>
     ?.getVoices()
     .filter((v) => v.localService && (eng ? /^en/i : /^uk/i).test(v.lang))
     .sort((a, b) => lively(b) - lively(a))[0];
-/* Записані голоси: voice/<ім'я>/<частина>.bin. Кожна гра має свою частину; shared — спільні фрази, names — назви карток. Гра
+/* Записані голоси: voice/<ім'я>/<частина>.bin, siren українською, heart англійською. Кожна гра має свою частину; shared — спільні фрази, names — назви карток. Гра
    одразу бере лише свої частини, решта завантажується тихо, щоб усе звучало й без інтернету. На початку файлу чотири байти
    довжини, далі { речення: [звідки, скільки] } і самі mp3. */
 const VOICE = '?9'; // після перезапису голосів збільшити
-let who = read('veselka-voice') || 'siren', // siren, boyd або phone: голос самого телефона
+let who = read('veselka-voice') == 'phone' ? 'phone' : 'recorded', // голос самого телефона чи записаний
   pack = null, // { речення: звук }
   jobs = [], // завантаження, що тривають, одне за одним
   sayNo = 0,
   talk = null;
-const reads = () => !eng || !!voice();
-const recorded = () => (who == 'boyd' ? 'boyd' : 'siren');
+const VOICE_DIR = `${eng ? 'heart' : 'siren'}/`; // папка записаного голосу цієї мови
 async function voicePart(name) {
-  const url = new URL(`voice/${recorded()}/${name}.bin`, document.querySelector('[rel=manifest]').href).href,
+  const url = new URL(`voice/${VOICE_DIR}${name}.bin`, document.querySelector('[rel=manifest]').href).href,
     box = await self.caches?.open('veselka-voice').catch(() => null);
   let r = await box?.match(url + VOICE);
   if (r) return r;
@@ -141,9 +140,7 @@ async function voicePart(name) {
   return r;
 }
 async function loadPack(parts) {
-  if (eng) return;
-  const from = recorded(),
-    got = {};
+  const got = {};
   await Promise.all(
     parts.map(async (name) => {
       const all = await (await voicePart(name)).blob(),
@@ -152,7 +149,7 @@ async function loadPack(parts) {
       for (const s in list) got[s] = all.slice(4 + n + list[s][0], 4 + n + list[s][0] + list[s][1], 'audio/mpeg');
     }),
   );
-  if (from == recorded()) pack = { ...pack, ...got };
+  pack = { ...pack, ...got };
 }
 function moreVoice(...parts) {
   const job = (jobs.at(-1) ?? Promise.resolve())
@@ -181,15 +178,15 @@ const voiceParts = () => ['shared', 'names', 'quiz', 'letters', 'learn', ...Obje
 // яка частка голосу вже лежить у телефоні, від 0 до 1
 const voiceHere = async () => {
   const box = await caches.open('veselka-voice'),
-    here = (await box.keys()).map((r) => r.url).filter((u) => u.includes(`/${recorded()}/`) && u.endsWith(VOICE));
+    here = (await box.keys()).map((r) => r.url).filter((u) => u.includes('/' + VOICE_DIR) && u.endsWith(VOICE));
   return Math.min(1, here.length / voiceParts().length);
 };
 // решта частин: не за мобільний інтернет і не тоді, коли телефон заощаджує трафік
 async function restOfVoice() {
   const net = navigator.connection;
-  if (eng || parent != self || net?.saveData || net?.type == 'cellular') return;
+  if (parent != self || net?.saveData || net?.type == 'cellular') return;
   const box = await caches.open('veselka-voice');
-  for (const r of await box.keys()) if (!r.url.endsWith(VOICE)) await box.delete(r);
+  for (const r of await box.keys()) if (!r.url.includes('/' + VOICE_DIR) || !r.url.endsWith(VOICE)) await box.delete(r); // старе або іншою мовою
   for (const name of voiceParts()) {
     await voicePart(name);
     dispatchEvent(new Event('voicepart'));

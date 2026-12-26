@@ -163,10 +163,11 @@ $('sx').onclick = () => $('set').close();
 
 // дорослим перед дорогою: чи все вже звучатиме без інтернету. Дитині цього не показуємо, вона й так може гратися
 const voiceText = async () => {
-  if (eng) return;
   const part = await voiceHere().catch(() => 0);
   $('vs').textContent =
-    part < 1 ? `Голос для гри без інтернету: ${Math.floor(part * 100)}%` : 'Голос готовий до гри без інтернету.';
+    part < 1
+      ? tr(`Голос для гри без інтернету: ${Math.floor(part * 100)}%`, `Voice for playing offline: ${Math.floor(part * 100)}%`)
+      : tr('Голос готовий до гри без інтернету.', 'The voice is ready for playing offline.');
 };
 addEventListener('voicepart', voiceText);
 

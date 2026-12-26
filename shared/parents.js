@@ -105,17 +105,21 @@ $('limit').onclick = () => {
 
 /* ---------- читання вголос у налаштуваннях ---------- */
 function aloudText() {
-  const v = (!eng && $('who')) || voice(); // записаний український голос можна завантажити завжди; у грі про кицю його немає
+  const v = $('who') || voice(); // записаний голос можна завантажити завжди; у грі про кицю його немає
   $('aloud').disabled = !v;
-  if ($('who')) $('who').hidden = eng;
   $('aloud').textContent = v
     ? tr(`Читати вголос: ${aloud ? 'так' : 'ні'}`, `Read aloud: ${aloud ? 'on' : 'off'}`)
     : tr('Читати вголос: немає голосу', 'Read aloud: no voice');
 }
 const hello = async () => {
-  if ($('who') && !eng && !pack) {
+  if ($('who') && !pack) {
     await startVoice();
-    $('fs').textContent = pack ? '' : 'Голос не завантажився. Перевір інтернет і вибери його ще раз.';
+    $('fs').textContent = pack
+      ? ''
+      : tr(
+          'Голос не завантажився. Перевір інтернет і вибери його ще раз.',
+          'The voice did not load. Check the internet and choose it again.',
+        );
   }
   if (aloud) say(tr('Привіт! Я читатиму тобі вголос.', 'Hello! I will read to you.'));
 };
@@ -126,15 +130,14 @@ $('aloud').onclick = () => {
   if (aloud) hello();
   else hush();
 };
-// два записані голоси й голос самого телефона
+// записаний голос або голос самого телефона
 if ($('who')) {
   for (const [k, t] of [
-    ['siren', 'жіночий'],
-    ['boyd', 'чоловічий'],
-    ['phone', 'з телефона'],
+    ['recorded', tr('записаний', 'recorded')],
+    ['phone', tr('з телефона', 'from the phone')],
   ])
-    $('who').add(new Option('Голос: ' + t, k, false, k == who));
-  $('who').setAttribute('aria-label', 'Голос, який читає');
+    $('who').add(new Option(tr('Голос: ', 'Voice: ') + t, k, false, k == who));
+  $('who').setAttribute('aria-label', tr('Голос, який читає', 'The voice that reads'));
   $('who').onchange = () => {
     hush();
     who = $('who').value;

@@ -32,7 +32,7 @@
 - **Без реклами, покупок і реєстрації.** Нічого не надсилається з телефона.
 - **Працює без інтернету** після першого відкриття. Можна встановити на телефон, як застосунок.
 - **Помилка нічого не псує:** запитання просто повторюється.
-- **Для дорослих** (шестірню треба тримати 3 секунди): час гри на день, успіхи дитини, читання вголос (увімкнене з самого початку) записаним голосом (жіночим чи чоловічим) або голосом телефона, запис вашого голосу, тиха музика, українська чи англійська.
+- **Для дорослих** (шестірню треба тримати 3 секунди): час гри на день, успіхи дитини, читання вголос (увімкнене з самого початку) записаним голосом або голосом телефона, запис вашого голосу, тиха музика, українська чи англійська.
 - **Альбом наліпок:** за кожен уперше пройдений рівень дитина отримує наліпку, усього їх 255: звичайні, далі золоті й веселкові.
 - **Кілька дітей в одному телефоні:** кожна має свої наліпки, успіхи й час гри.
 - **Шістнадцять стилів малюнків:** наліпки, як справжні, пластилін, олівці, акварель, аплікація, в’язані, дерев’яні, вітраж, надувні, фетр, мозаїка, вишивка, комікс, кубики й веселкові.
@@ -112,11 +112,11 @@ Pushing to `main` updates the site only if every test passes. If one fails, play
 | `seo.py`, `about.html` | what search engines and AI assistants read; answers for parents |
 | `kitty.html`, `style.css`, `js/` | an older game, hidden for now |
 | `tests/` | plays every level of every game; `speed.js` measures how heavy each screen is |
-| `tools/voice/` | records new sentences with the two voices |
+| `tools/voice/` | records new sentences: one voice for Ukrainian, one for English |
 | `AGENTS.md`, `.claude/skills/` | instructions for AI agents |
 
 Saved progress stores level numbers, so do not reorder levels. What has changed: [CHANGELOG.md](CHANGELOG.md).
 
 ## Voices
 
-The files in `voice/` were made with [LilTTS](https://pypi.org/project/liltts/) (code Apache-2.0, model weights MIT, trained on speech published under CC BY 4.0). The songs in the piano game are folk tunes or old melodies that belong to everyone.
+The files in `voice/` were made with [LilTTS](https://pypi.org/project/liltts/) (code Apache-2.0, model weights MIT, trained on speech published under CC BY 4.0) in Ukrainian and [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache-2.0) in English. The songs in the piano game are folk tunes or old melodies that belong to everyone.

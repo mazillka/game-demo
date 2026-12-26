@@ -160,7 +160,6 @@ let phase = 'learn', // learn: гортаємо картки, quiz: шукаєм
   spots = [],
   book = { x: 0, y: 0, w: 0, h: 0 },
   ear = { x: 0, y: 0, r: 0 },
-  hears = false, // чи є чим вимовити назву
   said = -1, // чи вже назвали першу картку
   S = 1;
 // зайві картинки беремо з теми самої відповіді: червона пляма поруч із яблуком збила б із пантелику
@@ -220,7 +219,7 @@ function place() {
   }));
   ear = { r: 25 * U, x: W / 2, y: 0 };
 }
-const look = () => ({ phase, n, deck, four, spots, misses, ear, hears, busy: hit > 0, good: phase == 'learn' ? 1 : right() });
+const look = () => ({ phase, n, deck, four, spots, misses, ear, busy: hit > 0, good: phase == 'learn' ? 1 : right() });
 function flip(d) {
   if (n + d < 0) return;
   said = lv;
@@ -258,7 +257,6 @@ function choose(i) {
   tellCard(deck[n]);
 }
 function play(dt) {
-  hears = reads();
   turn = Math.min(1, turn + dt * 4);
   if (said != lv) ((said = lv), phase == 'learn' ? tellCard(deck[n]) : asks());
   if (shake && (shake.t -= dt) < 0) shake = null;
@@ -319,9 +317,9 @@ function scene() {
       paper(0, 0, b.w, b.h, '#fff');
       const room = Math.min(b.w, b.h * 0.78);
       at(0, -b.h * 0.1, (room / 112) * (calm ? 1 : 1 + Math.sin(T * 2) * 0.012), c[2]);
-      text(name, 0, b.h * 0.39, Math.min(44 * U, b.h * 0.13), b.w - (hears ? 140 : 28) * U);
+      text(name, 0, b.h * 0.39, Math.min(44 * U, b.h * 0.13), b.w - 140 * U);
     });
-    if (hears) speaker(ear);
+    speaker(ear);
     spots.forEach((p, i) => (i || n) && button(p, i == 1 && idle > 5, arrow(i ? 1 : -1)));
     if (mode == 'play' && idle > 5) at(spots[1].x + 8, spots[1].y + spots[1].r * 0.4, spots[1].r / 60, hand);
     return;
@@ -329,12 +327,10 @@ function scene() {
   const q = question(),
     qy = (W > H ? 50 : 86) * U,
     size = 34 * U;
-  text(q, W / 2 - (hears ? 26 * U : 0), qy + (W > H ? 4 * U : 0), size, W - (W > H ? 320 : hears ? 110 : 40) * U);
-  if (hears) {
-    ear.x = W / 2 - 26 * U + g.measureText(q).width / 2 + 38 * U;
-    ear.y = qy;
-    speaker(ear);
-  }
+  text(q, W / 2 - 26 * U, qy + (W > H ? 4 * U : 0), size, W - (W > H ? 320 : 110) * U);
+  ear.x = W / 2 - 26 * U + g.measureText(q).width / 2 + 38 * U;
+  ear.y = qy;
+  speaker(ear);
   const help = mode == 'play' && !hit && (misses > 1 || idle > 8);
   spots.forEach((p, i) => {
     const mine = i == right(),
@@ -367,7 +363,7 @@ const portrait = (i, done) => {
 };
 cv.addEventListener('pointerdown', (e) => {
   if (mode != 'play') return;
-  if (hears && Math.hypot(e.clientX - ear.x, e.clientY - ear.y) < ear.r * 1.15) return ((idle = 0), aloudNow());
+  if (Math.hypot(e.clientX - ear.x, e.clientY - ear.y) < ear.r * 1.15) return ((idle = 0), aloudNow());
   if (phase == 'quiz')
     return choose(spots.findIndex((p) => Math.max(Math.abs(p.x - e.clientX), Math.abs(p.y - e.clientY)) < p.r));
   const i = near(spots, e);

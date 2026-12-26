@@ -43,7 +43,7 @@ Free browser games for young children (about 3 to 8), played mostly on phones. L
 | `bubble/` | play with no tasks: bubbles, lights, sand; no levels, so not in `STAGES` |
 | `plan/`, `talk/` | picture plan and “I want, stop” cards; the pictures are in `shared/doings.js`. Turned on in the settings |
 | `print/` | A4 sheets for grown-ups to print, drawn with the game pictures; opened from the settings |
-| `voice/` | recorded Ukrainian voices, `voice/<name>/<part>.bin`: one part per game plus `shared`, `names` and `quiz` (cards), `letters` (letter names) and `learn` (lessons, loaded when a lesson opens). A page loads only its own parts, `restOfVoice` in `shared/common.js` fetches the others later. A new or changed sentence is read by the phone until it is recorded; the tests name the missing ones. After recording raise `VOICE` |
+| `voice/` | recorded voices, one for each language, `siren` Ukrainian and `heart` English, `voice/<name>/<part>.bin`: one part per game plus `shared`, `names` and `quiz` (cards), `letters` (letter names) and `learn` (lessons, loaded when a lesson opens). A page loads only its own parts, `restOfVoice` in `shared/common.js` fetches the others later. A new or changed sentence is read by the phone until it is recorded; the tests name the missing ones. After recording raise `VOICE` |
 | `shots/` | pictures for the README and for shared links (`og/` has one per game) |
 | `kitty.html`, `js/`, `style.css` | the hidden game |
 | `seo.py`, `about.html` | address, schema.org data and plain text of every page for search engines and AI; answers for parents. Made from the title and description of each page |
