@@ -34,6 +34,9 @@ const PAGES = [
     'trace/',
     'sums/',
     'fishing/',
+    'clock/',
+    'ears/',
+    'print/',
   ].map((p) => HOME + p),
 ];
 

@@ -165,8 +165,8 @@ const FLAT = {
     },
   },
 };
-const chosen = read('veselka-look'),
-  art = VOLUME.includes(chosen) || Object.hasOwn(FLAT, chosen ?? '') ? chosen : '', // порожньо: звичайні наліпки
+const chosen = read('veselka-look');
+let art = VOLUME.includes(chosen) || Object.hasOwn(FLAT, chosen ?? '') ? chosen : '', // порожньо: звичайні наліпки
   deep = VOLUME.includes(art),
   flat = FLAT[art];
 let fur = false; // чи пухнасте те, що малюємо

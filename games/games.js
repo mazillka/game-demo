@@ -27,6 +27,8 @@ const ABOUT = {
   trace: ['Проведи друга пальчиком до мети', 'Lead a friend along the path'],
   sums: ['Рахуй яблука: стало більше чи менше?', 'Count the apples: more or fewer?'],
   fishing: ['Лови рибок, яких просить ведмедик', 'Catch the fish that Bear asks for'],
+  clock: ['Дізнайся, коли що буває, і постав годинник', 'Learn when things happen and set the clock'],
+  ears: ['Слухай: хто це каже й де гучніше?', 'Listen: who says that, and which is louder?'],
 };
 document.documentElement.lang = tr('uk', 'en');
 document.title = document.querySelector('h1').textContent = tr('Усі ігри', 'All games');
@@ -337,6 +339,8 @@ for (const b of $('looks').children)
 lookText();
 $('lookt').textContent = tr('Які будуть малюнки?', 'Which pictures?');
 $('lookx').textContent = tr('Готово', 'Done');
+$('printb').textContent = tr('Аркуші для друку', 'Sheets to print');
+$('printb').onclick = () => (location.href = 'print/');
 $('lookb').onclick = () => $('look').showModal();
 $('lookx').onclick = () => $('look').close();
 $('lang').textContent = tr('English', 'Українська');
