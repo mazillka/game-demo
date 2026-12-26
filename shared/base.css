@@ -203,6 +203,7 @@ h1 {
   text-align: center;
 }
 #low {
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -258,7 +259,7 @@ h1 {
 #pick.strip {
   grid-template: repeat(2, 52px) / none;
   grid-auto-columns: 52px;
-  max-width: min(100vw - 24px, 760px);
+  max-width: min(100%, 760px);
 }
 /* малюнки замість номерів; закриті лишаються блідими */
 #pick.faces {
@@ -280,6 +281,150 @@ h1 {
   #pick.pics:not(.many) {
     grid-template-columns: repeat(4, 64px);
     gap: 8px;
+  }
+}
+/* головна кнопка зрозуміла й без літер */
+#first {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#play::before,
+#ok.run::before {
+  content: '';
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.3em;
+  vertical-align: -0.12em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5l11 7-11 7z' fill='%23fff' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain;
+}
+#ok:has(img)::before {
+  display: none;
+}
+#more {
+  width: 60px;
+  height: 56px;
+  padding: 8px;
+}
+#more svg {
+  display: block;
+  width: 44px;
+  height: 40px;
+}
+#play {
+  font-size: 27px;
+}
+/* закриті рівні лише цяточки, а наступний обведено */
+#pick:not(.pics, .faces) button:disabled {
+  font-size: 0;
+  transform: scale(0.35);
+}
+#pick .next {
+  box-shadow: 0 0 0 4px #b8430f;
+}
+/* на низькому екрані назва стоїть між кнопками, щоб герой її не закривав */
+@media (max-height: 640px) and (orientation: portrait) {
+  #title {
+    padding-top: calc(10px + var(--st));
+  }
+  h1 {
+    display: grid;
+    align-content: center;
+    height: 48px;
+    max-width: calc(100% - 124px);
+    font-size: min(28px, 6vw) !important; /* дрібніше й за власний розмір довгих назв */
+  }
+}
+/* полиця історій: обкладинки ділять увесь екран, тож гортати не треба; «Грати» зайве, бо торкаються самої обкладинки */
+.shelf {
+  gap: 14px;
+  padding-top: calc(10px + var(--st)) !important;
+}
+.shelf h1 {
+  display: grid;
+  flex: none;
+  align-content: center;
+  height: 48px;
+  max-width: calc(100% - 128px);
+  font-size: min(30px, 7.2vw);
+}
+.shelf #play {
+  display: none;
+}
+.shelf #low {
+  flex: 1;
+  flex-flow: column nowrap;
+  align-self: stretch;
+  min-height: 0;
+}
+.shelf #pick {
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 480px;
+  min-height: 0;
+}
+.shelf #pick button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 4px 4px 5px;
+  border-radius: 20px;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.shelf #pick canvas {
+  flex: 1;
+  min-height: 0;
+  margin-bottom: 4px;
+  object-fit: cover;
+  object-position: 50% 75%;
+}
+/* прочитана має зірку, наступна стрілку: так видно, куди тиснути, і без літер */
+.shelf #pick :is(.done, .next)::after {
+  content: '★';
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 32px;
+  border-radius: 50%;
+  background: #ffd23f;
+  font-size: 19px;
+  line-height: 32px;
+}
+.shelf #pick .next {
+  box-shadow:
+    0 0 0 4px #b8430f,
+    0 5px 0 4px #0003;
+}
+.shelf #pick .next::after {
+  content: '';
+  height: 32px;
+  background: #b8430f
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l9 6-9 6z' fill='%23fff' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+@media (max-width: 340px) {
+  .shelf #pick button {
+    font-size: 13px;
+  }
+  .shelf h1 {
+    font-size: 22px;
+  }
+}
+@media (orientation: landscape) {
+  .shelf {
+    gap: 8px;
+  }
+  .shelf #pick {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 900px;
   }
 }
 #pick .done {
@@ -337,6 +482,16 @@ dialog button {
 dialog button:not(.go) {
   background: #f1e4c8;
 }
+#card #alt.out {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  left: 10px;
+  width: 52px;
+  margin: 0;
+  padding: 11px;
+  border-radius: 50%;
+}
 #ok img {
   display: block;
   width: 76px;
@@ -367,7 +522,9 @@ button:disabled {
   }
   /* телефон боком: малюнок ліворуч, тож динамік не закриває назви */
   #card #hear {
+    top: auto;
     right: auto;
+    bottom: 10px;
     left: 10px;
   }
   #title {

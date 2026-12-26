@@ -11,6 +11,7 @@ const wheel = (r, a = 0) => {
     E(Math.cos(a + (i * TAU) / 5) * r * 0.34, Math.sin(a + (i * TAU) / 5) * r * 0.34, r * 0.17, r * 0.17, '#f0a91b');
   E(0, 0, r * 0.16, r * 0.16, '#fff8ea');
 };
+/** @type {Record<string, (turn?: number) => any>} */
 const PART = {
   wheel: (a) => wheel(34, a),
   big: (a) => wheel(50, a),

@@ -1,5 +1,5 @@
-/* Книжка з малюнками для tales/ і bible/. Гра має LEVELS із pages: [українською, англійською, малюнок у полі 360×300] і COVER: які
-   рівні на титулі. */
+/* Книжка з малюнками для tales/ і bible/. Гра має LEVELS із pages: [українською, англійською, малюнок у полі 360×300].
+   Титул: полиця з обкладинками, LEVELS.shelf */
 document.body.insertAdjacentHTML(
   'beforeend',
   `<section id="page" hidden><p id="words" aria-live="polite"></p>
@@ -56,7 +56,7 @@ function scene() {
   }
   g.fillStyle = '#fff0c9';
   g.fillRect(0, 0, W, H);
-  if (mode == 'title') return fan(COVER);
+  if (mode == 'title') return;
   g.save();
   g.translate(B.x, B.y);
   g.scale(B.s, B.s);

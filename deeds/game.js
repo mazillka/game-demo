@@ -561,7 +561,8 @@ const LEVELS = [
     ],
   },
 ];
-LEVELS.draw = (i) => at(-54, -45, 0.3, LEVELS[i].pic);
+LEVELS.shelf = true;
+LEVELS.draw = (i) => LEVELS[i].pic();
 
 /* ---------- перебіг ---------- */
 let n = 0, // котра дія
@@ -817,7 +818,7 @@ const look = () => ({ act: n, kind: A.kind, busy: !!rest0, things, line, at0, go
 function scene() {
   g.fillStyle = '#ffe9c7';
   g.fillRect(0, 0, W, H);
-  if (mode == 'title') return fan([4, 1, 7]);
+  if (mode == 'title') return;
   g.save();
   g.scale(s, s);
   still(`${lv}-${n}`, 0, 0, w, h, A.back, s);

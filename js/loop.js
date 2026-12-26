@@ -177,7 +177,7 @@ function step(dt) {
         home,
         'low',
       );
-    more(tr('Моя грамота', 'My certificate'), () => $('certb').onclick());
+    more(tr('Моя грамота', 'My certificate'), () => $('certb').click());
     speak('end');
   }
 }
@@ -529,7 +529,7 @@ window.game = {
     draw();
     snow();
   },
-  givePresent: () => $('daily').onclick(),
+  givePresent: () => $('daily').click(),
   clips: () => clips,
   pickTask,
   daily: () => daily.n,

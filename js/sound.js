@@ -4,7 +4,7 @@ let AC,
 function tone(f, t = 0.12, type = 'triangle', v = 0.12, to = f, when = 0) {
   if (mute) return;
   try {
-    AC ??= new (window.AudioContext || webkitAudioContext)();
+    AC ??= new AudioContext();
     AC.resume();
     const n = AC.currentTime + when,
       o = AC.createOscillator(),

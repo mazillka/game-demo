@@ -474,8 +474,8 @@ const LEVELS = [
     ],
   },
 ];
-const COVER = [0, 5, 2];
-LEVELS.draw = (i) => at(-54, -45, 0.3, LEVELS[i].pages[[3, 4, 3, 3, 3, 0][i]][2]);
+LEVELS.shelf = true;
+LEVELS.draw = (i) => LEVELS[i].pages[[3, 4, 3, 3, 3, 0][i]][2]();
 titled('Казки Зорика', 'Zoryk’s Tales');
 cv.setAttribute('aria-label', tr('Книжка з малюнками. Стрілки гортають сторінки.', 'A picture book. Arrow keys turn the pages.'));
 levels('tales');

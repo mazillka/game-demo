@@ -276,7 +276,6 @@ function world(way) {
     for (let i = 0; i < 10; i++) {
       const y = ((i * 97) % 100) / 100,
         yy = calm ? y : (y + T * 0.12) % 1;
-      P('M-16 0 Q0 -9 16 0', null, night ? '#6f9ad0' : '#c9ecfa', 4, 0);
       at(W * (0.18 + ((i * 41) % 64) / 100), yy * H, S, () => P('M-16 0 Q0 -9 16 0', null, night ? '#6f9ad0' : '#c9ecfa', 4));
     }
     return;

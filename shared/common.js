@@ -49,7 +49,7 @@ let aloud = read('veselka-aloud') != '0', // малюк ще не читає, т
   AC;
 function audio() {
   try {
-    AC ??= new (window.AudioContext || webkitAudioContext)();
+    AC ??= new AudioContext();
     AC.resume();
     return AC;
   } catch {}
@@ -71,6 +71,26 @@ function tone(f, t = 0.14, type = 'triangle', v = 0.1, to = f, when = 0) {
     o.stop(n + t);
   } catch {}
 }
+/* iPhone дозволяє звук лише після дотику й лише тому програвачу, який тоді вже звучав. Тому програвач один на всі речення
+   й записи, а перший справжній дотик відмикає його тишею або тим, що саме чекає. Після дзвінка так само оживають і ноти */
+let player = null,
+  opened = false;
+const playerOf = (src) => {
+  player ??= new Audio();
+  player.src = src;
+  return player;
+};
+const unlock = (e) => {
+  if (!e.isTrusted || mute) return;
+  if (AC?.state != 'running') audio();
+  if (opened) return;
+  opened = true;
+  (talk || clip || playerOf(SILENCE())).play().catch(() => {});
+};
+// 50 мс тиші: заголовок wav і 400 однакових відліків
+const SILENCE = () =>
+  'data:audio/wav;base64,' + btoa(atob('UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAAA=') + '\x80'.repeat(400));
+for (const type of ['touchend', 'click']) addEventListener(type, unlock, true);
 // взято не те
 const nope = () => quiet || tone(230, 0.16, 'sine', 0.08, 180);
 const tune = (a, d = 0.12) => a.forEach((f, i) => tone(f, 0.3, 'sine', 0.13, f, i * d));
@@ -203,7 +223,7 @@ function readOut(text) {
       const p = pack?.[all.shift()];
       if (!p) return all.length ? next() : (talk = null);
       const u = URL.createObjectURL(p);
-      talk = new Audio(u);
+      talk = playerOf(u);
       talk.onended = talk.onerror = () => {
         URL.revokeObjectURL(u);
         next();
@@ -407,7 +427,7 @@ function speak(...keys) {
       clip = after = null;
       return f?.();
     }
-    clip = new Audio(clips[k]);
+    clip = playerOf(clips[k]);
     clip.onended = clip.onerror = play;
     clip.play().catch(() => {});
   };

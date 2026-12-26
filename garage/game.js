@@ -214,7 +214,7 @@ const lift = () => (up ? Math.sin(Math.min(1, hop) * Math.PI) * 120 : 0),
   groundY = () => H * (W > H ? 0.84 : 0.68);
 
 /* ---------- кадр ---------- */
-function car(L, c, put = () => true, roll = 0) {
+function car(L, c, put = (_part) => true, roll = 0) {
   if (art && glue != 3) return ((gw = 4), volume(() => car(L, c, put, roll)));
   L.body(c);
   for (const s of L.slots) if (put(s)) at(s[1], s[2], 1, () => PART[s[0]](roll / (s[0] == 'big' ? 50 : 34)));

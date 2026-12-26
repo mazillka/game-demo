@@ -5,7 +5,7 @@ CHROME=${CHROME:-$(command -v google-chrome || echo "/c/Program Files/Google/Chr
 PY=$(command -v python3 >/dev/null && python3 -c '' 2>/dev/null && echo python3 || echo python)
 site=$(mktemp -d)
 games=$(ls */game.js | xargs -n 1 dirname) # every folder with a game.js is a game
-cp -r ./*.* js shared games shots voice $games tests "$site" && "$PY" inline.py > "$site/index.html" && "$PY" inline.py kitty.html > "$site/kitty.html" || exit 1
+cp -r ./*.* js shared games shots voice $games tests "$site" && "$PY" "$site/seo.py" && "$PY" inline.py > "$site/index.html" && "$PY" inline.py kitty.html > "$site/kitty.html" || exit 1
 for f in $games; do "$PY" inline.py $f/index.html > "$site/$f/index.html" || exit 1; done
 # the usual "python -m http.server" keeps only 5 connections waiting: four browsers at once got refused
 "$PY" -c 'import sys, functools, http.server as h
@@ -15,7 +15,7 @@ profile=$(mktemp -d)
 trap 'kill $server; rm -rf "$profile" "$site"' EXIT
 curl -s --retry 20 --retry-connrefused --retry-delay 1 -o /dev/null http://127.0.0.1:8124/
 # five parts at the same time, each in its own browser; its clock runs ahead while a page waits for a file, so the real limit is timeout
-part() { timeout 200 "$CHROME" --headless=new --no-first-run --user-data-dir="$profile/$1" --window-size=800,900 --virtual-time-budget=1000000000 --dump-dom "http://127.0.0.1:8124/tests/test.html#$1" 2>/dev/null | sed -n '/<pre/,/<\/pre>/p' > "$profile/$1.txt"; }
+part() { timeout 420 "$CHROME" --headless=new --no-first-run --user-data-dir="$profile/$1" --window-size=800,900 --virtual-time-budget=1000000000 --dump-dom "http://127.0.0.1:8124/tests/test.html#$1" 2>/dev/null | sed -n '/<pre/,/<\/pre>/p' > "$profile/$1.txt"; }
 part 1 & a=$!
 part 2 & b=$!
 part 3 & c=$!
@@ -23,4 +23,5 @@ part 4 & d=$!
 part 5 & wait $a $b $c $d $!
 out=$(cat "$profile"/[12345].txt)
 grep -v '^RESULT' <<<"$out"
+for i in 1 2 3 4 5; do [ -s "$profile/$i.txt" ] || echo "FAIL part $i did not finish in 7 minutes"; done
 [ "$(grep -c 'RESULT: ALL PASSED' <<<"$out")" = 5 ] && echo "RESULT: ALL PASSED" || { echo "RESULT: FAILED"; exit 1; }

@@ -2,6 +2,7 @@
    Гра з LEVELS.endless(n) має ще й безкінечний режим: n-те завдання живе під ключем 'free', поза списком рівнів, і наліпок не дає.
    Гра має LEVELS ({name, ask, end}), start(i), play(dt), place(), scene(), portrait(i, done), REST і наприкінці кличе levels('ключ'). */
 let mode = 'title', // title, card, play, joy
+  /** @type {any} номер рівня або 'free' */
   lv = 0,
   T = 0,
   tm = 0,
@@ -42,7 +43,8 @@ let lap = 0; // котре завдання безкінечного режим�
 function moreButton() {
   const b = $('more') ?? document.createElement('button');
   b.id = 'more';
-  b.textContent = tr('Без кінця', 'Endless');
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12C9 7 3 7 3 12s6 5 9 0 9-5 9 0-6 5-9 0Z"/></svg>';
+  b.setAttribute('aria-label', tr('Без кінця', 'Endless'));
   b.onclick = () => {
     LEVELS.free = LEVELS.endless((lap = 0));
     begin('free');

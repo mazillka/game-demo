@@ -210,7 +210,12 @@ function scene() {
   if (Q.k == 'who') {
     const s = `«${tr(...Q.text)}»`;
     sheet(board);
-    write(s, board.x, board.y, Math.min(board.r * 0.5, (board.r * 2.5) / s.length));
+    write(s, board.x, board.y + board.r * 0.4, Math.min(board.r * 0.5, (board.r * 2.5) / s.length));
+    // динамік: торкнись, і почуєш ще раз
+    at(board.x, board.y - board.r * 0.3, board.r / 40, () => {
+      P('M-14 -5 V5 H-8 L1 13 V-13 L-8 -5Z', INK);
+      P('M7 -6 Q12 0 7 6 M12 -11 Q21 0 12 11', null, INK, 3);
+    });
   }
   answers();
   dots();

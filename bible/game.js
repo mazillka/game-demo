@@ -622,9 +622,9 @@ const LEVELS = [
     ],
   },
 ];
-const COVER = [1, 6, 4];
 LEVELS.frozen = true; // малюнки тут не рухаються: сторінку малюємо один раз
-LEVELS.draw = (i) => at(-54, -45, 0.3, LEVELS[i].pages[[4, 4, 1, 1, 3, 2, 2, 3][i]][2]);
+LEVELS.shelf = true;
+LEVELS.draw = (i) => LEVELS[i].pages[[4, 4, 1, 1, 3, 2, 2, 3][i]][2]();
 titled('Біблійні історії', 'Bible Stories');
 cv.setAttribute('aria-label', tr('Книжка з малюнками. Стрілки гортають сторінки.', 'A picture book. Arrow keys turn the pages.'));
 levels('bible');

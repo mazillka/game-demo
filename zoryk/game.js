@@ -737,7 +737,7 @@ function draw() {
   at(X, Y - hop, s * 1.05, () => zoryk(T, k < 1 ? 1 : 0), me.t < 1 || me.r ? me.ang * me.face * 0.25 : 0, me.face);
   confettiDraw();
   if (kind) lessonDraw(s);
-  else goals(s);
+  else goals();
   if (idle > (kind ? 12 : 5) && mode == 'dig') {
     const [a, b] = hint(),
       p = calm ? 1 : Math.min(1, ((T % 2.4) / 1.6) ** 1.5);

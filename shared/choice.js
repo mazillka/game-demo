@@ -121,6 +121,6 @@ cv.addEventListener('pointerdown', (e) => {
   const i = near(spots, e);
   if (i >= 0) return choose(i);
   // торкнулися героя: питає ще раз
-  if (!good && !waiting() && Math.hypot(e.clientX - pal.x, e.clientY - (pal.y - 150 * pal.s)) < 170 * pal.s) repeat();
+  if (!good && !waiting()) repeat(); // дотик повз відповіді: дитина хоче почути ще раз
 });
 addEventListener('keydown', (e) => mode == 'play' && e.target == cv && +e.key > 0 && choose(e.key - 1));

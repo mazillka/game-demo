@@ -8,7 +8,7 @@ document.body.insertAdjacentHTML(
   <button id="snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path id="wave" d="M16 9q2 3 0 6M19 6q4 6 0 12"/></svg></button>
   <main id="title">
     <h1></h1>
-    <div id="low"><button class="go" id="play"></button><div id="learn"></div><div id="pick"></div></div>
+    <div id="low"><div id="first"><button class="go" id="play"></button></div><div id="learn"></div><div id="pick"></div></div>
     <a id="hub" href="../"><svg viewBox="0 0 24 24" aria-hidden="true">
       <rect x="3" y="3" width="8" height="8" rx="2.5" fill="#ff6f91"/>
       <rect x="13" y="3" width="8" height="8" rx="2.5" fill="#ffc62b"/>

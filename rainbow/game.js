@@ -379,7 +379,7 @@ function scene() {
       [-26, -56, 24],
       [28, -60, 24],
     ])
-      E(W / 2 + x * R, HZ + y * R + 10 * R, r * R, r * R, '#8f9bb5', 0, null);
+      E(W / 2 + x * R, HZ + y * R + 10 * R, r * R, r * R, '#8f9bb5');
     g.globalAlpha = 1;
   }
   for (const c of [...sky].sort((a, b) => a.z - b.z)) {

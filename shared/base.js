@@ -153,7 +153,13 @@ function card(title, text, ok, f, alt, fa, pic) {
   $('ct').textContent = title;
   $('cp').textContent = text;
   $('ok').textContent = ok;
-  $('alt').textContent = alt;
+  $('ok').className = f == home ? 'go' : 'go run';
+  // вихід на початок завжди той самий будиночок у кутку: велика кнопка лишається одна
+  const out = alt == tr('На початок', 'Home');
+  $('alt').className = out ? 'out' : '';
+  $('alt').setAttribute('aria-label', alt);
+  if (out) $('alt').innerHTML = $('home').innerHTML;
+  else $('alt').textContent = alt;
   onOk = f;
   onAlt = fa;
   const old = g;
@@ -194,16 +200,16 @@ function ending(title, text, count, out, pic) {
   i.src = `../${other}/icon.svg`;
   $('ok').prepend(i);
 }
-const close = (f) => {
+const shutCard = (f) => {
   hush();
   $('card').close();
   f();
 };
-$('ok').onclick = () => close(onOk);
-$('alt').onclick = () => close(onAlt);
+$('ok').onclick = () => shutCard(onOk);
+$('alt').onclick = () => shutCard(onAlt);
 $('card').oncancel = (e) => {
   e.preventDefault();
-  close(onAlt);
+  shutCard(onAlt);
 };
 // кнопка «Назад» на телефоні повертає до саду, а не виходить із гри
 const leave = () => (history.state == 'dig' ? history.back() : home());
@@ -228,7 +234,7 @@ wave();
 /* ---------- перший екран ---------- */
 const numbers = (a, n) => (Array.isArray(a) ? [...new Set(a)].filter((i) => Number.isInteger(i) && i >= 0 && i < n) : []);
 // новачок бачить лише «Грати»; далі з'являються кружечки з рівнями
-function picker(levels, done, begin, extra = () => '') {
+function picker(levels, done, begin, extra = (_level, _i) => '') {
   const n = levels.findIndex((_, i) => !done.includes(i)),
     any = done.length > 0;
   $('play').textContent = n < 0 ? tr('Грати ще', 'Play again') : any ? tr('Далі', 'Next') : tr('Грати', 'Play');
@@ -236,20 +242,24 @@ function picker(levels, done, begin, extra = () => '') {
   // гра з levels.draw(i) показує теми картинками, і всі вони відкриті одразу
   // levels.face(i): замість номерів малюнки, але відкриваються по черзі
   const face = levels.draw || levels.face;
+  // levels.shelf: історії стоять на полиці великими обкладинками з назвою, малюнок у полі 360×300. Обкладинка сама є кнопкою
+  $('title').classList.toggle('shelf', !!levels.shelf);
   $('pick').hidden = !any && !levels.draw;
-  $('pick').className = levels.draw
-    ? levels.length > 16
-      ? 'pics many'
-      : 'pics'
-    : levels.length > 16
-      ? `strip${face ? ' faces' : ''}`
-      : '';
+  $('pick').className = levels.shelf
+    ? ''
+    : levels.draw
+      ? levels.length > 16
+        ? 'pics many'
+        : 'pics'
+      : levels.length > 16
+        ? `strip${face ? ' faces' : ''}`
+        : '';
   $('pick').replaceChildren(
     ...levels.map((L, i) => {
       const b = document.createElement('button');
       b.textContent = i + 1;
       b.disabled = !levels.draw && i > 0 && !done.includes(i - 1) && !done.includes(i);
-      b.className = done.includes(i) ? 'done' : '';
+      b.className = done.includes(i) ? 'done' : i == n ? 'next' : '';
       b.setAttribute(
         'aria-label',
         `${i + 1}. ${tr(...L.name)}${done.includes(i) ? tr(', пройдено', ', done') : ''}${extra(L, i)}`,
@@ -258,21 +268,29 @@ function picker(levels, done, begin, extra = () => '') {
       if (face) {
         const c = document.createElement('canvas'),
           old = g;
-        c.width = c.height = 160;
+        c.width = levels.shelf ? 540 : 160;
+        c.height = levels.shelf ? 450 : 160;
         g = c.getContext('2d');
-        at(80, 80, 1.4, () => face(i));
+        if (levels.shelf) at(0, 0, 1.5, () => face(i));
+        else at(80, 80, 1.4, () => face(i));
         g = old;
         b.replaceChildren(c);
+        if (levels.shelf) b.append(tr(...L.name));
       }
       return b;
     }),
   );
-  if (levels.length > 16 && !levels.draw)
-    $('pick').children[Math.max(n, 0)].scrollIntoView({ block: 'nearest', inline: 'center' });
+  // не scrollIntoView: на збільшеній сторінці планшета Safari прокручує повз
+  if (levels.length > 16 && !levels.draw) {
+    const strip = $('pick'),
+      b = strip.children[Math.max(n, 0)];
+    strip.scrollLeft = b.offsetLeft - strip.children[0].offsetLeft - (strip.clientWidth - b.offsetWidth) / 2;
+  }
 }
 function titled(uk, en) {
   document.documentElement.lang = tr('uk', 'en');
-  document.title = document.querySelector('h1').textContent = tr(uk, en);
+  document.querySelector('h1').textContent = tr(uk, en);
+  document.title = `${tr(uk, en)} · ${tr('Ігри для малят', 'Kids Games')}`;
   for (const [i, uk, en] of [
     ['home', 'На початок', 'Home'],
     ['snd', 'Звук', 'Sound'],
