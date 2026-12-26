@@ -21,13 +21,14 @@ Free browser games for young children (about 3 to 8), played mostly on phones. L
 |---|---|
 | `index.html`, `games/` | main page: choose a game, settings for parents |
 | `zoryk/`, `garage/` | the games: `game.js` is the game, `lesson.js` its learning mode; the garage also has `cars.js` (parts, cars, friends) and `road.js` (the drive) |
-| `wash/`, `choir/`, `stars/`, `umbrella/`, `paint/`, `order/`, `hide/`, `nanny/`, `flower/`, `rocket/`, `garland/`, `cards/`, `puzzle/`, `tidy/`, `dress/`, `tales/`, `rainbow/`, `ark/`, `bible/`, `piano/`, `sorter/`, `words/`, `trace/`, `sums/`, `fishing/` | small games on `shared/levels.js`: `game.js` holds levels, input and drawing |
+| `wash/`, `choir/`, `stars/`, `umbrella/`, `paint/`, `order/`, `hide/`, `nanny/`, `flower/`, `rocket/`, `garland/`, `cards/`, `puzzle/`, `tidy/`, `dress/`, `tales/`, `rainbow/`, `ark/`, `bible/`, `piano/`, `sorter/`, `words/`, `trace/`, `sums/`, `fishing/`, `clock/`, `ears/` | small games on `shared/levels.js`: `game.js` holds levels, input and drawing |
 | `shared/common.js` | saving, language, sound, voice, play time, button size |
 | `shared/learn.js` | letters, numbers, colours, difficulty steps, recordings; every page uses it |
 | `shared/page.js` | the page template of every game: canvas, buttons, title, windows; a game adds only its own parts to its `index.html` |
 | `shared/base.js` | canvas drawing, cards, title screen, main loop |
 | `shared/looks.js` | the picture styles chosen in the settings |
 | `shared/levels.js` | title → request → play → thank you, saving, keys; used by the small games |
+| `shared/choice.js` | a question with answers below, four in a level; `clock/` and `ears/` only supply `deal(level)` |
 | `shared/pics.js` | 132 named pictures by topic (`SETS`): cards, jigsaw, tidy room |
 | `shared/mole.js` | Zoryk and his friends, for the digging game and the tales |
 | `shared/book.js` | the picture book reader for `tales/` and `bible/` |
@@ -36,6 +37,7 @@ Free browser games for young children (about 3 to 8), played mostly on phones. L
 | `shared/lesson.js` | questions of the learning modes |
 | `shared/parents.js`, `parents.css` | progress, play time, reading aloud, recording |
 | `album/` | sticker album: one sticker per finished level, counted from the saves by `STAGES` in `shared/common.js` |
+| `print/` | A4 sheets for grown-ups to print, drawn with the game pictures; opened from the settings |
 | `voice/` | recorded Ukrainian voices, `voice/<name>/<part>.bin`: one part per game plus `shared`, `names` and `quiz` (cards), `letters` (letter names) and `learn` (lessons, loaded when a lesson opens). A page loads only its own parts, `restOfVoice` in `shared/common.js` fetches the others later. A new or changed sentence is read by the phone until it is recorded; the tests name the missing ones. After recording raise `VOICE` |
 | `shots/` | pictures for the README and for shared links (`og/` has one per game) |
 | `kitty.html`, `js/`, `style.css` | the hidden game |

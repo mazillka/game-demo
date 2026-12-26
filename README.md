@@ -3,8 +3,8 @@
 <h1 align="center">Ігри для малят</h1>
 
 <p align="center">
-27 безкоштовних ігор для дітей 3–8 років. Українською, без реклами, програти не можна.<br>
-<i>27 free browser games for children aged 3 to 8, in Ukrainian and English. No ads, and nobody loses.</i>
+29 безкоштовних ігор для дітей 3–8 років. Українською, без реклами, програти не можна.<br>
+<i>29 free browser games for children aged 3 to 8, in Ukrainian and English. No ads, and nobody loses.</i>
 </p>
 
 <p align="center"><a href="https://mazillka.github.io/kids-games/"><b>▶ Грати · Play</b></a></p>
@@ -56,6 +56,8 @@
 | <img src="trace/icon.svg" width="44" alt=""> | [Доріжки](https://mazillka.github.io/kids-games/trace/) | Веди друга пальцем уздовж доріжки: підготовка до письма |
 | <img src="sums/icon.svg" width="44" alt=""> | [Додай і забери](https://mazillka.github.io/kids-games/sums/) | Друзі приносять і беруть яблука: порахуй, скільки стало |
 | <img src="fishing/icon.svg" width="44" alt=""> | [Риболовля](https://mazillka.github.io/kids-games/fishing/) | Лови рибок, яких просить ведмедик: за кольором, розміром, візерунком і числом |
+| <img src="clock/icon.svg" width="44" alt=""> | [День Бульки](https://mazillka.github.io/kids-games/clock/) | Дізнавайся, що буває вранці, вдень, увечері та вночі, і став годинник на цілу годину |
+| <img src="ears/icon.svg" width="44" alt=""> | [Вушка на маківці](https://mazillka.github.io/kids-games/ears/) | Слухай, хто так каже, який барабан гучніший, який дзвіночок вищий і які слова починаються однаково |
 | <img src="puzzle/icon.svg" width="44" alt=""> | [Пазл](https://mazillka.github.io/kids-games/puzzle/) | Склади картинку зі шматочків |
 | <img src="tidy/icon.svg" width="44" alt=""> | [Чиста кімната](https://mazillka.github.io/kids-games/tidy/) | Розклади речі по місцях і витри плями |
 | <img src="dress/icon.svg" width="44" alt=""> | [Одягни звірят](https://mazillka.github.io/kids-games/dress/) | Добери одяг до снігу, дощу, моря і свята |

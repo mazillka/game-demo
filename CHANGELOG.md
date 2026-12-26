@@ -63,6 +63,9 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **Eighteen more cars** in the garage, 24 in all, with new friends to drive and three new parts: a ladder, a flag and a suitcase. Long rows of cars and levels scroll sideways.
 - **Add and Take Away:** friends bring apples and take some; count how many there are now, up to 10. A wrong answer counts the apples aloud. 8 levels.
 - **Fishing:** catch the fish the bear asks for, by colour, size, pattern or number. A wrong fish swims on. 8 levels.
+- **Bubbles’ Day:** help the raccoon tell morning, day, evening and night apart, say what comes next, find the hour on a clock and set the clock with a finger. Whole hours only. 8 levels and “Without End”.
+- **Listening Ears:** guess who says “moo”, which drum is louder, which bell sings higher, and which word begins the same way. 8 levels and “Without End”.
+- **Sheets to print:** colouring pages, letters and numbers to trace, and picture cards to cut out. In the settings for grown-ups.
 - **Sixteen picture styles:** in the settings, stickers can become lifelike with fur, or look like clay, crayons, watercolour, paper craft, knitting, wood, stained glass, balloons, felt, mosaic, embroidery, comics or toy bricks. In the rainbow style animals get wax-crayon coats, rainbow ears and eyelashes. Every game follows the choice; backgrounds stay as they are.
 - **“Without End”** in Runaway Letters, the Sorter, Picture Cards, the Jigsaw, Add and Take Away, Fishing, the Garland, the Flowers, the Tidy Room, Hide and Seek and the Frog Choir: tasks follow one another without stopping. It gives no stickers, and daily play time still applies.
 - **A livelier Endless Road:** puddles splash, friends wave, and the road runs over bridges and through tunnels.
@@ -161,7 +164,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - It has a public GitHub repo and a live page.
 - Pages of all games share one template, and picture styles are described in one table. The main page became 40% smaller.
 - The code is split into readable files under `js/`; GitHub joins them into one page for players.
-- There are 647 automatic tests and a README. The site updates only when every test passes.
+- There are 678 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 
