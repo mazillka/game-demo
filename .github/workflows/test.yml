@@ -16,6 +16,9 @@ jobs:
   iphone: # every page in WebKit, the engine of Safari
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    strategy:
+      matrix:
+        device: [iPhone 15, iPhone SE, iPad Mini]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -23,6 +26,8 @@ jobs:
           node-version: 24
       - run: npm i --no-save --no-package-lock playwright@1.66.1 && npx playwright install --with-deps webkit
       - run: node tests/iphone.mjs
+        env:
+          DEVICE: ${{ matrix.device }}
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 10

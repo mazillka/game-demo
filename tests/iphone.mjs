@@ -77,7 +77,7 @@ async function open(device, path) {
   if (process.env.SLOW) console.log(device, path, Date.now() - t0);
 }
 const only = process.argv[2]; // a part of the address, to check one page
-const jobs = ['iPhone 15', 'iPhone SE', 'iPad Mini'].flatMap((d) =>
+const jobs = (process.env.DEVICE?.split(',') ?? ['iPhone 15', 'iPhone SE', 'iPad Mini']).flatMap((d) =>
     pages.filter((p) => !only || p.includes(only)).map((p) => [d, p]),
   ),
   total = jobs.length;
