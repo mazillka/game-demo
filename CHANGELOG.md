@@ -151,8 +151,15 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **Settings are for grown-ups.** Hold the gear for three seconds to open them. They are split into Game, Voice and Parents.
 - **Crashes have a way out.** An "Oops!" window restarts the game with its progress.
 
+- **Every start screen is simpler.** The big button has a ▶, endless play is a small ∞ beside it, the next level is outlined and closed levels are only dots.
+- **Stories stand on a shelf.** Zoryk's Tales, the Bible stories and the Bible games show big covers with names on one screen. A star marks what is done, an arrow what comes next.
+- **One big button in every task window.** The way back is a small house in the corner.
+- In the question games a touch anywhere beside the answers repeats the question.
+
 ## Phones and tablets
 
+- iPhone and iPad: speech plays after the first touch, and the sound comes back after a call. The settings explain that Safari may erase saves after a week without playing unless the games are on the home screen.
+- On the smallest phones the name of the game no longer hides behind the hero, and on tablets the garage opens at the next car.
 - Characters are drawn before they appear, and nothing is redrawn while paused.
 - Buttons grow with the game on touch screens and stay clear of notches.
 - The level intro no longer covers the top bar when the phone is sideways.
@@ -161,6 +168,8 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 
 ## App and website
 
+- Search engines and AI assistants can read what each game is about without running it: plain text, addresses, structured data, a sitemap and `llms.txt`.
+- A page for parents answers eleven common questions: age, privacy, playing offline, installing, play time.
 - It has an app icon, installs as an app, opens full screen and plays offline. Opening any page once saves all the games on the phone (about 4 MB).
 - Updates show on the first launch when online.
 - The font is included, so the game no longer contacts Google.
@@ -168,11 +177,13 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 
 ## Project
 
+- Before publishing, GitHub also looks for mistakes in the code with TypeScript, checks the formatting and opens every page in the engine of Safari. Every Monday it checks that the live pages open.
+- The tool that records the voices is part of the project now.
 - The file was renamed to `index.html`.
 - It has a public GitHub repo and a live page.
 - Pages of all games share one template, and picture styles are described in one table. The main page became 40% smaller.
 - The code is split into readable files under `js/`; GitHub joins them into one page for players.
-- There are 706 automatic tests and a README. The site updates only when every test passes.
+- There are 718 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 

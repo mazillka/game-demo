@@ -1,0 +1,19 @@
+name: Live site
+on:
+  schedule:
+    - cron: '17 6 * * 1' # every Monday
+  workflow_dispatch:
+permissions: {}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every address in the sitemap opens
+        run: |
+          site=https://mazillka.github.io/kids-games
+          curl -sSf --retry 3 "$site/sitemap.xml" | grep -o 'https://[^<]*' > pages.txt
+          test "$(wc -l < pages.txt)" -gt 30
+          printf '%s\n' "$site/sw.js" "$site/llms.txt" "$site/manifest.webmanifest" >> pages.txt
+          while read -r page; do curl -sSf --retry 3 -o /dev/null "$page" || { echo "::error::$page does not open"; bad=1; }; done < pages.txt
+          exit ${bad:-0}

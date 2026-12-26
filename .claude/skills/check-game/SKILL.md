@@ -11,11 +11,20 @@ description: Test the game after any change to its code, texts or styles. Runs t
 bash tests/run.sh
 ```
 
-It joins the page with `inline.py` and plays the whole game in headless Chrome, 30 to 60 seconds. Success is `RESULT: ALL PASSED`.
+It joins the page with `inline.py` and plays the whole game in headless Chrome, one and a half minutes, up to five on a busy computer. Success is `RESULT: ALL PASSED`.
 
 - Run one copy at a time. Two at once time out with empty output.
 - No `RESULT` line means a test hung. The clock in the tests is virtual, so never wait for disk or IndexedDB with a bare promise: use the `later(() => condition)` helper.
 - New behaviour needs a check in `tests/test.html`. A save with `'veselka-v': '2'` is a returning player who sees the whole menu; `open()` with no save is a new player who sees only "Грати".
+
+Two more checks, also run on GitHub before publishing:
+
+```
+npx -y -p typescript@5.9.3 node tests/types.mjs
+node tests/iphone.mjs
+```
+
+The first finds unknown names, wrong numbers of arguments and names declared twice, without running the game. A false alarm is cured with a short `/** @type {any} */`, not by loosening the check. The second is in the `check-iphone` skill.
 
 ## 2. Screens
 

@@ -10,6 +10,7 @@ Free browser games for young children (about 3 to 8), played mostly on phones. L
 - **Saves must survive.** Never rename a storage key (`veselka-…`, `zoryk`, `garage`, and each small game's folder name) or reorder levels or cars: saves keep their numbers. Read every save as if it were damaged.
 - **Nothing leaves the phone.** No ads, trackers, accounts, outside addresses or libraries. Voice recordings stay in the phone's own storage.
 - **Reading aloud is on by default,** the owner’s wish; grown-ups can turn it off. Names on picture cards (Cards, Noah’s Ark, the Sorter, the album) are always spoken. A child who cannot read must understand every task: the speaker on the task window (`hear` in `shared/base.js`) repeats it when touched, even with reading turned off. Settings for grown-ups sit behind a button held for 3 seconds.
+- **Simple and clear everywhere,** the owner’s wish. One big thing to press, and it makes sense with its words covered. The way out is a small house in the corner. Nothing decorative may hide or crowd the choice.
 - **`kitty.html` is hidden** on the owner's request: do not link to it, name it on other pages or delete it.
 
 - **Several children share a phone.** `read`, `keep` and `json` add the child’s number to the key (`1/ark`); the first child keeps the old keys, settings for grown-ups are shared. Never use `localStorage` directly in the new games.
@@ -45,6 +46,8 @@ Free browser games for young children (about 3 to 8), played mostly on phones. L
 | `voice/` | recorded Ukrainian voices, `voice/<name>/<part>.bin`: one part per game plus `shared`, `names` and `quiz` (cards), `letters` (letter names) and `learn` (lessons, loaded when a lesson opens). A page loads only its own parts, `restOfVoice` in `shared/common.js` fetches the others later. A new or changed sentence is read by the phone until it is recorded; the tests name the missing ones. After recording raise `VOICE` |
 | `shots/` | pictures for the README and for shared links (`og/` has one per game) |
 | `kitty.html`, `js/`, `style.css` | the hidden game |
+| `seo.py`, `about.html` | address, schema.org data and plain text of every page for search engines and AI; answers for parents. Made from the title and description of each page |
+| `tools/voice/` | records sentences: skill `record-voice` |
 | `sw.js`, `inline.py` | offline copy; joins each page into one file for publishing |
 
 There is no build step for local work: `python -m http.server 8123`.
@@ -59,14 +62,16 @@ There is no build step for local work: `python -m http.server 8123`.
 - A new flat style is a row in `FLAT` (`shared/looks.js`), a name in `LOOKS` (`games/games.js` and `sw.js`) and a sample in `games/look/`.
 - Wrap a hero in `living(seed, draw)` so it breathes and blinks. Every animation must stop when `calm` is true (or in CSS under `prefers-reduced-motion: no-preference`).
 - Keep code simple: repeated markup goes into a template, repeated functions into a table of data.
+- `LEVELS.shelf = true` turns the title into a shelf of big covers with names; then `LEVELS.draw(i)` fills a 360×300 field.
+- Speech and recordings go through the one player `playerOf()`: iPhone lets only the player started by a touch speak. No `new Audio()` in games.
 - `LEVELS.endless(n)` gives a game on `shared/levels.js` its endless mode; it must return a level like the others.
 - Sizes on the canvas come from the screen (`C`, `Z`); fixed ones are multiplied by `U`, so "Desktop site" mode stays readable.
 
 ## Before you finish
 
-1. `bash tests/run.sh` must end with `RESULT: ALL PASSED` (about a minute and a half; one copy at a time). New behaviour needs a check in `tests/test.html`.
+1. `bash tests/run.sh` must end with `RESULT: ALL PASSED` (about a minute and a half; one copy at a time). New behaviour needs a check in `tests/test.html`. Then `npx -y -p typescript@5.9.3 node tests/types.mjs` must find 0 mistakes, and `node tests/iphone.mjs` 0 problems (skill `check-iphone`).
 2. Look at the changed screen at 360×745, 320×568, 780×340 and 980×2123.
 3. Update `CHANGELOG.md` in plain words.
 4. Pushing to `main` publishes the site, so push only when asked.
 
-Skills with the details are in `.claude/skills/`: `check-game`, `publish-game`, `add-to-game`, `new-game`, `phone-screenshot`, `hide-or-show-game`, `optimize-mobile`, `separate-commits`.
+Skills with the details are in `.claude/skills/`: `check-game`, `publish-game`, `add-to-game`, `new-game`, `phone-screenshot`, `hide-or-show-game`, `optimize-mobile`, `separate-commits`, `look-at-screens`, `check-iphone`, `record-voice`, `search-and-ai`.

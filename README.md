@@ -90,6 +90,13 @@ Then open http://localhost:8123. To test (needs Chrome and Python; GitHub runs t
 bash tests/run.sh
 ```
 
+Two more checks run there as well: mistakes in the code found by TypeScript, and every page opened in the engine of Safari on iPhone and iPad:
+
+```
+npx -y -p typescript@5.9.3 node tests/types.mjs
+npm i --no-save playwright@1.66.1 && npx playwright install webkit && node tests/iphone.mjs
+```
+
 Pushing to `main` updates the site only if every test passes. If one fails, players keep the previous version.
 
 | Path | What |
@@ -102,8 +109,10 @@ Pushing to `main` updates the site only if every test passes. If one fails, play
 | `shared/` | drawing, animals, pictures, saving, sound, language, speech |
 | `sw.js`, `manifest.webmanifest` | offline copy and installing |
 | `inline.py` | joins each page into one file, so a phone never mixes two versions |
+| `seo.py`, `about.html` | what search engines and AI assistants read; answers for parents |
 | `kitty.html`, `style.css`, `js/` | an older game, hidden for now |
 | `tests/` | plays every level of every game; `speed.js` measures how heavy each screen is |
+| `tools/voice/` | records new sentences with the two voices |
 | `AGENTS.md`, `.claude/skills/` | instructions for AI agents |
 
 Saved progress stores level numbers, so do not reorder levels. What has changed: [CHANGELOG.md](CHANGELOG.md).
