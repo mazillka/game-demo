@@ -146,7 +146,8 @@ if ($('who')) {
     hello();
   };
 }
-window.speechSynthesis?.addEventListener?.('voiceschanged', aloudText);
+// подія буває раніше, ніж довантажилися інші файли сторінки
+window.speechSynthesis?.addEventListener?.('voiceschanged', () => document.readyState != 'loading' && aloudText());
 
 /* ---------- запис рідного голосу: лежить у IndexedDB цього телефона й нікуди не надсилається ---------- */
 // що можна озвучити в усіх іграх; повний список VOICES кожна сторінка складає сама
