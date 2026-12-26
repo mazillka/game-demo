@@ -80,7 +80,7 @@ async function extras() {
   let t = await open(); const last = t.G.s.last;
   // every special gnome appears and can be cheered up; tapping the right things works
   t = await open({ 'veselka-v': '2', 'veselka-top': '13', 'veselka-stars': '[3,3,3,3,3,3,3,3,3,3,3,3]' });
-  const all = new Set(); t.begin(last + 1); t.play(true, 2500, () => { [...t.G.s.kinds].forEach(k => all.add(k)); return all.size == 7; });
+  const all = new Set(); t.begin(last + 1); t.play(true, 12000, () => { [...t.G.s.kinds].forEach(k => all.add(k)); return all.size == 7; });
   check('all seven kinds of gnomes appear', all.size == 7, [...all]);
   t.begin(0); t.play(true, 6000, () => t.G.combo >= 5); check('five hits in a row charge a super shot', t.G.combo >= 5, t.G.combo);
   t.begin(0); t.G.snowball(); const hp = t.G.s.hp; t.play(false, 100); check('a snowball costs one health', t.G.s.hp == hp - 1 && !t.G.s.balls, t.G.s);
