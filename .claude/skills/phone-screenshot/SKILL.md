@@ -9,7 +9,7 @@ A picture without words means "look at this, it is wrong here". Find the problem
 
 ## 1. Find the page width
 
-The picture is in pixels, the page is in points. Measure something of known size, for example a main-page card (428 points inside the page margins, when there is room), and compute:
+The picture is in pixels, the page is in points. Measure something of known size, for example the round speaker or house button in the corner (48 points), and compute:
 
 `page width = known size / its width in the picture × picture width`
 

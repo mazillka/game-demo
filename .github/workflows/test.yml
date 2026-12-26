@@ -12,6 +12,7 @@ jobs:
         with:
           node-version: 24
       - run: npx -y -p typescript@5.9.3 node tests/types.mjs
+      - run: python3 tests/docs.py
       - run: npx -y prettier@3.10.1 --check --print-width 130 --single-quote '*/*.js' '*/*.css' '*/*.mjs' sw.js style.css
   iphone: # every page in WebKit, the engine of Safari
     runs-on: ubuntu-latest

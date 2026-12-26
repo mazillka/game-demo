@@ -12,7 +12,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 | Languages | Ukrainian | Ukrainian and English |
 | Works offline / installs as an app | No | Yes |
 | Games | 1 | 32 (one is hidden), with a page to choose from |
-| Game file | 175 KB | 336 KB, and under 70 KB for each new game |
+| Game file | 175 KB | about 340 KB, and 70 to 170 KB for each new game |
 
 ## New games
 
@@ -87,7 +87,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **TV mode:** settings explain how to show the phone on a TV through Chromecast or AirPlay. In this mode every game goes sideways on the full screen after the first touch, and the screen stays lit.
 - **Update button in the settings:** downloads the newest games at once. Progress stays, and without a connection the old copy keeps working.
 - **QR code in the settings:** point another phone’s camera at it to open the games there.
-- **Golden stickers:** the album now has a sticker for every level, 231 in all. After the first 104 the same friends come in gold, then in rainbow colours.
+- **Golden stickers:** the album now has a sticker for every level, 255 in all. After the first 104 the same friends come in gold, then in rainbow colours.
 - **Reading aloud from the start:** tasks and praise are read without any settings, and names on cards are always spoken. Only the sound button silences them. A game first loads only its own part of the voice (about 1 to 2 MB), the rest comes quietly later; settings show how much is ready for playing without the internet. A speaker button on every task repeats it.
 - **The long-press menu of the browser** is off on every page, so the gear for parents opens reliably.
 - **Faster drawing:** still pictures in the Bible stories, tales, cards and jigsaw are drawn once and then copied, and the rain in Noah’s Ark no longer slows the game.
@@ -170,7 +170,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 
 - Search engines and AI assistants can read what each game is about without running it: plain text, addresses, structured data, a sitemap and `llms.txt`.
 - A page for parents answers eleven common questions: age, privacy, playing offline, installing, play time.
-- It has an app icon, installs as an app, opens full screen and plays offline. Opening any page once saves all the games on the phone (about 4 MB).
+- It has an app icon, installs as an app, opens full screen and plays offline. Opening any page once saves all the games on the phone (about 5 MB, and about 20 MB more for the recorded voice, which waits for Wi-Fi).
 - Updates show on the first launch when online.
 - The font is included, so the game no longer contacts Google.
 - Shared links have a picture and description, and every game has its own.

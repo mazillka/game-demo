@@ -49,7 +49,7 @@ Follow `check-game`. Also:
 
 ## 4. Check loading
 
-- `python inline.py <page> | wc -c`: Kitty is about 336 KB, the others under 70 KB each. Explain any jump.
+- `python inline.py <page> | wc -c`: Kitty is about 340 KB, the others 70 to 170 KB; the books and Bible Games are the largest. Explain any jump.
 - Pictures are `.webp` or `.svg`. No libraries, no outside addresses.
 - A new page goes into `PAGES` in `sw.js`, or it will not work offline.
 

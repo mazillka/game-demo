@@ -8,7 +8,7 @@ description: Publish the game to its live page and confirm that players really g
 Pushing to `main` publishes to https://mazillka.github.io/kids-games/, so push only when the user asked to publish.
 
 1. Use the `check-game` skill. Do not go on if a test fails.
-2. Update `CHANGELOG.md`: the feature in plain words, and the number of tests (`grep -c '^ok'` on the test output).
+2. Update `CHANGELOG.md`: the feature in plain words, and the number of tests (`grep -c '^ok'` on the test output). The skill `update-docs` checks the other .md files.
 3. Commit and push to `main`.
 4. Wait for GitHub to test and publish:
 

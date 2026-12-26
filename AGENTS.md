@@ -71,7 +71,7 @@ There is no build step for local work: `python -m http.server 8123`.
 
 1. `bash tests/run.sh` must end with `RESULT: ALL PASSED` (about a minute and a half; one copy at a time). New behaviour needs a check in `tests/test.html`. Then `npx -y -p typescript@5.9.3 node tests/types.mjs` must find 0 mistakes, and `node tests/iphone.mjs` 0 problems (skill `check-iphone`).
 2. Look at the changed screen at 360×745, 320×568, 780×340 and 980×2123.
-3. Update `CHANGELOG.md` in plain words.
+3. Update `CHANGELOG.md` in plain words and run `python tests/docs.py`; the skill `update-docs` covers all the .md files.
 4. Pushing to `main` publishes the site, so push only when asked.
 
-Skills with the details are in `.claude/skills/`: `check-game`, `publish-game`, `add-to-game`, `new-game`, `phone-screenshot`, `hide-or-show-game`, `optimize-mobile`, `separate-commits`, `look-at-screens`, `check-iphone`, `record-voice`, `search-and-ai`.
+Skills with the details are in `.claude/skills/`: `check-game`, `publish-game`, `add-to-game`, `new-game`, `phone-screenshot`, `hide-or-show-game`, `optimize-mobile`, `separate-commits`, `look-at-screens`, `check-iphone`, `record-voice`, `search-and-ai`, `update-docs`.
