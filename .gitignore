@@ -1,5 +1,6 @@
 tools/voice/liltts*
-tools/voice/env/
+tools/voice/kokoro/
+tools/voice/env*/
 node_modules/
 __pycache__/
 /screens/
