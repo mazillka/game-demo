@@ -22,7 +22,7 @@ Free browser games for young children (about 3 to 8), played mostly on phones. L
 |---|---|
 | `index.html`, `games/` | main page: choose a game, settings for parents |
 | `zoryk/`, `garage/` | the games: `game.js` is the game, `lesson.js` its learning mode; the garage also has `cars.js` (parts, cars, friends) and `road.js` (the drive) |
-| `wash/`, `choir/`, `stars/`, `umbrella/`, `paint/`, `order/`, `hide/`, `nanny/`, `flower/`, `rocket/`, `garland/`, `cards/`, `puzzle/`, `tidy/`, `dress/`, `tales/`, `rainbow/`, `ark/`, `bible/`, `piano/`, `sorter/`, `words/`, `trace/`, `sums/`, `fishing/`, `clock/`, `ears/` | small games on `shared/levels.js`: `game.js` holds levels, input and drawing |
+| `wash/`, `choir/`, `stars/`, `umbrella/`, `paint/`, `order/`, `hide/`, `nanny/`, `flower/`, `rocket/`, `garland/`, `cards/`, `puzzle/`, `tidy/`, `dress/`, `tales/`, `rainbow/`, `ark/`, `bible/`, `piano/`, `sorter/`, `words/`, `trace/`, `sums/`, `fishing/`, `clock/`, `ears/`, `deeds/` | small games on `shared/levels.js`: `game.js` holds levels, input and drawing |
 | `shared/common.js` | saving, language, sound, voice, play time, button size |
 | `shared/learn.js` | letters, numbers, colours, difficulty steps, recordings; every page uses it |
 | `shared/page.js` | the page template of every game: canvas, buttons, title, windows; a game adds only its own parts to its `index.html` |
@@ -33,7 +33,8 @@ Free browser games for young children (about 3 to 8), played mostly on phones. L
 | `shared/pics.js` | 132 named pictures by topic (`SETS`): cards, jigsaw, tidy room |
 | `shared/mole.js` | Zoryk and his friends, for the digging game and the tales |
 | `shared/book.js` | the picture book reader for `tales/` and `bible/` |
-| `shared/people.js` | people, the ark and the dove for `ark/` and `bible/` |
+| `shared/people.js` | people, the ark and the dove for `ark/`, `bible/` and `deeds/` |
+| `shared/scenes.js` | landscapes for the books, people and things of the Bible stories; `bible/` and `deeds/` share the same eight stories in the same order. God is never drawn, only light |
 | `shared/pets.js` | animals shared by several games: `beast('fox', joy, bow)` |
 | `shared/lesson.js` | questions of the learning modes |
 | `shared/parents.js`, `parents.css` | progress, play time, reading aloud, recording |

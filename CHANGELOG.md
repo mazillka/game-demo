@@ -11,7 +11,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 | Bosses | Witch | Witch and Gnome King |
 | Languages | Ukrainian | Ukrainian and English |
 | Works offline / installs as an app | No | Yes |
-| Games | 1 | 28 (one is hidden), with a page to choose from |
+| Games | 1 | 32 (one is hidden), with a page to choose from |
 | Game file | 175 KB | 336 KB, and under 70 KB for each new game |
 
 ## New games
@@ -41,6 +41,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **The Tidy Room:** put toys, clothes, books, food and rubbish where they belong, then wipe up the stains. 7 levels.
 - **Noah’s Ark:** find the pairs of animals and take them aboard. The first cards lie open, later ones are face down. 8 levels, from building the ark to the rainbow.
 - **Bible Stories:** a picture book with eight stories in our own words, five pages each: the Creation, Noah, Moses, David, Daniel, Jonah, Christmas and the Lost Sheep.
+- **Bible Games:** the same eight stories, but now the child helps. Rub away the dark, build the ark, rock little Moses to sleep and lead his basket down the river, find five pebbles, stroke the lions, chase the storm away, follow the star and find the lost sheep. Four simple actions: rub, drag, lead along a path and look for things.
 - **The Piano:** play anything you like, or follow the glowing key through seven well-known tunes, Shchedryk among them. A wrong key sounds too and spoils nothing. 8 levels.
 - **Sticker album:** every level finished for the first time gives a sticker. Levels finished earlier count too.
 - **Groups on the main page:** games to play, games to learn and quiet games. The page remembers the last group.
@@ -171,7 +172,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - It has a public GitHub repo and a live page.
 - Pages of all games share one template, and picture styles are described in one table. The main page became 40% smaller.
 - The code is split into readable files under `js/`; GitHub joins them into one page for players.
-- There are 696 automatic tests and a README. The site updates only when every test passes.
+- There are 706 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 

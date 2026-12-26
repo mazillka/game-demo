@@ -3,8 +3,8 @@
 <h1 align="center">Ігри для малят</h1>
 
 <p align="center">
-30 безкоштовних ігор для дітей 3–8 років. Українською, без реклами, програти не можна.<br>
-<i>30 free browser games for children aged 3 to 8, in Ukrainian and English. No ads, and nobody loses.</i>
+31 безкоштовна гра для дітей 3–8 років. Українською, без реклами, програти не можна.<br>
+<i>31 free browser games for children aged 3 to 8, in Ukrainian and English. No ads, and nobody loses.</i>
 </p>
 
 <p align="center"><a href="https://mazillka.github.io/kids-games/"><b>▶ Грати · Play</b></a></p>
@@ -50,6 +50,7 @@
 | <img src="bubble/icon.svg" width="44" alt=""> | [Тихі бульбашки](https://mazillka.github.io/kids-games/bubble/) | Гра без завдань: лопай бульбашки, малюй вогниками й пальцем на піску |
 | <img src="tales/icon.svg" width="44" alt=""> | [Казки Зорика](https://mazillka.github.io/kids-games/tales/) | Шість історій із малюнками |
 | <img src="bible/icon.svg" width="44" alt=""> | [Біблійні історії](https://mazillka.github.io/kids-games/bible/) | Вісім історій із малюнками: Ной, Мойсей, Різдво |
+| <img src="deeds/icon.svg" width="44" alt=""> | [Біблійні ігри](https://mazillka.github.io/kids-games/deeds/) | Збудуй ковчег, проведи кошик із Мойсеєм, погладь левів, знайди овечку |
 | <img src="ark/icon.svg" width="44" alt=""> | [Ноїв ковчег](https://mazillka.github.io/kids-games/ark/) | Знайди пари тварин і посади їх на корабель |
 | <img src="piano/icon.svg" width="44" alt=""> | [Піаніно](https://mazillka.github.io/kids-games/piano/) | Грай на кольорових клавішах і збирай пісеньки |
 | <img src="cards/icon.svg" width="44" alt=""> | [Картки](https://mazillka.github.io/kids-games/cards/) | Тварини, комахи, речі, кольори, цифри й фігури |
