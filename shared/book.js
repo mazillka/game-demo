@@ -10,25 +10,6 @@ document.body.insertAdjacentHTML(
     </div>
   </section>`,
 );
-const SKY = { day: '#bfe6fb', dry: '#ffe3a8', dusk: '#ffc4a3', night: '#2a3170', snow: '#c4dcf0' };
-const HILL = {
-  day: ['#a5d987', '#86c96a'],
-  dry: ['#e3cf86', '#d3b965'],
-  dusk: ['#b9b56a', '#96a256'],
-  night: ['#3c5a7d', '#2f4a68'],
-  snow: ['#eaf5fd', '#ffffff'],
-};
-function land(k, y = 200) {
-  P('M0 0 H360 V300 H0Z', SKY[k]);
-  if (k == 'night')
-    for (let i = 0; i < 24; i++) E((i * 71 + 20) % 360, (i * 47 + 12) % 170, 1.6 + (i % 2), 1.6 + (i % 2), '#fff8ea');
-  P(`M0 ${y} Q90 ${y - 40} 190 ${y - 6} Q280 ${y - 36} 360 ${y - 8} V300 H0Z`, HILL[k][0]);
-  P(`M0 ${y + 40} Q180 ${y + 12} 360 ${y + 44} V300 H0Z`, HILL[k][1]);
-}
-const drops = (list) =>
-  list.forEach(([x, y]) => P(`M${x} ${y - 10} Q${x + 9} ${y + 3} ${x} ${y + 7} Q${x - 9} ${y + 3} ${x} ${y - 10}Z`, '#4d9fe0'));
-const glow = (x, y, r, c = '#fff3a8') => (E(x, y, r, r, c + '33'), E(x, y, r * 0.6, r * 0.6, c + '55'));
-
 let sheet = 0, // сторінка
   dir = 0, // куди перегортається
   slide = 0, // 1 → 0, поки сторінка заїжджає
