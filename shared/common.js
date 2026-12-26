@@ -94,8 +94,11 @@ for (const type of ['touchend', 'click']) addEventListener(type, unlock, true);
 // взято не те
 const nope = () => quiet || tone(230, 0.16, 'sine', 0.08, 180);
 const tune = (a, d = 0.12) => a.forEach((f, i) => tone(f, 0.3, 'sine', 0.13, f, i * d));
+/** @type {{ i: number, part: () => number, done?: boolean } | null} що зараз читають: номер речення, яка його частина прозвучала, чи все */
+let sounding = null;
 const hush = () => {
   sayNo++;
+  sounding = null;
   window.speechSynthesis?.cancel();
   if (talk) talk.onended = talk.onerror = null;
   talk?.pause();
@@ -217,11 +220,14 @@ function say(text, asked) {
 }
 function readOut(text) {
   const all = sentences(text),
-    v = voice();
+    v = voice(),
+    now = (sounding = { i: -1, part: () => (talk?.duration > 0 ? talk.currentTime / talk.duration : 0), done: false });
   if (pack && !(v && who == 'phone') && (!v || all.every((s) => pack[s]))) {
     const next = () => {
+      if (!all.length) return (now.done = !(talk = null));
+      now.i++;
       const p = pack?.[all.shift()];
-      if (!p) return all.length ? next() : (talk = null);
+      if (!p) return next();
       const u = URL.createObjectURL(p);
       talk = playerOf(u);
       talk.onended = talk.onerror = () => {
@@ -234,11 +240,15 @@ function readOut(text) {
   }
   if (!v) return;
   // кожне речення окремо: так чути паузи й питальну інтонацію, і Chrome не обриває довгий текст
-  for (const s of all) {
+  for (const [i, s] of all.entries()) {
     const u = new SpeechSynthesisUtterance(/[.!?…»]$/.test(s) ? s : s + '.');
     u.voice = v;
     u.lang = v.lang;
     u.rate = 0.92;
+    let c = 0;
+    u.onstart = () => ((now.i = i), (now.part = () => c));
+    u.onboundary = (e) => (c = (e.charIndex + 0.5) / s.length);
+    u.onend = () => (now.done = i == all.length - 1);
     speechSynthesis.speak(u);
   }
 }

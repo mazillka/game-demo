@@ -18,14 +18,18 @@
 <link rel="apple-touch-icon" href="../icon-192.png">
 <link rel="stylesheet" href="../shared/base.css">
 <style>
-#page { position: fixed; left: 0; right: 0; bottom: 0; height: 42%; box-sizing: border-box; display: flex; flex-direction: column; padding: 8px 18px calc(14px + var(--sb)); }
+#page { position: fixed; left: 0; right: 0; bottom: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: 0 18px calc(14px + var(--sb)); }
 #page[hidden] { display: none; }
-#words { flex: 1; margin: 0; overflow-y: auto; font-size: clamp(17px, 5.4vw, 22px); line-height: 1.35; font-weight: 600; }
-#page div { display: flex; justify-content: space-between; gap: 12px; }
-#page button { width: 76px; min-height: 52px; padding: 10px; }
-#page svg { display: block; width: 28px; height: 28px; margin: auto; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#words { flex: 1; min-height: 0; margin: 0; overflow-y: auto; align-content: safe center; line-height: 1.32; font-weight: 600; }
+#words span { border-radius: 8px; }
+#words .now { background: #ffd23f; box-shadow: 0 0 0 3px #ffd23f; }
+#page div { display: flex; justify-content: space-between; gap: 10px; }
+#page button { flex: 1; min-height: 64px; padding: 10px; }
+#page .go { flex: 1.6; }
+#page .on { background: #ffd23f; }
+#page svg { display: block; width: 34px; height: 34px; margin: auto; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 #page button:disabled { visibility: hidden; }
-@media (orientation: landscape) { #page { left: 52%; height: auto; top: calc(66px + var(--st)); padding-right: calc(18px + var(--sr)); } #words { font-size: clamp(17px, 2.5vw, 22px); } }
+@media (orientation: landscape) { #page { left: 52%; height: auto; top: calc(66px + var(--st)); padding-right: calc(18px + var(--sr)); } }
 </style>
 </head><body>
 <script src="../shared/page.js"></script>
