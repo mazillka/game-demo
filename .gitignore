@@ -1,0 +1,5 @@
+tools/voice/liltts*
+tools/voice/env/
+node_modules/
+__pycache__/
+/screens/

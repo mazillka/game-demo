@@ -219,6 +219,11 @@ body {
 #set {
   touch-action: pan-y;
 }
+#abouta {
+  display: block;
+  padding: 12px 0 4px;
+  color: inherit;
+}
 #set button,
 #who {
   margin-top: 8px;

@@ -33,7 +33,11 @@ const ABOUT = {
   bubble: ['Без завдань: бульбашки, вогники й пісок', 'No tasks: bubbles, lights and sand'],
 };
 document.documentElement.lang = tr('uk', 'en');
-document.title = document.querySelector('h1').textContent = tr('Усі ігри', 'All games');
+document.querySelector('h1').textContent = tr('Усі ігри', 'All games');
+document.title = tr(
+  'Ігри для малят: безкоштовно, українською, без реклами',
+  'Kids Games: free, no ads, in Ukrainian and English',
+);
 for (const a of document.querySelectorAll('[data-game]')) {
   const k = a.dataset.game,
     n = passed(k);
@@ -394,10 +398,11 @@ const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platfor
 const appText = () => {
   $('app').hidden = !offer || installed();
   $('app').textContent = tr('Встановити на телефон', 'Install on this phone');
+  $('abouta').textContent = tr('Про ігри: запитання й відповіді', 'About the games: questions and answers');
   $('appt').hidden = !apple || installed();
   $('appt').textContent = tr(
-    'Щоб ігри були на екрані телефона: «Поділитися», далі «На початковий екран».',
-    'To put the games on your home screen: Share, then Add to Home Screen.',
+    'Щоб ігри були на екрані телефона, а успіхи не зникли: «Поділитися», далі «На початковий екран». Без цього Safari може стерти збережене після тижня без гри.',
+    'To keep the games and the progress on your phone: Share, then Add to Home Screen. Otherwise Safari may erase saves after a week without playing.',
   );
 };
 addEventListener('beforeinstallprompt', (e) => {

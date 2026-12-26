@@ -55,6 +55,7 @@ self.addEventListener('install', (e) => {
         c.addAll(
           [
             ...PAGES,
+            'about.html',
             'manifest.webmanifest',
             'font-cyrillic.woff2',
             'font-latin.woff2',
@@ -74,7 +75,8 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   const page =
-    e.request.mode === 'navigate' && [...PAGES, HOME + 'kitty.html'].find((p) => [p, p + 'index.html'].includes(url.pathname));
+    e.request.mode === 'navigate' &&
+    [...PAGES, HOME + 'about.html', HOME + 'kitty.html'].find((p) => [p, p + 'index.html'].includes(url.pathname));
   if (!page && e.request.mode === 'navigate') {
     // an address without the last slash or a mistyped one: offline, open the right game or the main page
     const near = PAGES.find((p) => p === url.pathname + '/') || HOME;
