@@ -232,7 +232,7 @@ function room() {
 function scene() {
   room();
   const spin = calm ? COLORS[0] : COLORS[((T * 0.8) | 0) % 8];
-  if (mode == 'title') return at(W / 2, H * 0.45, Math.min(W / 300, H / 480), () => blot(spin));
+  if (mode == 'title') return at(W / 2, TH * 0.45, Math.min(W / 300, TH / 480), () => blot(spin));
   const joy = mode == 'joy';
   at(X, Y + (joy && !calm ? -Math.abs(Math.sin(T * 6)) * 16 * S : 0), S * (joy && !calm ? 1 + Math.sin(T * 9) * 0.02 : 1), () =>
     drawing(lv, (j) => (fills[j] == null ? '#fff' : COLORS[fills[j]])),

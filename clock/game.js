@@ -233,9 +233,9 @@ function scene() {
   E(W * 0.9, y + H * 0.24, W * 0.8, H * 0.26, t == 3 ? '#2f4a4d' : '#8fca78');
   g.fillRect(0, y + H * 0.24, W, H);
   if (mode == 'title') {
-    const s = Math.min(W / 420, H / 760);
-    at(W / 2 - 84 * s, H * 0.6, s * 0.86, () => beast('raccoon', 0, true));
-    return at(W / 2 + 92 * s, H * 0.44, s * 1.5, () => dial(calm ? 7 : T * 0.6));
+    const s = Math.min(W / 420, TH / 760);
+    at(W / 2 - 84 * s, TH * 0.6, s * 0.86, () => beast('raccoon', 0, true));
+    return at(W / 2 + 92 * s, TH * 0.44, s * 1.5, () => dial(calm ? 7 : T * 0.6));
   }
   const glad = mode == 'joy' || good ? 1 : 0;
   at(pal.x, pal.y, pal.s, () => beast('raccoon', glad, true));

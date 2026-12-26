@@ -215,9 +215,9 @@ function scene() {
   for (let i = 0; i < 9; i++) E((W * ((i * 37) % 100)) / 100, (H * ((i * 61 + 13) % 100)) / 100, 34 * U, 34 * U, '#ffffff33');
   if (mode == 'title') {
     if (!pts.length) pts = pathOf(L.d);
-    const s = Math.min(W / 360, H / (W > H ? 400 : 640)),
+    const s = Math.min(W / 360, TH / (W > H ? 400 : 640)),
       p = pts[calm ? 0 : Math.round((0.5 - Math.cos(T * 0.8) / 2) * (pts.length - 1))];
-    return at(W / 2 - 180 * s, H * (W > H ? 0.52 : 0.55) - 220 * s, s, () => {
+    return at(W / 2 - 180 * s, TH * (W > H ? 0.52 : 0.55) - 220 * s, s, () => {
       road(L);
       line(0, pts.length - 1, '#fffc', 5, [3, 15]);
       friend(L.goal, pts.at(-1), 0.85);

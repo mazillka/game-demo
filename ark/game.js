@@ -197,8 +197,8 @@ function stage() {
 }
 function scene() {
   if (mode == 'title') {
-    const s = Math.min(W / 370, H / 640) * (W > H ? 1.1 : 1),
-      y = H * (W > H ? 0.68 : 0.62);
+    const s = Math.min(W / 370, TH / 640) * (W > H ? 1.1 : 1),
+      y = TH * (W > H ? 0.68 : 0.62);
     g.fillStyle = '#bfe6fb';
     g.fillRect(0, 0, W, H);
     bow(W / 2, y - 70 * s, 172 * s, 10 * s);
@@ -209,7 +209,7 @@ function scene() {
       noah(110, -88, 0.7, true);
       ark();
     });
-    return sea(0, W, y - 10 * s, H);
+    return sea(0, W, y - 10 * s, TH);
   }
   stage();
   const r = CW * 0.46;

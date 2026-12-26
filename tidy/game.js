@@ -323,8 +323,8 @@ function room4() {
 function scene() {
   room4();
   if (mode == 'title') {
-    const s = Math.min(W / 400, H / 640),
-      y = H * (W > H ? 0.72 : 0.6);
+    const s = Math.min(W / 400, TH / 640),
+      y = TH * (W > H ? 0.72 : 0.6);
     at(W / 2 - 20 * s, y, s * 0.85, () => beast('raccoon', calm ? 0.01 : 0.4, true));
     at(W / 2 + 118 * s, y - 50 * s, s * 1.05, HOME4.toys.draw);
     at(W / 2 - 140 * s, y - 36 * s, s * 0.8, SETS.toys[0][2]);

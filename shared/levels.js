@@ -23,6 +23,7 @@ function weigh() {
 function resize() {
   W = innerWidth;
   H = innerHeight;
+  titleFit();
   DPR = Math.min(2, devicePixelRatio || 1);
   cv.width = W * DPR;
   cv.height = H * DPR;

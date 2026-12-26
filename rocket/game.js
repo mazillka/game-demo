@@ -225,10 +225,10 @@ function sky(up) {
 function scene() {
   if (mode == 'title') {
     sky(0);
-    const s = Math.min(W / 400, H / 640);
-    at(W * 0.82, H * 0.36, s * 0.7, PLANET.moon);
-    at(W * 0.16, H * 0.42, s * 0.55, PLANET.ring);
-    return at(W / 2, H * 0.55 + (calm ? 0 : Math.sin(T * 2) * 8 * s), s * 1.2, () => ship('mouse', true), 0.08);
+    const s = Math.min(W / 400, TH / 640);
+    at(W * 0.82, TH * 0.36, s * 0.7, PLANET.moon);
+    at(W * 0.16, TH * 0.42, s * 0.55, PLANET.ring);
+    return at(W / 2, TH * 0.55 + (calm ? 0 : Math.sin(T * 2) * 8 * s), s * 1.2, () => ship('mouse', true), 0.08);
   }
   const L = LEVELS[lv],
     joy = mode == 'joy',

@@ -199,8 +199,8 @@ function scene() {
   g.fillRect(0, 0, W, H);
   for (let i = 0; i < 9; i++) E((W * ((i * 37) % 100)) / 100, (H * ((i * 61 + 13) % 100)) / 100, 34 * U, 34 * U, '#ffffff66');
   if (mode == 'title') {
-    const s = Math.min(W / 340, H / (W > H ? 360 : 620));
-    return at(W / 2, H * (W > H ? 0.52 : 0.55), s, () => {
+    const s = Math.min(W / 340, TH / (W > H ? 360 : 620));
+    return at(W / 2, TH * (W > H ? 0.52 : 0.55), s, () => {
       at(0, -84, 1.15, find('cat')[2]);
       spell('cat').forEach((c, i) =>
         cube(c, (i - 1) * 84, 32 + (calm ? 0 : Math.sin(T * 2 + i) * 7), 38, PAINT[i], (i - 1) * 0.08),

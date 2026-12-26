@@ -256,11 +256,11 @@ function land(k) {
 function scene() {
   if (mode == 'title') {
     land('summer');
-    const s = Math.min(W / 400, H / 640);
-    at(W / 2 - 70 * s, H * 0.44, s, () => telly(false), -0.12);
-    at(W / 2 + 62 * s, H * 0.66, s * 0.78, () => beast('fox', calm ? 0.01 : 0.5));
-    at(W / 2 - 100 * s, H * 0.68, s * 0.55, () => beast('hare', calm ? 0.01 : 0.5));
-    return at(W / 2 - 96 * s, H * 0.72, s * 0.9, () => COVER.bush(1));
+    const s = Math.min(W / 400, TH / 640);
+    at(W / 2 - 70 * s, TH * 0.44, s, () => telly(false), -0.12);
+    at(W / 2 + 62 * s, TH * 0.66, s * 0.78, () => beast('fox', calm ? 0.01 : 0.5));
+    at(W / 2 - 100 * s, TH * 0.68, s * 0.55, () => beast('hare', calm ? 0.01 : 0.5));
+    return at(W / 2 - 96 * s, TH * 0.72, s * 0.9, () => COVER.bush(1));
   }
   const L = lvl(),
     joy = mode == 'joy',

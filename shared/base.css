@@ -317,9 +317,19 @@ h1 {
   font-size: 27px;
 }
 /* закриті рівні лише цяточки, а наступний обведено */
+#title:not(.shelf) #pick:not(.pics, .faces, .strip, .many) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  max-width: 320px;
+}
 #pick:not(.pics, .faces) button:disabled {
+  place-self: center;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
   font-size: 0;
-  transform: scale(0.35);
 }
 #pick .next {
   box-shadow: 0 0 0 4px #b8430f;

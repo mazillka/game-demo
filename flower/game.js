@@ -261,16 +261,16 @@ function recipe(x, y, s, f) {
 function scene() {
   if (mode == 'title') {
     land('home');
-    const s = Math.min(W / 400, H / 640);
-    at(W / 2 + 78 * s, H * 0.68, s * 0.82, () => beast('fox', calm ? 0.01 : 0.4));
-    at(W / 2 - 86 * s, H * 0.68, s * 0.62, () => beast('mouse'));
+    const s = Math.min(W / 400, TH / 640);
+    at(W / 2 + 78 * s, TH * 0.68, s * 0.82, () => beast('fox', calm ? 0.01 : 0.4));
+    at(W / 2 - 86 * s, TH * 0.68, s * 0.62, () => beast('mouse'));
     P(
-      `M${W / 2 - 122 * s} ${H * 0.68 - 82 * s} Q${W / 2 - 86 * s} ${H * 0.68 - 70 * s} ${W / 2 - 50 * s} ${H * 0.68 - 82 * s}`,
+      `M${W / 2 - 122 * s} ${TH * 0.68 - 82 * s} Q${W / 2 - 86 * s} ${TH * 0.68 - 70 * s} ${W / 2 - 50 * s} ${TH * 0.68 - 82 * s}`,
       null,
       '#ff6f91',
       15 * s,
     );
-    return at(W / 2 - 2 * s, H * 0.62, s * 1.05, () => (P('M0 0 Q6 40 0 74', null, '#4fa35b', 8), bloom(LEVELS[6].f)));
+    return at(W / 2 - 2 * s, TH * 0.62, s * 1.05, () => (P('M0 0 Q6 40 0 74', null, '#4fa35b', 8), bloom(LEVELS[6].f)));
   }
   const L = LEVELS[lv],
     joy = mode == 'joy',

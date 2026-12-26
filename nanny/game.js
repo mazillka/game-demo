@@ -307,10 +307,10 @@ function scene() {
   const p = chickAt();
   room();
   if (mode == 'title') {
-    const s = Math.min(W / 400, H / 640);
-    at(W / 2 - 74 * s, H * 0.7, s * 0.95, () => beast('bear', calm ? 0.01 : 0.4));
-    at(W / 2 + 84 * s, H * 0.7, s * 0.9, () => chick(true, 0));
-    return at(W / 2 + 84 * s, H * 0.72, s * 0.8, nest);
+    const s = Math.min(W / 400, TH / 640);
+    at(W / 2 - 74 * s, TH * 0.7, s * 0.95, () => beast('bear', calm ? 0.01 : 0.4));
+    at(W / 2 + 84 * s, TH * 0.7, s * 0.9, () => chick(true, 0));
+    return at(W / 2 + 84 * s, TH * 0.72, s * 0.8, nest);
   }
   const joy = mode == 'joy',
     happy = joy || glad > 0,

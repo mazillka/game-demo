@@ -348,8 +348,8 @@ function land(k) {
 function scene() {
   if (mode == 'title') {
     land('meadow');
-    const s = Math.min(W / 400, H / 640),
-      y = H * (W > H ? 0.72 : 0.64);
+    const s = Math.min(W / 400, TH / 640),
+      y = TH * (W > H ? 0.72 : 0.64);
     RB.forEach((c, i) =>
       P(
         `M${W / 2 - (170 - i * 13) * s} ${y - 60 * s} A${(170 - i * 13) * s} ${(170 - i * 13) * s} 0 0 1 ${W / 2 + (170 - i * 13) * s} ${y - 60 * s}`,

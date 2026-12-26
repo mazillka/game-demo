@@ -6,6 +6,11 @@ let g = cv.getContext('2d', { alpha: false }),
   bits = []; // папірці, що розлітаються
 /* ---------- малювання: паперова аплікація ---------- */
 let W, H, C, DPR; // C: одиниця розміру, від неї рахують усе інше
+let TH; // висота, від якої рахують малюнок титулу: герої стоять над кнопкою «Грати», а не під нею
+const titleFit = () => {
+  const y = $('play').getBoundingClientRect().top; // 0, якщо титул сховано
+  TH = y && W < H ? Math.min(H, y / 0.79) : H;
+};
 function burst(x, y, n, colors) {
   if (quiet) return;
   for (let i = 0; i < (calm ? n >> 2 : n); i++) {

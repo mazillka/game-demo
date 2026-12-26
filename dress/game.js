@@ -419,8 +419,8 @@ function room(k) {
 function scene() {
   if (mode == 'title') {
     room('party');
-    const s = Math.min(W / 420, H / 640),
-      y = H * (W > H ? 0.74 : 0.64);
+    const s = Math.min(W / 420, TH / 640),
+      y = TH * (W > H ? 0.74 : 0.64);
     at(W / 2 - 92 * s, y, s * 0.68, () => dressed('hare', ['woolly', 'scarf', 'boots'], calm ? 0.01 : 0.4));
     return at(W / 2 + 92 * s, y, s * 0.68, () => dressed('fox', ['crown', 'glasses', 'bow'], calm ? 0.01 : 0.4));
   }

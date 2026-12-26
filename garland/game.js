@@ -246,10 +246,10 @@ function snow() {
 function scene() {
   snow();
   if (mode == 'title') {
-    const s = Math.min(W / 400, H / 640);
-    at(W / 2, H * 0.72, s * 1.02, () => tree(true, LEVELS[6]));
-    at(W / 2 - 132 * s, H * 0.74, s * 0.46, () => beast('hare', calm ? 0.01 : 0.4));
-    return at(W / 2 + 132 * s, H * 0.74, s * 0.42, () => beast('mouse', calm ? 0.01 : 0.4));
+    const s = Math.min(W / 400, TH / 640);
+    at(W / 2, TH * 0.72, s * 1.02, () => tree(true, LEVELS[6]));
+    at(W / 2 - 132 * s, TH * 0.74, s * 0.46, () => beast('hare', calm ? 0.01 : 0.4));
+    return at(W / 2 + 132 * s, TH * 0.74, s * 0.42, () => beast('mouse', calm ? 0.01 : 0.4));
   }
   const L = L_(),
     joy = mode == 'joy',

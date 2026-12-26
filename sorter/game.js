@@ -242,8 +242,8 @@ const box = (x, y, w, h) => {
 function scene() {
   backdrop();
   if (mode == 'title') {
-    const s = Math.min(W / 340, H / (W > H ? 360 : 620));
-    return at(W / 2, H * (W > H ? 0.5 : 0.52), s, () => {
+    const s = Math.min(W / 340, TH / (W > H ? 360 : 620));
+    return at(W / 2, TH * (W > H ? 0.5 : 0.52), s, () => {
       box(-120, -46, 240, 92);
       ['circle', 'square', 'star'].forEach((k, i) => {
         spot({ k, x: (i - 1) * 74, y: 0 }, 0.6, i == 1 ? [1] : [], 'shade');

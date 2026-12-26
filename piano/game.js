@@ -173,8 +173,8 @@ function hall(c = '#6b3f7d') {
 }
 function scene() {
   if (mode == 'title') {
-    const s = Math.min(W / 370, H / 640);
-    K.y = H * (W > H ? 0.56 : 0.6);
+    const s = Math.min(W / 370, TH / 640);
+    K.y = TH * (W > H ? 0.56 : 0.6);
     hall('#ffd9e4');
     at(W / 2, K.y - 24 * s, s * 0.62, () => beast('lion', calm ? 0.01 : 0.6, true));
     note(W / 2 - 110 * s, K.y - 150 * s, 1.1 * s, '#ffd23f', -0.2);

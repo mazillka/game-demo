@@ -313,10 +313,10 @@ function hero(way) {
 function scene() {
   if (mode == 'title') {
     world('air');
-    const s = Math.min(W / 400, H / 620);
+    const s = Math.min(W / 400, TH / 620);
     return at(
       W / 2,
-      H * 0.55 + (calm ? 0 : Math.sin(T * 1.6) * 12 * s),
+      TH * 0.55 + (calm ? 0 : Math.sin(T * 1.6) * 12 * s),
       s * 1.45,
       () => hero('air'),
       calm ? 0 : Math.sin(T * 1.2) * 0.07,

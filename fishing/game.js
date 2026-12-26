@@ -344,7 +344,7 @@ function scene() {
     return [
       { c: 'red', p: 'dot' },
       { c: 'yellow', p: 'star' },
-    ].forEach((f, i) => at(W * (0.3 + i * 0.42), sea + (H - sea) * (0.17 + i * 0.14), 0.7 * U, () => drawn(f, 1, i ? -1 : 1)));
+    ].forEach((f, i) => at(W * (0.3 + i * 0.42), sea + (TH - sea) * (0.17 + i * 0.14), 0.7 * U, () => drawn(f, 1, i ? -1 : 1)));
   }
   at(boat.x, sea + 6 * boat.s, boat.s, () => bearBoat(boat.s, glad), rock);
   P(`M${boat.x + 70 * boat.s} ${sea - 96 * boat.s} L${tip.x} ${tip.y}`, null, '#8a5a34', Math.max(4, 11 * boat.s));

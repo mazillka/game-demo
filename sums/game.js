@@ -274,9 +274,9 @@ function scene() {
   hill();
   if (mode == 'title') {
     // зайчик біля ящика яблук
-    const s = Math.min(W / 420, H / 760);
-    at(W / 2, H * 0.52, s * 0.8, () => beast('hare', 0, true));
-    for (let i = 0; i < 5; i++) at(W / 2 + (i - 2) * 62 * s, H * 0.53, s * 0.95, () => apple(i % 2 ? GREEN : RED));
+    const s = Math.min(W / 420, TH / 760);
+    at(W / 2, TH * 0.52, s * 0.8, () => beast('hare', 0, true));
+    for (let i = 0; i < 5; i++) at(W / 2 + (i - 2) * 62 * s, TH * 0.53, s * 0.95, () => apple(i % 2 ? GREEN : RED));
     return;
   }
   const L = task(),

@@ -197,10 +197,10 @@ function scene() {
   E(W * 0.9, y + H * 0.24, W * 0.8, H * 0.26, '#8fca78');
   g.fillRect(0, y + H * 0.24, W, H);
   if (mode == 'title') {
-    const s = Math.min(W / 420, H / 760);
-    at(W / 2, H * 0.6, s * 0.9, () => beast('hare', 0, true));
-    at(W / 2 - 140 * s, H * 0.55, s * 1.1, () => put('toys', 'drum', 0, 0, 1));
-    return at(W / 2 + 140 * s, H * 0.53, s * 1.2, () => bell(500, 0));
+    const s = Math.min(W / 420, TH / 760);
+    at(W / 2, TH * 0.6, s * 0.9, () => beast('hare', 0, true));
+    at(W / 2 - 140 * s, TH * 0.55, s * 1.1, () => put('toys', 'drum', 0, 0, 1));
+    return at(W / 2 + 140 * s, TH * 0.53, s * 1.2, () => bell(500, 0));
   }
   at(pal.x, pal.y, pal.s, () => beast('hare', mode == 'joy' || good ? 1 : 0, true));
   if (Q.k == 'first') {

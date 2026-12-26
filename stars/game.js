@@ -289,7 +289,7 @@ const picture = (L) => (P(outline(L), L.c, L.c, 12), L.more());
 function scene() {
   night();
   if (mode == 'title') {
-    const s = Math.min(W / 400, H / 620),
+    const s = Math.min(W / 400, TH / 620),
       where = [
         [-130, -40],
         [130, -60],
@@ -301,11 +301,11 @@ function scene() {
         [150, 160],
       ];
     LEVELS.forEach(
-      (L, i) => save.done.includes(i) && at(W / 2 + where[i][0] * s, H * 0.44 + where[i][1] * s, s * 0.24, () => picture(L)),
+      (L, i) => save.done.includes(i) && at(W / 2 + where[i][0] * s, TH * 0.44 + where[i][1] * s, s * 0.24, () => picture(L)),
     );
     if (!save.done.length)
-      for (const [x, y] of where.slice(0, 6)) at(W / 2 + x * s, H * 0.44 + y * s, s, () => star(13, '#ffe88a'));
-    return at(W / 2, H * 0.46 + (calm ? 0 : Math.sin(T * 1.8) * 9 * s), s * 1.9, () => blink(true));
+      for (const [x, y] of where.slice(0, 6)) at(W / 2 + x * s, TH * 0.44 + y * s, s, () => star(13, '#ffe88a'));
+    return at(W / 2, TH * 0.46 + (calm ? 0 : Math.sin(T * 1.8) * 9 * s), s * 1.9, () => blink(true));
   }
   const L = LEVELS[lv],
     joy = mode == 'joy';

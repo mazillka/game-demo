@@ -409,6 +409,7 @@ function resize() {
   safeTop = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--st')) || 0;
   W = innerWidth;
   H = innerHeight;
+  titleFit();
   DPR = Math.min(2, devicePixelRatio || 1);
   cv.width = W * DPR;
   cv.height = H * DPR;
@@ -666,7 +667,7 @@ function hint() {
 function draw() {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   if (mode == 'title') {
-    g.drawImage(back, 0, 0, W, H);
+    g.drawImage(back, 0, 0, W, TH);
     return titleDraw();
   }
   digMap();
@@ -766,8 +767,8 @@ function goals() {
   });
 }
 function titleDraw() {
-  const y = H * 0.62,
-    s = Math.min(W / 420, H / 560);
+  const y = TH * 0.62,
+    s = Math.min(W / 420, TH / 560);
   const who = [
     [0, -165, 6, 0.75, () => FRIEND.ladybug(true)],
     [2, 160, 4, 0.75, () => FRIEND.snail(true), -1],

@@ -211,15 +211,15 @@ const tub = () => (
 function scene() {
   bath();
   if (mode == 'title') {
-    const s = Math.min(W / 400, H / 620);
-    at(W / 2, H * 0.66, s * 0.95, () => {
+    const s = Math.min(W / 400, TH / 620);
+    at(W / 2, TH * 0.66, s * 0.95, () => {
       beast('raccoon', calm ? 0.01 : 0.5, true);
       tub();
       for (let i = 0; i < 9; i++) at(-128 + i * 32, -36 - (i % 3) * 8, 0.9, foam);
     });
     for (let i = 0; i < 7; i++) {
       const y = calm ? 0.5 : (T * 0.06 + i / 7) % 1;
-      bubble(W * ((i * 0.37 + 0.12) % 1), H * (0.75 - y * 0.75), (10 + (i % 3) * 7) * s);
+      bubble(W * ((i * 0.37 + 0.12) % 1), TH * (0.75 - y * 0.75), (10 + (i % 3) * 7) * s);
     }
     return;
   }

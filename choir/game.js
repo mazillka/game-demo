@@ -258,14 +258,14 @@ function scene() {
   pond();
   mouth = mouth.map((m) => Math.max(0, m - 0.034));
   if (mode == 'title') {
-    const s = Math.min(W / 400, H / 600);
+    const s = Math.min(W / 400, TH / 600);
     for (const [i, x, y, z] of [
       [1, -112, -70, 0.95],
       [2, 112, -70, 0.95],
       [0, 0, 10, 1.35],
     ])
-      at(W / 2 + x * s, H * 0.64 + y * s, s * z, () => (pad(), frog(i, calm ? 0 : Math.max(0, Math.sin(T * 2.4 + i * 2)))));
-    return at(W / 2 + 6 * s, H * 0.33 + (calm ? 0 : Math.sin(T * 2) * 6), s * 1.3, buzz);
+      at(W / 2 + x * s, TH * 0.64 + y * s, s * z, () => (pad(), frog(i, calm ? 0 : Math.max(0, Math.sin(T * 2.4 + i * 2)))));
+    return at(W / 2 + 6 * s, TH * 0.33 + (calm ? 0 : Math.sin(T * 2) * 6), s * 1.3, buzz);
   }
   const hint = mode == 'play' ? next() : false,
     n = song().length,

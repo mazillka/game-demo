@@ -31,6 +31,7 @@ const remember = () => keep('garage', JSON.stringify(save));
 function resize() {
   W = innerWidth;
   H = innerHeight;
+  titleFit();
   DPR = Math.min(2, devicePixelRatio || 1);
   cv.width = W * DPR;
   cv.height = H * DPR;
@@ -295,8 +296,8 @@ const apple = () => (
   E(-9, -6, 3, 5, '#fff9')
 );
 function titleDraw() {
-  const y = H * 0.62,
-    s = Math.min(W / 440, H / 600),
+  const y = TH * 0.62,
+    s = Math.min(W / 440, TH / 600),
     n = save.done.at(-1) ?? 0;
   meadow(y, 0);
   g.fillStyle = '#8a8fa3';

@@ -377,14 +377,14 @@ function scene() {
   E(W * 0.15, H * 1.02, W * 0.8, H * 0.24, '#c3e0a4');
   E(W * 0.95, H * 1.05, W * 0.7, H * 0.26, '#b3d592');
   if (mode == 'title') {
-    const s = Math.min(W / 400, H / 640);
+    const s = Math.min(W / 400, TH / 640);
     [0, 1, 2, 3].forEach((i) => {
       const x = W / 2 + (i - 1.5) * 88 * s,
-        y = H * 0.36 + (calm ? 0 : Math.sin(T * 2 + i) * 5 * s);
+        y = TH * 0.36 + (calm ? 0 : Math.sin(T * 2 + i) * 5 * s);
       sq(x, y, 84 * s, '#fff8ea');
       at(x, y, s * 0.68, LEVELS[0].s[i]);
     });
-    return at(W / 2 + (calm ? 0 : Math.sin(T * 0.6) * 24 * s), H * 0.57, s * 1.3, snail);
+    return at(W / 2 + (calm ? 0 : Math.sin(T * 0.6) * 24 * s), TH * 0.57, s * 1.3, snail);
   }
   const n = count(),
     joy = mode == 'joy',
