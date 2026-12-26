@@ -28,6 +28,7 @@ const PAGES = [
     'album/',
     'ark/',
     'bible/',
+    'deeds/',
     'piano/',
     'sorter/',
     'words/',

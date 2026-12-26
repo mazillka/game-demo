@@ -7,6 +7,7 @@ const ABOUT = {
   piano: ['Грай на кольорових клавішах', 'Play the coloured keys'],
   ark: ['Знайди пари тварин і посади їх на корабель', 'Find pairs of animals and take them aboard'],
   bible: ['Вісім історій із малюнками', 'Eight stories with pictures'],
+  deeds: ['Допоможи Ноєві, Давидові й пастухові', 'Help Noah, David and the shepherd'],
   tales: ['Шість історій із малюнками', 'Six stories with pictures'],
   cards: ['Тварини, комахи, речі, кольори, цифри й фігури', 'Animals, insects, things, colours, numbers and shapes'],
   puzzle: ['Склади картинку зі шматочків', 'Put the picture together'],
