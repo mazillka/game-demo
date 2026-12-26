@@ -65,6 +65,13 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **Fishing:** catch the fish the bear asks for, by colour, size, pattern or number. A wrong fish swims on. 8 levels.
 - **Bubbles’ Day:** help the raccoon tell morning, day, evening and night apart, say what comes next, find the hour on a clock and set the clock with a finger. Whole hours only. 8 levels and “Without End”.
 - **Listening Ears:** guess who says “moo”, which drum is louder, which bell sings higher, and which word begins the same way. 8 levels and “Without End”.
+- **Calm and visual help** in the settings, separate for every child and off at first:
+  - **Calm mode:** no confetti, no swinging, no sound for mistakes, everything else at half the volume.
+  - **Hints while thinking** can be turned off for a child who needs time. Help after mistakes stays.
+  - **My plan:** a grown-up picks up to four pictures, such as “eat, then walk”; the child ticks them off. It can be printed.
+  - **“I want, stop” cards:** fifteen pictures that speak for the child. They work even when the games are silent. This does not replace a real communication app.
+- **Quiet Bubbles:** play with no tasks. Pop bubbles, paint with lights, draw in the sand.
+- **A gentle end of play time:** two minutes before the rest the game says so and shows an hourglass.
 - **Sheets to print:** colouring pages, letters and numbers to trace, and picture cards to cut out. In the settings for grown-ups.
 - **Sixteen picture styles:** in the settings, stickers can become lifelike with fur, or look like clay, crayons, watercolour, paper craft, knitting, wood, stained glass, balloons, felt, mosaic, embroidery, comics or toy bricks. In the rainbow style animals get wax-crayon coats, rainbow ears and eyelashes. Every game follows the choice; backgrounds stay as they are.
 - **“Without End”** in Runaway Letters, the Sorter, Picture Cards, the Jigsaw, Add and Take Away, Fishing, the Garland, the Flowers, the Tidy Room, Hide and Seek and the Frog Choir: tasks follow one another without stopping. It gives no stickers, and daily play time still applies.
@@ -164,7 +171,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - It has a public GitHub repo and a live page.
 - Pages of all games share one template, and picture styles are described in one table. The main page became 40% smaller.
 - The code is split into readable files under `js/`; GitHub joins them into one page for players.
-- There are 678 automatic tests and a README. The site updates only when every test passes.
+- There are 696 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 

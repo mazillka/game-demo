@@ -3,8 +3,8 @@
 <h1 align="center">Ігри для малят</h1>
 
 <p align="center">
-29 безкоштовних ігор для дітей 3–8 років. Українською, без реклами, програти не можна.<br>
-<i>29 free browser games for children aged 3 to 8, in Ukrainian and English. No ads, and nobody loses.</i>
+30 безкоштовних ігор для дітей 3–8 років. Українською, без реклами, програти не можна.<br>
+<i>30 free browser games for children aged 3 to 8, in Ukrainian and English. No ads, and nobody loses.</i>
 </p>
 
 <p align="center"><a href="https://mazillka.github.io/kids-games/"><b>▶ Грати · Play</b></a></p>
@@ -36,6 +36,7 @@
 - **Альбом наліпок:** за кожен уперше пройдений рівень дитина отримує наліпку, усього їх 231: звичайні, далі золоті й веселкові.
 - **Кілька дітей в одному телефоні:** кожна має свої наліпки, успіхи й час гри.
 - **Шістнадцять стилів малюнків:** наліпки, як справжні, пластилін, олівці, акварель, аплікація, в’язані, дерев’яні, вітраж, надувні, фетр, мозаїка, вишивка, комікс, кубики й веселкові.
+- **Спокій і підказки** для дітей, яким забагато звуків і руху: спокійний режим, план у картинках «спершу – потім», картки «Хочу, досить», які говорять за дитину. Окремо для кожної дитини.
 - **Успіхи можна перенести** на інший телефон одним файлом.
 - **Складність під дитину:** без помилок варіантів більшає, з помилками меншає.
 
@@ -46,6 +47,7 @@
 | <img src="zoryk/icon.svg" width="44" alt=""> | [Зорик-копач](https://mazillka.github.io/kids-games/zoryk/) | Копай ходи, шукай загублене, поливай квіти |
 | <img src="garage/icon.svg" width="44" alt=""> | [Гараж Гайки](https://mazillka.github.io/kids-games/garage/) | Склади одну з 24 машинок, пофарбуй і поїхали; є й безкінечна дорога |
 | <img src="rainbow/icon.svg" width="44" alt=""> | [Веселкові рятівники](https://mazillka.github.io/kids-games/rainbow/) | Розвеселяй хмаринки веселкою й рятуй друзів |
+| <img src="bubble/icon.svg" width="44" alt=""> | [Тихі бульбашки](https://mazillka.github.io/kids-games/bubble/) | Гра без завдань: лопай бульбашки, малюй вогниками й пальцем на піску |
 | <img src="tales/icon.svg" width="44" alt=""> | [Казки Зорика](https://mazillka.github.io/kids-games/tales/) | Шість історій із малюнками |
 | <img src="bible/icon.svg" width="44" alt=""> | [Біблійні історії](https://mazillka.github.io/kids-games/bible/) | Вісім історій із малюнками: Ной, Мойсей, Різдво |
 | <img src="ark/icon.svg" width="44" alt=""> | [Ноїв ковчег](https://mazillka.github.io/kids-games/ark/) | Знайди пари тварин і посади їх на корабель |

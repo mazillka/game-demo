@@ -13,6 +13,7 @@ Free browser games for young children (about 3 to 8), played mostly on phones. L
 - **`kitty.html` is hidden** on the owner's request: do not link to it, name it on other pages or delete it.
 
 - **Several children share a phone.** `read`, `keep` and `json` add the child’s number to the key (`1/ark`); the first child keeps the old keys, settings for grown-ups are shared. Never use `localStorage` directly in the new games.
+- **Calm mode** (`quiet` in `shared/common.js`) must stay calm: no confetti, no swinging, no sound for mistakes. For a mistake always call `nope()`, never a tone of your own. `remind` off means no hints while the child thinks. Both are saved for each child.
 - **Difficulty follows the child** in games on `shared/levels.js`: count every mistake with `slips++` and take the number of choices from `amount(n)`. What the child mixes up goes through `learnt(kind, sign, ±1, taken)` in `shared/learn.js`; grown-ups see it in the child’s progress.
 
 ## Where things are
@@ -37,6 +38,8 @@ Free browser games for young children (about 3 to 8), played mostly on phones. L
 | `shared/lesson.js` | questions of the learning modes |
 | `shared/parents.js`, `parents.css` | progress, play time, reading aloud, recording |
 | `album/` | sticker album: one sticker per finished level, counted from the saves by `STAGES` in `shared/common.js` |
+| `bubble/` | play with no tasks: bubbles, lights, sand; no levels, so not in `STAGES` |
+| `plan/`, `talk/` | picture plan and “I want, stop” cards; the pictures are in `shared/doings.js`. Turned on in the settings |
 | `print/` | A4 sheets for grown-ups to print, drawn with the game pictures; opened from the settings |
 | `voice/` | recorded Ukrainian voices, `voice/<name>/<part>.bin`: one part per game plus `shared`, `names` and `quiz` (cards), `letters` (letter names) and `learn` (lessons, loaded when a lesson opens). A page loads only its own parts, `restOfVoice` in `shared/common.js` fetches the others later. A new or changed sentence is read by the phone until it is recorded; the tests name the missing ones. After recording raise `VOICE` |
 | `shots/` | pictures for the README and for shared links (`og/` has one per game) |
